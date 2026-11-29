@@ -518,6 +518,72 @@ graph LR
    B[Login nodes] --> C[(Compute nodes)]
 ```
 
+A much more complex example, illustrating some of the sophistication you can achieve.
+
+```mermaid
+graph TD                                                                        
+   %% Define main boxes
+   YOU[Your computer]
+   HNET[\Hopkins network<br>or VPN\]
+   SNET[\Secure JADE-dedicated<br>network\]
+   LN[Login node]
+   Cnodes@{ shape: procs, label: "Compute nodes" }
+   OOD[Open OnDemand]
+   SD[SAFE Desktop<br>- Citrix -]
+   SS[SLURM server]
+   %% access protocols
+   SSH(SSH / SFTP)
+   WEB(WEB)
+   %% User groupings
+   UMOST([CMS/misc/sysadmin Users])
+   UNIST([dbGaP/nist800171 Users])
+   UALL([ALL USERS]) 
+   
+   %% Relationships
+   %% First step
+   YOU --> HNET
+   HNET --> SSH
+   HNET e4web@--> WEB
+   %% ssh/sftp path
+   SSH --> UMOST
+   UMOST --> SNET
+   SSH --> UNIST
+   UNIST --> SD
+   %% web access path
+   WEB e2web@--> UALL
+   
+   %% Secure net sits in front of JADE
+   SD --> SNET
+   UALL e1web@--> SNET
+   SNET --> LN
+   SNET e3web@--> OOD
+   %% everyone goes through SLURM
+   OOD --> SS
+   LN --> SS
+   SS --> Cnodes       
+   
+   %% Styling      
+   %% orange = computer
+   %% blue = access protocol
+   %% green = user groups
+   classDef my_computer stroke:orange,stroke-width:2px
+   class YOU,LN,Cnodes,OOD,SD my_computer
+   classDef my_protocol stroke:blue,stroke-width:7px
+   class SSH,WEB my_protocol
+   classDef my_green stroke:green,stroke-width:5px
+   class UMOST,UNIST,UALL my_green
+   style SS stroke:purple
+   %% line styling
+   classDef web_path stroke:teal,stroke-width:5px
+   %% A mermaid bug caused only 1 instance of a color-focused
+   %% classDef to work. My workaround was defining multiple
+   %% copies & only using each once.
+   class e1web web_path
+   class e2web web_path
+   class e3web web_path
+   class e4web web_path
+```
+
 Supported types: [flowchart](https://mermaid.js.org/syntax/flowchart.html) (aka graph), [sequenceDiagram](https://mermaid.js.org/syntax/sequenceDiagram.html), [stateDiagram-v2](https://mermaid.js.org/syntax/stateDiagram.html),[classDiagram](https://mermaid.js.org/syntax/classDiagram.html), [erDiagram](https://mermaid.js.org/syntax/entityRelationshipDiagram.html)
 
 JRT finds these types interesting: [timeline](https://mermaid.js.org/syntax/timeline.html), user [journey](https://mermaid.js.org/syntax/userJourney.html)
