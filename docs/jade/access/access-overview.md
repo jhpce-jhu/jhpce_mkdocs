@@ -7,19 +7,93 @@ title: "Access JADE Overview"
 ---
 
 # 20251226 THIS PAGE IS UNDER HEAVY REVISION !!!!!!!!!!!!!!
-
-# Accessing the JADE Cluster: Overview
-
 (This page was created by duplicating the [access overview page for the main
 cluster](../../access/access-overview.md) and beginning to revise it. Our goal is to revise the main page to include information for both clusters that JHPCE manages -- the main one and JADE.)
 
-## Cluster structure overview
+# Accessing the JADE Cluster: Overview
 
-JADE can only be accessed from Hopkins networks (including the Hopkins VPN). JADE serves multiple user communities, each of which can have their own requirements. {==The dbGAP users must connect to JADE from the [SAFE or SAFER Desktops](../../access/safe-safer-desktops.md).==}
+JADE serves multiple user communities, each of which can have their own requirements when it comes to logging in, protecting files, or running SLURM jobs. {==The dbGAP & nist800171 users must, when using SSH or SFTP, connect to JADE from the [SAFE or SAFER Desktops](../../access/safe-safer-desktops.md).==} Why? The NIST 800-171 security standard includes numerous elements which are present in those platforms but which are challenging to replicate in JADE.
 
-## Network Diagram
+JADE can only be accessed from Hopkins networks (including the Hopkins VPN).
 
-TODO: INSERT SCALED IMAGE HERE
+The JADE cluster consists of some Hopkins-network-facing hosts with the remaining computers "behind them" on private networks.
+
+* **login**: jade01.jhsph.edu
+* **web portal**: {==[jade-ondemand01.jhsph.edu](https://jade-ondemand01.jhsph.edu)==}
+* **transfer**: {==SOME TIME IN 2027==} jade-transfer01.jhsph.edu
+
+## Cluster structure
+
+### Network Diagram
+
+Key:
+
+- orange = computers you wind up logged onto
+- blue = access protocol you are using
+- green = groups of users (by community)
+
+```mermaid
+graph TD                                                                        
+   %% Define main boxes
+   YOU[Your computer]
+   HNET[\Hopkins network<br>or VPN\]
+   SNET[\Secure JADE-dedicated<br>network\]
+   LN[Login node]
+   Cnodes@{ shape: procs, label: "Compute nodes" }
+   OOD[Open OnDemand]
+   SD[SAFE Desktop]
+   SS[SLURM server]
+   %% access protocols
+   SSH(SSH / SFTP)
+   WEB(WEB)
+   %% User groupings
+   UMOST([CMS/misc/sysadmin Users])
+   UNIST([dbGaP/nist800171 Users])
+   UALL([ALL USERS]) 
+   
+   %% Relationships
+   %% First step
+   YOU --> HNET
+   HNET --> SSH
+   HNET --> WEB
+   %% ssh/sftp path
+   SSH --> UMOST
+   UMOST --> SNET
+   SSH --> UNIST
+   UNIST --> SD
+   %% web access path
+   WEB e2web@--> UALL
+   
+   %% Secure net sits in front of JADE
+   SD --> SNET
+   UALL e1web@--> SNET
+   SNET --> LN
+   SNET e3web@--> OOD
+   %% everyone goes through SLURM
+   OOD --> SS
+   LN --> SS
+   SS --> Cnodes       
+   
+   %% Styling      
+   %% orange = computer
+   %% blue = access protocol
+   %% green = user groups
+   classDef my_computer stroke:orange
+   class YOU,LN,Cnodes,OOD,SD my_computer
+   classDef my_protocol stroke:blue
+   class SSH,WEB my_protocol
+   classDef my_green stroke:green,stroke-width:2px
+   class UMOST,UNIST,UALL my_green
+   style SS stroke:purple
+   %% line styling
+   classDef web_path stroke:teal,stroke-width:5px
+   %% A mermaid bug caused only 1 instance of a color-focused
+   %% classDef to work. My workaround was defining multiple
+   %% copies & only using each once.
+   class e1web web_path
+   class e2web web_path
+   class e3web web_path
+```
 
 ## Multi-factor authentication (MFA)
 There are two basic "factors" required to log into a computer, whether your
@@ -39,25 +113,9 @@ These programs are usually used on smartphones, but there are programs available
 After you log into JHPCE for the first time, you should immediately configure your OTP program using a "secret" accessible to you on the cluster via the `auth_util` program. Instructions for doing that are found in the [orientation documents](https://docs.google.com/presentation/d/1elMSTUdKws7FLVFK7vVV_AErA4brNSPX/pub){:target="_blank"}.
 
 
-cluster consists of some public-facing hosts with the remaining computers "behind them" on private networks. An incomplete and very oversimplified approximation:
 
 
-```mermaid
-graph TD
-   U[CMS User - Your computer] --> D[Hopkins/VPN] --> B[Login nodes]
-   V[dbGaP User - Your computer] --> S[SAFE Desktop] --> B[Login nodes]
-   B([Login nodes]) --> E[Compute node1]
-   B([Login nodes]) --> F[Compute node2]
-   B([Login nodes]) --> G[Compute node3]
-```
 
-## Public-facing: Login and Transfer 
-The login and transfer nodes are accessible to the wider Internet. 
-For security reasons, the web portal is only available to computers on Hopkins networks. If you are not on a Hopkins campus, that means that you need to use the VPN to be able to see that node.
-
-* **login**: Normally jhpce01.jhsph.edu and jhpce02.jhsph.edu
-* **transfer**: {==jhpce-transfer01.jhsph.edu==}
-* **web portal**: {==[jhpce-app02.jhsph.edu](https://jhpce-app02.jhsph.edu)==}
 
 
 ## SSH Is The Primary Method
