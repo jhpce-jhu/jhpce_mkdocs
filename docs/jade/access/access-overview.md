@@ -176,13 +176,11 @@ More information about them including links to application forms can be found in
 
 ## File Transfers
 
-We have a transfer server {==jhpce-transfer01.jhsph.edu==} for file transfers into and out of the cluster. It is connected by a 40G Ethernet link to Hopkins networks.
-This computer also offers a Globus Endpoint service (described
-[here](globus-jade.md)) for transfers from personal computers and other institutions.
+JADE does not yet (20261129) have a dedicated transfer server. We plan on deploying one. That will take over the SFTP duties currently provided by the login node, and add a Globus Endpoint service (described [here](globus-jade.md)).
 
 Transferring data _into or out of the cluster_ is documented [here](../../access/file-transfer.md).
 
 The login nodes SHOULD NOT be used for file transfers into and out of the cluster beyond extremely trivial cases. Their connections are four times slower and they are relied upon by all of your peers.
 
-Please use compute nodes for transfers _WITHIN the cluster_. For example, copying significant volumes of files from one file system to another, such as `/dcs05/a-place/` to `/dcs07/somewhere-else/`. Information about doing that can be found [here](../../files/copying-files.md)
+Please use compute nodes for transfers _WITHIN the cluster_. For example, copying significant volumes of files from one file system to another, such as `/data/cms/c55548/shared/a-place/` to `/somewhere-else/`. Information about doing that can be found [here](../../files/copying-files.md)
 
