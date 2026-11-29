@@ -6,10 +6,6 @@ tags:
 title: "Access JADE Overview"
 ---
 
-# 20251226 THIS PAGE IS UNDER HEAVY REVISION !!!!!!!!!!!!!!
-(This page was created by duplicating the [access overview page for the main
-cluster](../../access/access-overview.md) and beginning to revise it. Our goal is to revise the main page to include information for both clusters that JHPCE manages -- the main one and JADE.)
-
 # Accessing the JADE Cluster: Overview
 
 JADE serves multiple user communities, each of which can have their own requirements when it comes to logging in, protecting files, or running SLURM jobs. {==The dbGAP & nist800171 users must, when using SSH or SFTP, connect to JADE from the [SAFE or SAFER Desktops](../../access/safe-safer-desktops.md).==} Why? The NIST 800-171 security standard includes numerous elements which are present in those platforms but which are challenging to replicate in JADE.
@@ -22,15 +18,24 @@ The JADE cluster consists of some Hopkins-network-facing hosts with the remainin
 * **web portal**: {==[jade-ondemand01.jhsph.edu](https://jade-ondemand01.jhsph.edu)==}
 * **transfer**: {==SOME TIME IN 2027==} jade-transfer01.jhsph.edu
 
-## Cluster structure
+## Cluster structure & impacts on your access methods
 
-### Network Diagram
+This network diagram attempts to show the important things about the paths your connections take to work in JADE, and what that means you need to do. 
+
+Illustrated are networks, protocols (SSH and SFTP versus HTTPS (web browser), user communities, and computer roles.
+
+The "Secure JADE-dedicated network" is a network managed by central IT@JH. It is deny-by-default, and only allows certain kinds of connections. It actively monitors outgoing connections started on the JADE side to try to determine which to allow (because they follow legitimate, acceptable patterns).
+
+The first thing to think about is whether you're trying to log in with SSH (or SFTP) versus using the Open OnDemand web portal.
+
+Second, if you're trying to use SSH/SFTP, figure out to which user community your account belongs. dbGaP and nist800171 accounts (which begin with 'd-' & 'n-' respectively) need to first log into a SAFE or SAFER Desktop Windows 11 computer using Citrix software.
 
 Key:
 
 - orange = computers you wind up logged onto
 - blue = access protocol you are using
 - green = groups of users (by community)
+- dark green arrows = the path web users take
 
 ```mermaid
 graph TD                                                                        
@@ -41,7 +46,7 @@ graph TD
    LN[Login node]
    Cnodes@{ shape: procs, label: "Compute nodes" }
    OOD[Open OnDemand]
-   SD[SAFE Desktop]
+   SD[SAFE Desktop<br>- Citrix -]
    SS[SLURM server]
    %% access protocols
    SSH(SSH / SFTP)
@@ -55,7 +60,7 @@ graph TD
    %% First step
    YOU --> HNET
    HNET --> SSH
-   HNET --> WEB
+   HNET e4web@--> WEB
    %% ssh/sftp path
    SSH --> UMOST
    UMOST --> SNET
@@ -78,11 +83,11 @@ graph TD
    %% orange = computer
    %% blue = access protocol
    %% green = user groups
-   classDef my_computer stroke:orange
+   classDef my_computer stroke:orange,stroke-width:2px
    class YOU,LN,Cnodes,OOD,SD my_computer
-   classDef my_protocol stroke:blue
+   classDef my_protocol stroke:blue,stroke-width:7px
    class SSH,WEB my_protocol
-   classDef my_green stroke:green,stroke-width:2px
+   classDef my_green stroke:green,stroke-width:5px
    class UMOST,UNIST,UALL my_green
    style SS stroke:purple
    %% line styling
@@ -93,56 +98,43 @@ graph TD
    class e1web web_path
    class e2web web_path
    class e3web web_path
+   class e4web web_path
 ```
 
 ## Multi-factor authentication (MFA)
 There are two basic "factors" required to log into a computer, whether your
 laptop or a remote UNIX cluster login node -- your username and a password.
-{==JADE requires the use of an additional factor==}, a [one-time
-password](../../access/ssh.md#one-time-passwords) (OTP) six digit code. 
+{==JADE requires the use of an additional factor==}, a [time-based one-time
+password](../../access/ssh.md#one-time-passwords) (TOTP) code. 
 
 The use of [SSH key pairs](../../access/ssh.md#ssh-keys) is not allowed.
 
-### One Time Passwords
+### Time-based One Time Passwords
 When you SSH into JHPCE, you will be prompted for a “Verification Code:” This is your cue to enter in a one-time password six digit code.
 
-Programs like `Google Authenticator` and `Micrsoft Authenticator` generate one-time password codes (OTP). These are only good for a single use, whether you successfully log in or not. Typically they are used to generate a _stream_ of time-based OTPs, or TOTPs. These are only good for one minute, adding another layer of difficulty for someone trying to impersonate you.
+Programs like `Google Authenticator` and `Micrsoft Authenticator` generate a _stream_ of time-based one-time password codes (TOTP). {==These codes are only good for a single use, whether you successfully log in or not.==}  These codes are only good for 30 seconds, adding another layer of difficulty for someone trying to impersonate you.
 
 These programs are usually used on smartphones, but there are programs available to create them on laptops and desktops. The key with using ANY OTP program is to get it from a trusted source. We will default to mentioning the `Google Authenticator`.
 
-After you log into JHPCE for the first time, you should immediately configure your OTP program using a "secret" accessible to you on the cluster via the `auth_util` program. Instructions for doing that are found in the [orientation documents](https://docs.google.com/presentation/d/1elMSTUdKws7FLVFK7vVV_AErA4brNSPX/pub){:target="_blank"}.
-
-
-
-
-
-
+After you log in for the first time, you should immediately configure your TOTP program using a "secret" accessible to you on the cluster via the `auth_util` program. Instructions for doing that are found in the [orientation documents](https://docs.google.com/presentation/d/1elMSTUdKws7FLVFK7vVV_AErA4brNSPX/pub){:target="_blank"}.
 
 ## SSH Is The Primary Method
-Access to the JHPCE cluster requires the use of SSH.
-
-SSH stands for Secure SHell. SSH is actually a set of internet standard protocols. Programs implementing these protocols include both command line interface (CLI) tools and those with graphic user interfaces (GUI).  They all enable you to make secure, encrypted connections from one computer to the next.
+Most users will use the SSH protocol to access the cluster. SSH stands for Secure SHell. SSH is actually _a set of_ internet standard protocols. Programs implementing these protocols include both command line interface (CLI) tools and those with graphic user interfaces (GUI).  They all enable you to make secure, encrypted connections from one computer to the next. SFTP is a file transfer protocol which is part of the SSH standard.
 
 [This document](../../access/ssh.md) provides more information on SSH.
 
-## Multi-factor authentication (MFA)
-There are two basic "factors" required to log into a computer, whether your
-laptop or a remote UNIX cluster login node -- your username and a password.
-{==JHPCE requires the use of an additional factor==}, either a [one-time
-password](../../access/ssh.md#one-time-passwords) (OTP) six digit code, or the use of
-[SSH key pairs](../../access/ssh.md#ssh-keys). 
+## Windowing Systems
 
-### One Time Passwords
-When you SSH into JHPCE, you will be prompted for a “Verification Code:” This is your cue to enter in a one-time password six digit code.
+There are several which are used in JADE.
 
-Programs like `Google Authenticator` and `Micrsoft Authenticator` generate one-time password codes (OTP). These are only good for a single use, whether you successfully log in or not. Typically they are used to generate a _stream_ of time-based OTPs, or TOTPs. These are only good for one minute, adding another layer of difficulty for someone trying to impersonate you.
+### Citrix
+Users of the SAFE and SAFER Desktop platforms will wind up using Citrix, which works faster than X11 over multiple networks.
 
-These programs are usually used on smartphones, but there are programs available to create them on laptops and desktops. The key with using ANY OTP program is to get it from a trusted source. We will default to mentioning the `Google Authenticator`.
+### VNC on Open OnDemand
 
-After you log into JHPCE for the first time, you should immediately configure your OTP program using a "secret" accessible to you on the cluster via the `auth_util` program. Instructions for doing that are found in the [orientation documents](https://docs.google.com/presentation/d/1elMSTUdKws7FLVFK7vVV_AErA4brNSPX/pub){:target="_blank"}.
+TODO: Write description of this, when it is used, and what software you need to install.
 
-
-## X11/The X Window System
+### X11/The X Window System
 
 The [X Window System](https://en.wikipedia.org/wiki/X_Window_System) (aka X11, aka X) is the primary GUI system for UNIX computers. X allows a program (an X "client") running on a UNIX computer in the cluster to be displayed on a remote computer (running an X "server"[^2]) over the network. To use it, your local computer needs to have X server software installed on it.
 
