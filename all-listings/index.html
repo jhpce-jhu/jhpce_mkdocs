@@ -7888,12 +7888,66 @@ libGL error: failed to load driver: swrast
 </code></pre><pre><span></span><code>$ ssh -X username@jhpce01.jhsph.edu -o ForwardX11Timeout=336h
 </code></pre><pre><span></span><code>$ head -1 .ssh/config
 ForwardX11Timeout=0
-</code></pre><h2><a class="heading" href="..//jade/access/access-overview/">Overview</a></h2><a class="url" href="..//jade/access/access-overview/">/jade/access/access-overview/</a><pre class="mermaid"><code>graph TD
-   U[CMS User - Your computer] --&gt; D[Hopkins/VPN] --&gt; B[Login nodes]
-   V[dbGaP User - Your computer] --&gt; S[SAFE Desktop] --&gt; B[Login nodes]
-   B([Login nodes]) --&gt; E[Compute node1]
-   B([Login nodes]) --&gt; F[Compute node2]
-   B([Login nodes]) --&gt; G[Compute node3]</code></pre><h2><a class="heading" href="..//jade/transition/deltas-cms-details/">Change details</a></h2><a class="url" href="..//jade/transition/deltas-cms-details/">/jade/transition/deltas-cms-details/</a><pre><span></span><code>Character<span class="w">       </span>Name
+</code></pre><h2><a class="heading" href="..//jade/access/access-overview/">Overview</a></h2><a class="url" href="..//jade/access/access-overview/">/jade/access/access-overview/</a><pre class="mermaid"><code>graph TD                                                                        
+   %% Define main boxes
+   YOU[Your computer]
+   HNET[\Hopkins network&lt;br&gt;or VPN\]
+   SNET[\Secure JADE-dedicated&lt;br&gt;network\]
+   LN[Login node]
+   Cnodes@{ shape: procs, label: "Compute nodes" }
+   OOD[Open OnDemand]
+   SD[SAFE Desktop]
+   SS[SLURM server]
+   %% access protocols
+   SSH(SSH / SFTP)
+   WEB(WEB)
+   %% User groupings
+   UMOST([CMS/misc/sysadmin Users])
+   UNIST([dbGaP/nist800171 Users])
+   UALL([ALL USERS]) 
+
+   %% Relationships
+   %% First step
+   YOU --&gt; HNET
+   HNET --&gt; SSH
+   HNET --&gt; WEB
+   %% ssh/sftp path
+   SSH --&gt; UMOST
+   UMOST --&gt; SNET
+   SSH --&gt; UNIST
+   UNIST --&gt; SD
+   %% web access path
+   WEB e2web@--&gt; UALL
+
+   %% Secure net sits in front of JADE
+   SD --&gt; SNET
+   UALL e1web@--&gt; SNET
+   SNET --&gt; LN
+   SNET e3web@--&gt; OOD
+   %% everyone goes through SLURM
+   OOD --&gt; SS
+   LN --&gt; SS
+   SS --&gt; Cnodes       
+
+   %% Styling      
+   %% orange = computer
+   %% blue = access protocol
+   %% green = user groups
+   classDef my_computer stroke:orange
+   class YOU,LN,Cnodes,OOD,SD my_computer
+   classDef my_protocol stroke:blue
+   class SSH,WEB my_protocol
+   classDef my_green stroke:green,stroke-width:2px
+   class UMOST,UNIST,UALL my_green
+   style SS stroke:purple
+   %% line styling
+   classDef web_path stroke:teal,stroke-width:5px
+   %% A mermaid bug caused only 1 instance of a color-focused
+   %% classDef to work. My workaround was defining multiple
+   %% copies &amp; only using each once.
+   class e1web web_path
+   class e2web web_path
+   class e3web web_path</code></pre><h2><a class="heading" href="..//jade/transition/deltas-cms-details/">Change details</a></h2><a class="url" href="..//jade/transition/deltas-cms-details/">/jade/transition/deltas-cms-details/</a><pre><span></span><code>Character<span class="w">       </span>Name
 ----------<span class="w">      </span>----------<span class="w"> </span>
 c<span class="w">               </span>cms
 d<span class="w">               </span>dbgap

@@ -6249,13 +6249,85 @@
 
 
 <h1 id="20251226-this-page-is-under-heavy-revision">20251226 THIS PAGE IS UNDER HEAVY REVISION !!!!!!!!!!!!!!<a class="headerlink" href="#20251226-this-page-is-under-heavy-revision" title="Anchor link to this section for reference">&para;</a></h1>
-<h1 id="accessing-the-jade-cluster-overview">Accessing the JADE Cluster: Overview<a class="headerlink" href="#accessing-the-jade-cluster-overview" title="Anchor link to this section for reference">&para;</a></h1>
 <p>(This page was created by duplicating the <a href="../../../access/access-overview/">access overview page for the main
 cluster</a> and beginning to revise it. Our goal is to revise the main page to include information for both clusters that JHPCE manages -- the main one and JADE.)</p>
-<h2 id="cluster-structure-overview">Cluster structure overview<a class="headerlink" href="#cluster-structure-overview" title="Anchor link to this section for reference">&para;</a></h2>
-<p>JADE can only be accessed from Hopkins networks (including the Hopkins VPN). JADE serves multiple user communities, each of which can have their own requirements. <mark class="critic">The dbGAP users must connect to JADE from the <a href="../../../access/safe-safer-desktops/">SAFE or SAFER Desktops</a>.</mark></p>
-<h2 id="network-diagram">Network Diagram<a class="headerlink" href="#network-diagram" title="Anchor link to this section for reference">&para;</a></h2>
-<p>TODO: INSERT SCALED IMAGE HERE</p>
+<h1 id="accessing-the-jade-cluster-overview">Accessing the JADE Cluster: Overview<a class="headerlink" href="#accessing-the-jade-cluster-overview" title="Anchor link to this section for reference">&para;</a></h1>
+<p>JADE serves multiple user communities, each of which can have their own requirements when it comes to logging in, protecting files, or running SLURM jobs. <mark class="critic">The dbGAP &amp; nist800171 users must, when using SSH or SFTP, connect to JADE from the <a href="../../../access/safe-safer-desktops/">SAFE or SAFER Desktops</a>.</mark> Why? The NIST 800-171 security standard includes numerous elements which are present in those platforms but which are challenging to replicate in JADE.</p>
+<p>JADE can only be accessed from Hopkins networks (including the Hopkins VPN).</p>
+<p>The JADE cluster consists of some Hopkins-network-facing hosts with the remaining computers "behind them" on private networks.</p>
+<ul>
+<li><strong>login</strong>: jade01.jhsph.edu</li>
+<li><strong>web portal</strong>: <mark class="critic"><a href="https://jade-ondemand01.jhsph.edu">jade-ondemand01.jhsph.edu</a></mark></li>
+<li><strong>transfer</strong>: <mark class="critic">SOME TIME IN 2027</mark> jade-transfer01.jhsph.edu</li>
+</ul>
+<h2 id="cluster-structure">Cluster structure<a class="headerlink" href="#cluster-structure" title="Anchor link to this section for reference">&para;</a></h2>
+<h3 id="network-diagram">Network Diagram<a class="headerlink" href="#network-diagram" title="Anchor link to this section for reference">&para;</a></h3>
+<p>Key:</p>
+<ul>
+<li>orange = computers you wind up logged onto</li>
+<li>blue = access protocol you are using</li>
+<li>green = groups of users (by community)</li>
+</ul>
+<pre class="mermaid"><code>graph TD                                                                        
+   %% Define main boxes
+   YOU[Your computer]
+   HNET[\Hopkins network&lt;br&gt;or VPN\]
+   SNET[\Secure JADE-dedicated&lt;br&gt;network\]
+   LN[Login node]
+   Cnodes@{ shape: procs, label: "Compute nodes" }
+   OOD[Open OnDemand]
+   SD[SAFE Desktop]
+   SS[SLURM server]
+   %% access protocols
+   SSH(SSH / SFTP)
+   WEB(WEB)
+   %% User groupings
+   UMOST([CMS/misc/sysadmin Users])
+   UNIST([dbGaP/nist800171 Users])
+   UALL([ALL USERS]) 
+
+   %% Relationships
+   %% First step
+   YOU --&gt; HNET
+   HNET --&gt; SSH
+   HNET --&gt; WEB
+   %% ssh/sftp path
+   SSH --&gt; UMOST
+   UMOST --&gt; SNET
+   SSH --&gt; UNIST
+   UNIST --&gt; SD
+   %% web access path
+   WEB e2web@--&gt; UALL
+
+   %% Secure net sits in front of JADE
+   SD --&gt; SNET
+   UALL e1web@--&gt; SNET
+   SNET --&gt; LN
+   SNET e3web@--&gt; OOD
+   %% everyone goes through SLURM
+   OOD --&gt; SS
+   LN --&gt; SS
+   SS --&gt; Cnodes       
+
+   %% Styling      
+   %% orange = computer
+   %% blue = access protocol
+   %% green = user groups
+   classDef my_computer stroke:orange
+   class YOU,LN,Cnodes,OOD,SD my_computer
+   classDef my_protocol stroke:blue
+   class SSH,WEB my_protocol
+   classDef my_green stroke:green,stroke-width:2px
+   class UMOST,UNIST,UALL my_green
+   style SS stroke:purple
+   %% line styling
+   classDef web_path stroke:teal,stroke-width:5px
+   %% A mermaid bug caused only 1 instance of a color-focused
+   %% classDef to work. My workaround was defining multiple
+   %% copies &amp; only using each once.
+   class e1web web_path
+   class e2web web_path
+   class e3web web_path</code></pre>
 <h2 id="multi-factor-authentication-mfa">Multi-factor authentication (MFA)<a class="headerlink" href="#multi-factor-authentication-mfa" title="Anchor link to this section for reference">&para;</a></h2>
 <p>There are two basic "factors" required to log into a computer, whether your
 laptop or a remote UNIX cluster login node -- your username and a password.
@@ -6267,21 +6339,6 @@ password</a> (OTP) six digit code. </p>
 <p>Programs like <code>Google Authenticator</code> and <code>Micrsoft Authenticator</code> generate one-time password codes (OTP). These are only good for a single use, whether you successfully log in or not. Typically they are used to generate a <em>stream</em> of time-based OTPs, or TOTPs. These are only good for one minute, adding another layer of difficulty for someone trying to impersonate you.</p>
 <p>These programs are usually used on smartphones, but there are programs available to create them on laptops and desktops. The key with using ANY OTP program is to get it from a trusted source. We will default to mentioning the <code>Google Authenticator</code>.</p>
 <p>After you log into JHPCE for the first time, you should immediately configure your OTP program using a "secret" accessible to you on the cluster via the <code>auth_util</code> program. Instructions for doing that are found in the <a href="https://docs.google.com/presentation/d/1elMSTUdKws7FLVFK7vVV_AErA4brNSPX/pub" target="_blank">orientation documents</a>.</p>
-<p>cluster consists of some public-facing hosts with the remaining computers "behind them" on private networks. An incomplete and very oversimplified approximation:</p>
-<pre class="mermaid"><code>graph TD
-   U[CMS User - Your computer] --&gt; D[Hopkins/VPN] --&gt; B[Login nodes]
-   V[dbGaP User - Your computer] --&gt; S[SAFE Desktop] --&gt; B[Login nodes]
-   B([Login nodes]) --&gt; E[Compute node1]
-   B([Login nodes]) --&gt; F[Compute node2]
-   B([Login nodes]) --&gt; G[Compute node3]</code></pre>
-<h2 id="public-facing-login-and-transfer">Public-facing: Login and Transfer<a class="headerlink" href="#public-facing-login-and-transfer" title="Anchor link to this section for reference">&para;</a></h2>
-<p>The login and transfer nodes are accessible to the wider Internet. 
-For security reasons, the web portal is only available to computers on Hopkins networks. If you are not on a Hopkins campus, that means that you need to use the VPN to be able to see that node.</p>
-<ul>
-<li><strong>login</strong>: Normally jhpce01.jhsph.edu and jhpce02.jhsph.edu</li>
-<li><strong>transfer</strong>: <mark class="critic">jhpce-transfer01.jhsph.edu</mark></li>
-<li><strong>web portal</strong>: <mark class="critic"><a href="https://jhpce-app02.jhsph.edu">jhpce-app02.jhsph.edu</a></mark></li>
-</ul>
 <h2 id="ssh-is-the-primary-method">SSH Is The Primary Method<a class="headerlink" href="#ssh-is-the-primary-method" title="Anchor link to this section for reference">&para;</a></h2>
 <p>Access to the JHPCE cluster requires the use of SSH.</p>
 <p>SSH stands for Secure SHell. SSH is actually a set of internet standard protocols. Programs implementing these protocols include both command line interface (CLI) tools and those with graphic user interfaces (GUI).  They all enable you to make secure, encrypted connections from one computer to the next.</p>
@@ -6322,12 +6379,10 @@ We have a web server named [jhpce-app02.jhsph.edu](https://jhpce-app02.jhsph.edu
 <p>Members of the dbGaP community <strong>MUST</strong> use one of these two services to access JADE in order to meet the requirements of the NIST 800-171 security standard.</p>
 <p>More information about them including links to application forms can be found in <a href="../access/safe-safer-desktops.md">our page</a>.</p>
 <h2 id="file-transfers">File Transfers<a class="headerlink" href="#file-transfers" title="Anchor link to this section for reference">&para;</a></h2>
-<p>We have a transfer server <mark class="critic">jhpce-transfer01.jhsph.edu</mark> for file transfers into and out of the cluster. It is connected by a 40G Ethernet link to Hopkins networks.
-This computer also offers a Globus Endpoint service (described
-<a href="../globus-jade/">here</a>) for transfers from personal computers and other institutions.</p>
+<p>JADE does not yet (20261129) have a dedicated transfer server. We plan on deploying one. That will take over the SFTP duties currently provided by the login node, and add a Globus Endpoint service (described <a href="../globus-jade/">here</a>).</p>
 <p>Transferring data <em>into or out of the cluster</em> is documented <a href="../../../access/file-transfer/">here</a>.</p>
 <p>The login nodes SHOULD NOT be used for file transfers into and out of the cluster beyond extremely trivial cases. Their connections are four times slower and they are relied upon by all of your peers.</p>
-<p>Please use compute nodes for transfers <em>WITHIN the cluster</em>. For example, copying significant volumes of files from one file system to another, such as <code>/dcs05/a-place/</code> to <code>/dcs07/somewhere-else/</code>. Information about doing that can be found <a href="../../../files/copying-files/">here</a></p>
+<p>Please use compute nodes for transfers <em>WITHIN the cluster</em>. For example, copying significant volumes of files from one file system to another, such as <code>/data/cms/c55548/shared/a-place/</code> to <code>/somewhere-else/</code>. Information about doing that can be found <a href="../../../files/copying-files/">here</a></p>
 <div class="footnote">
 <hr />
 <ol>
@@ -6356,7 +6411,7 @@ This computer also offers a Globus Endpoint service (described
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 30, 2026 23:14:38 UTC">October 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 29, 2026 05:20:18 UTC">November 29, 2026</span>
   </span>
 
     
