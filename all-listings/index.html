@@ -8080,7 +8080,67 @@ tags:
 :    The definition you are seeking. (But not the droids.)
 </code></pre><pre class="mermaid"><code>graph LR
    A[Your computer] --&gt; B[Login nodes]
-   B[Login nodes] --&gt; C[(Compute nodes)]</code></pre><pre><span></span><code>  - attr_list
+   B[Login nodes] --&gt; C[(Compute nodes)]</code></pre><pre class="mermaid"><code>graph TD                                                                        
+   %% Define main boxes
+   YOU[Your computer]
+   HNET[\Hopkins network&lt;br&gt;or VPN\]
+   SNET[\Secure JADE-dedicated&lt;br&gt;network\]
+   LN[Login node]
+   Cnodes@{ shape: procs, label: "Compute nodes" }
+   OOD[Open OnDemand]
+   SD[SAFE Desktop&lt;br&gt;- Citrix -]
+   SS[SLURM server]
+   %% access protocols
+   SSH(SSH / SFTP)
+   WEB(WEB)
+   %% User groupings
+   UMOST([CMS/misc/sysadmin Users])
+   UNIST([dbGaP/nist800171 Users])
+   UALL([ALL USERS]) 
+
+   %% Relationships
+   %% First step
+   YOU --&gt; HNET
+   HNET --&gt; SSH
+   HNET e4web@--&gt; WEB
+   %% ssh/sftp path
+   SSH --&gt; UMOST
+   UMOST --&gt; SNET
+   SSH --&gt; UNIST
+   UNIST --&gt; SD
+   %% web access path
+   WEB e2web@--&gt; UALL
+
+   %% Secure net sits in front of JADE
+   SD --&gt; SNET
+   UALL e1web@--&gt; SNET
+   SNET --&gt; LN
+   SNET e3web@--&gt; OOD
+   %% everyone goes through SLURM
+   OOD --&gt; SS
+   LN --&gt; SS
+   SS --&gt; Cnodes       
+
+   %% Styling      
+   %% orange = computer
+   %% blue = access protocol
+   %% green = user groups
+   classDef my_computer stroke:orange,stroke-width:2px
+   class YOU,LN,Cnodes,OOD,SD my_computer
+   classDef my_protocol stroke:blue,stroke-width:7px
+   class SSH,WEB my_protocol
+   classDef my_green stroke:green,stroke-width:5px
+   class UMOST,UNIST,UALL my_green
+   style SS stroke:purple
+   %% line styling
+   classDef web_path stroke:teal,stroke-width:5px
+   %% A mermaid bug caused only 1 instance of a color-focused
+   %% classDef to work. My workaround was defining multiple
+   %% copies &amp; only using each once.
+   class e1web web_path
+   class e2web web_path
+   class e3web web_path
+   class e4web web_path</code></pre><pre><span></span><code>  - attr_list
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
