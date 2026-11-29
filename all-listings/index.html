@@ -7896,7 +7896,7 @@ ForwardX11Timeout=0
    LN[Login node]
    Cnodes@{ shape: procs, label: "Compute nodes" }
    OOD[Open OnDemand]
-   SD[SAFE Desktop]
+   SD[SAFE Desktop&lt;br&gt;- Citrix -]
    SS[SLURM server]
    %% access protocols
    SSH(SSH / SFTP)
@@ -7910,7 +7910,7 @@ ForwardX11Timeout=0
    %% First step
    YOU --&gt; HNET
    HNET --&gt; SSH
-   HNET --&gt; WEB
+   HNET e4web@--&gt; WEB
    %% ssh/sftp path
    SSH --&gt; UMOST
    UMOST --&gt; SNET
@@ -7933,11 +7933,11 @@ ForwardX11Timeout=0
    %% orange = computer
    %% blue = access protocol
    %% green = user groups
-   classDef my_computer stroke:orange
+   classDef my_computer stroke:orange,stroke-width:2px
    class YOU,LN,Cnodes,OOD,SD my_computer
-   classDef my_protocol stroke:blue
+   classDef my_protocol stroke:blue,stroke-width:7px
    class SSH,WEB my_protocol
-   classDef my_green stroke:green,stroke-width:2px
+   classDef my_green stroke:green,stroke-width:5px
    class UMOST,UNIST,UALL my_green
    style SS stroke:purple
    %% line styling
@@ -7947,7 +7947,8 @@ ForwardX11Timeout=0
    %% copies &amp; only using each once.
    class e1web web_path
    class e2web web_path
-   class e3web web_path</code></pre><h2><a class="heading" href="..//jade/transition/deltas-cms-details/">Change details</a></h2><a class="url" href="..//jade/transition/deltas-cms-details/">/jade/transition/deltas-cms-details/</a><pre><span></span><code>Character<span class="w">       </span>Name
+   class e3web web_path
+   class e4web web_path</code></pre><h2><a class="heading" href="..//jade/transition/deltas-cms-details/">Change details</a></h2><a class="url" href="..//jade/transition/deltas-cms-details/">/jade/transition/deltas-cms-details/</a><pre><span></span><code>Character<span class="w">       </span>Name
 ----------<span class="w">      </span>----------<span class="w"> </span>
 c<span class="w">               </span>cms
 d<span class="w">               </span>dbgap
