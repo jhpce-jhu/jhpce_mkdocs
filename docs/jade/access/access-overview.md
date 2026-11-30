@@ -30,13 +30,14 @@ The first thing to think about is whether you're trying to log in with SSH (or S
 
 Second, if you're trying to use SSH/SFTP, figure out to which user community your account belongs. dbGaP and nist800171 accounts (which begin with 'd-' & 'n-' respectively) need to first log into a SAFE or SAFER Desktop Windows 11 computer using Citrix software.
 
-Key to box and line colors:
+**KEY to box and line colors:**
 
-- orange = computers you wind up logged onto
-- blue = access protocol you are using
-- green = groups of users (by community)
-- purple = Users access compute nodes by submitting interactive or batch SLURM jobs, which are handled by a dedicated server.
-- dark green arrows = the path web users take
+- orange rectangles == computers you wind up logged onto
+- blue rounded rectangles == access protocol you are using
+- green ovals == groups of users (by community)
+- purple box == Users access compute nodes by submitting interactive or batch SLURM jobs, which are handled by a dedicated server.
+- parallelograms == particularly important networks
+- dark green arrows == the path web users take (as opposed to SSH/SFTP)
 
 ```mermaid
 graph TD                                                                        
