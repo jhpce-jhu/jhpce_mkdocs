@@ -47,6 +47,29 @@ nav:
          - Wishlist: ourtools/wishlist.md
          - Page Tags Index: ourtools/site-tag-list.md
     - FAQ: help/faq.md
+    - Job scheduler (SLURM): 
+      - Getting Started: slurm/getting-started.md
+      - About Jobs: slurm/about-jobs.md
+      - Partitions: slurm/partitions.md
+      - Memory Usage: slurm/ram.md
+      - Time Limits: slurm/time-limits.md
+      - Command tips and reference:
+        - Most useful cmds: slurm/slurm-commands-ref.md
+        - slurmpic tips: slurm/slurmpic.md
+        - sacct tips: slurm/tips-sacct.md
+        - sacctmgr tips: slurm/tips-sacctmgr.md
+        - scontrol tips: slurm/tips-scontrol.md
+        - squeue tips: slurm/tips-squeue.md
+        - reportseff tips: slurm/tips-reportseff.md
+      - Interactive Jobs: slurm/interactive-jobs.md
+      - Crafting Batch Jobs: slurm/crafting-jobs.md
+      - Monitoring Your Jobs: slurm/monitoring.md
+      - When Will My Job Start?: slurm/whenstart.md
+      - Quality of Service (QOS): slurm/qos.md
+      - Job Environment: slurm/environment.md
+      - Node Features: slurm/node-features.md
+      - Example User Guides: slurm/user-guide-collection.md
+      - SLURM FAQ: slurm/slurm-faq.md
     - Accessing our clusters:
       - Overview: access/access-overview.md
       - SSH: access/ssh.md
@@ -61,6 +84,12 @@ nav:
         - Overview: access/file-transfer.md
         - Globus: access/globus.md
         - OneDrive via rclone: access/onedrive.md
+    - Web Portal (JHPCE):
+      - GUI Applications: portal/web-apps.md
+      - Datacatalog: portal/datacatalog.md
+      - Self Service MFA, Password Requests : portal/web-reset.md
+    - Web Portal (JADE):
+      - Overview: ood/jade-ood-overview.md
     - Managing Files:
       - Files Overview: files/files-overview.md
       - Storage Tips: storage/storage-tips.md
@@ -109,29 +138,6 @@ nav:
       - OpenAI Codex: ai/codex.md
       - Claude: ai/claude-example.md
       - JHU Generative AI Resources: help/images/JHU_Generative_AI_Resources.pdf
-    - Job scheduler (SLURM): 
-      - Getting Started: slurm/getting-started.md
-      - About Jobs: slurm/about-jobs.md
-      - Partitions: slurm/partitions.md
-      - Memory Usage: slurm/ram.md
-      - Time Limits: slurm/time-limits.md
-      - Command tips and reference:
-        - Most useful cmds: slurm/slurm-commands-ref.md
-        - slurmpic tips: slurm/slurmpic.md
-        - sacct tips: slurm/tips-sacct.md
-        - sacctmgr tips: slurm/tips-sacctmgr.md
-        - scontrol tips: slurm/tips-scontrol.md
-        - squeue tips: slurm/tips-squeue.md
-        - reportseff tips: slurm/tips-reportseff.md
-      - Interactive Jobs: slurm/interactive-jobs.md
-      - Crafting Batch Jobs: slurm/crafting-jobs.md
-      - Monitoring Your Jobs: slurm/monitoring.md
-      - When Will My Job Start?: slurm/whenstart.md
-      - Quality of Service (QOS): slurm/qos.md
-      - Job Environment: slurm/environment.md
-      - Node Features: slurm/node-features.md
-      - Example User Guides: slurm/user-guide-collection.md
-      - SLURM FAQ: slurm/slurm-faq.md
     - User Guides/Tutorials:
       - GPU: 
         - Using GPUs on JHPCE: gpu/gpu-info.md
@@ -140,12 +146,6 @@ nav:
       - Navigating Deep Directory Trees: files/deep-paths.md
       - SED Modifying Files en Masse: files/sed-tips.md
       - Using FreeIPA: sw/freeipa.md
-    - Web Portal (JHPCE):
-      - GUI Applications: portal/web-apps.md
-      - Datacatalog: portal/datacatalog.md
-      - Self Service MFA, Password Requests : portal/web-reset.md
-    - Web Portal (JADE):
-      - Overview: ood/jade-ood-overview.md
     - JADE:
       - About: jade/jade-overview.md
       - New JADE User Form: jade/new-users-form.md
@@ -173,10 +173,6 @@ nav:
           - Globus: jade/access/globus-jade.md
       - Data Locations:
         - Path summary chart (pdf): jade/images/jade-path-summary-table.pdf
-    - C-SUB:
-      - What Is The C-SUB?: csub/csub-overview.md
-      - New User: csub/new-csub-users.md
-      - C-SUB Orientation (pdf): orient/images/latest-csub-orient.pdf
 #
 # Example of three-level topic syntax
 #   - Storage:
