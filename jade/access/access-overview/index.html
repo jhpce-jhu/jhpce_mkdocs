@@ -6552,13 +6552,14 @@
 <p>The "Secure JADE-dedicated network" is a network managed by central IT@JH. It is deny-by-default, and only allows certain kinds of connections. It actively monitors outgoing connections started on the JADE side to try to determine which to allow (because they follow legitimate, acceptable patterns).</p>
 <p>The first thing to think about is whether you're trying to log in with SSH (or SFTP) versus using the Open OnDemand web portal.</p>
 <p>Second, if you're trying to use SSH/SFTP, figure out to which user community your account belongs. dbGaP and nist800171 accounts (which begin with 'd-' &amp; 'n-' respectively) need to first log into a SAFE or SAFER Desktop Windows 11 computer using Citrix software.</p>
-<p>Key to box and line colors:</p>
+<p><strong>KEY to box and line colors:</strong></p>
 <ul>
-<li>orange = computers you wind up logged onto</li>
-<li>blue = access protocol you are using</li>
-<li>green = groups of users (by community)</li>
-<li>purple = Users access compute nodes by submitting interactive or batch SLURM jobs, which are handled by a dedicated server.</li>
-<li>dark green arrows = the path web users take</li>
+<li>orange rectangles == computers you wind up logged onto</li>
+<li>blue rounded rectangles == access protocol you are using</li>
+<li>green ovals == groups of users (by community)</li>
+<li>purple box == Users access compute nodes by submitting interactive or batch SLURM jobs, which are handled by a dedicated server.</li>
+<li>parallelograms == particularly important networks</li>
+<li>dark green arrows == the path web users take (as opposed to SSH/SFTP)</li>
 </ul>
 <pre class="mermaid"><code>graph TD                                                                        
    %% Define main boxes
@@ -6698,7 +6699,7 @@ We have a web server named [jhpce-app02.jhsph.edu](https://jhpce-app02.jhsph.edu
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 29, 2026 06:10:28 UTC">November 29, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 02:07:11 UTC">November 30, 2026</span>
   </span>
 
     
