@@ -1,6 +1,7 @@
 # No TABs allowed in this file. None. Your editor may try to insert some.
 # Beware, this is YAML and YAML CARES. A LOT. (too much)
 
+#site_name: JHPCE - Joint High Performance Computing Exchange<br>JASPER - JHPCE Advanced Scientific Platform Enabling Research-Computing<br>JADE - JHPCE Advanced Data Enclave
 site_name: JHPCE
 site_url: https://jhpce.jhu.edu/
 
@@ -189,7 +190,7 @@ theme:
   name: material
   custom_dir: overrides
   # https://squidfunk.github.io/mkdocs-material/setup/changing-the-logo-and-icons/#changing-the-logo-and-icons
-  logo: images/sph-logo.svg
+  logo: images/JHU.logo_vertical.white.svg
   palette:
     - scheme: default
       toggle:
