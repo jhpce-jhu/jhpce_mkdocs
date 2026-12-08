@@ -193,3 +193,8 @@ summary,
   display: inline-flex;
   align-items: center;
 }
+
+/* Trying to set font size to see if that passes */
+html {
+  font-size: 137.5%; /* Increases overall UI and text scale */
+}
