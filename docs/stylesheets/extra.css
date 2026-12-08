@@ -150,7 +150,7 @@ THAT MAY NOW BE MORE LIKELY TO HAPPEN because I undid the prev settings.
   width: 30%;
 }
 
-/* Enforce 44x44px enhanced target size on buttons, form controls, and UI icons */
+* Enforce 44x44px enhanced target size on buttons, form controls, and UI icons */
 button,
 [role="button"],
 input[type="button"],
@@ -195,6 +195,6 @@ summary,
 }
 
 /* Trying to set font size to see if that passes */
-html {
+/* html {
   font-size: 137.5%; /* Increases overall UI and text scale */
-}
+} */
