@@ -6558,7 +6558,7 @@ ftp&gt; exit
 <span class="go">       20 plot1.sh</span>
 <span class="go">       83 test1.sh</span>
 <span class="go">        0 zzz-test.txt</span>
-</code></pre><h2><a class="heading" href="..//access/ssh/">SSH</a></h2><a class="url" href="..//access/ssh/">/access/ssh/</a><pre lang="english"><code>
+</code></pre><h2><a class="heading" href="..//access/ssh/">SSH</a></h2><a class="url" href="..//access/ssh/">/access/ssh/</a><pre><code>
 [bobsmith@Bobs-Mac ~] $ <b>ssh bsmith@jhpce01.jhsph.edu </b>
 (bsmith@jhpce01.jhsph.edu) Password: <i>Bob types his JHPCE password</i>
 (bsmith@jhpce01.jhsph.edu) Verification code: <i>Bob types the 6-digit code from Google Authenticator</i>
@@ -6585,7 +6585,7 @@ bsmith       21G                100G
 --------------------------------------
 
 [bsmith@jhpce01 ~]$ 
-</code></pre><pre lang="english"><code>
+</code></pre><pre><code>
 [bobsmith@Bobs-Mac ~] $ <b>ssh-keygen -t ecdsa </b>
 Generating public/private ecdsa key pair.
 Enter file in which to save the key (/Users/BobSmith/.ssh/id_ecdsa): 
@@ -6602,7 +6602,7 @@ The key's randomart image is:
 |    o .   .  .   |
 |     .   A.o.    |
 +----[SHA256]-----+
-</code></pre><pre lang="english"><code>
+</code></pre><pre><code>
 [bobsmith@Bobs-Mac ~] $ <b>ssh-agent</b>
 SSH_AUTH_SOCK=/var/folders/xb/8jxv_1495w7f7ym9w89ksg8m0000gn/T//ssh-IAaQtZb85RG5/agent.63154; export SSH_AUTH_SOCK;
 SSH_AGENT_PID=63155; export SSH_AGENT_PID;
@@ -6611,12 +6611,12 @@ echo Agent pid 63155;
 [bobsmith@Bobs-Mac ~] $ <b>ssh-add </b>
 Enter passphrase for /Users/bobsmith/.ssh/id_ecdsa: ***Passphrase Entered***
 Identity added: /Users/bobsmith/.ssh/id_ecdsa (bobsmith@Bobs-Mac.local)
-</code></pre><pre lang="english"><code>
+</code></pre><pre><code>
 [bobsmith@Bobs-Mac ~] $ <b>cat ~/.ssh/id_ecdsa.pub | ssh bsmith@jhpce01.jhsph.edu 'cat &gt;&gt; ~/.ssh/authorized_keys'</b>
 (bsmith@jhpce01.jhsph.edu) Password: <i>Enter your JHPCE Password</i>
 (bsmith@jhpce01.jhsph.edu) Verification code: <i>Enter your Google Authenticator Code</i>
 Bobs-Mac$
-</code></pre><pre lang="english"><code>
+</code></pre><pre><code>
 [bobsmith@Bobs-Mac ~] $ <b>ssh bsmith@jhpce01.jhsph.edu </b>
 Last failed login: Mon Apr  7 09:42:08 EDT 2025 from 174.172.134.59 on ssh:notty
 Last login: Mon Apr  7 09:23:33 2025 from 174.172.134.59
