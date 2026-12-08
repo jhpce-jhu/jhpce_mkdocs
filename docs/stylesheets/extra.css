@@ -177,6 +177,7 @@ summary,
 }
 
 /* Keep left-aligned text in sidebar navigation links while preserving 44px height */
+/* Failed when set to 8, but buttons looked huge. Reducing to 2 */
 .md-nav__link {
   justify-content: flex-start;
   padding-top: 2px;
