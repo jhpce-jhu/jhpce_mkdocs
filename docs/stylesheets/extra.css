@@ -179,8 +179,8 @@ summary,
 /* Keep left-aligned text in sidebar navigation links while preserving 44px height */
 .md-nav__link {
   justify-content: flex-start;
-  padding-top: 1px;
-  padding-bottom: 1px;
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
 
 /* Standalone links outside of running paragraph text (e.g., lists, cards, tables) */
