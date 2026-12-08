@@ -913,8 +913,8 @@ Jeffrey has found that the free [MacDown](https://macdown.uranusjr.com) editor i
 
 It renders most of Material for MkDocs material correctly, but not all. This is another reason why it is useful to run "mkdocs serve" locally, so you can see in a web browser the results of your edits.
 
-There are preferences that are worth enabling. [This page](https://www.markdownguide.org/tools/macdown/) lists the MarkDown elements which are enabled and disabled by default.
-[This page](https://www.markdownguide.org/extended-syntax/#overview) discusses extended syntax and the site has other interesting MarkDown reference information.
+There are preferences that are worth enabling. [This page from the Markdown Guide](https://www.markdownguide.org/tools/macdown/) lists the MarkDown elements which are enabled and disabled by default.
+[This other page from the Markdown Guide](https://www.markdownguide.org/extended-syntax/#overview) discusses extended syntax and the site has other interesting MarkDown reference information.
 
 One handy feature: If you copy a web URL, highlight some text in your source code, then click on the link insert symbol in the toolbar, it will automatically paste in the URl as it inserts the square brackets and parentheses to create a URL.
 
@@ -945,7 +945,7 @@ But the only three icons available are LAME LAME LAME in both resolution and app
 
 You can define a new icon to go with a status, but how to do that in the css file (`docs/stylesheets/extra.css`) isn't clear to me.
 
-[This page](https://www.starfallprojects.co.uk/blog/material-custom-status/#enable-the-feature) goes the furthest to document exactly how to do this, although they used this to define the word BETA rather than using an icon.
+[This page from the Starfall site](https://www.starfallprojects.co.uk/blog/material-custom-status/#enable-the-feature) goes the furthest to document exactly how to do this, although they used this to define the word BETA rather than using an icon.
 
 [See also https://squidfunk.github.io/mkdocs-material/customization/#additional-css](https://squidfunk.github.io/mkdocs-material/customization/#additional-css)
 
