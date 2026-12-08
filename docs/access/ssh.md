@@ -21,7 +21,7 @@ You can also allow the use of SSH keys to help smooth the login process with a p
 
 Here is what a normal ssh connection looks like to login to the jhcpe01.jhsph.edu login node as user "bsmith", coming from his Mac named "Bobs-Mac".
 
-<pre lang="console" lang="english"><code>
+<pre lang="english"><code>
 [bobsmith@Bobs-Mac ~] $ <b>ssh bsmith@jhpce01.jhsph.edu </b>
 (bsmith@jhpce01.jhsph.edu) Password: <i>Bob types his JHPCE password</i>
 (bsmith@jhpce01.jhsph.edu) Verification code: <i>Bob types the 6-digit code from Google Authenticator</i>
@@ -75,7 +75,7 @@ For Mac or Windows users, you can use the following steps.
 
 1) Generate your private and public keys on your local system, run "ssh-keygen -t ecdsa".  When asked "Enter file in which to save the key", you should use the default answer. When asked to enter a passphrase, please choose a secure passphrase/password to securely store your keys.
 
-<pre lang="console" lang="english"><code>
+<pre lang="english"><code>
 [bobsmith@Bobs-Mac ~] $ <b>ssh-keygen -t ecdsa </b>
 Generating public/private ecdsa key pair.
 Enter file in which to save the key (/Users/BobSmith/.ssh/id_ecdsa): 
@@ -95,7 +95,7 @@ The key's randomart image is:
 </code></pre>
 
 2) Run "ssh-agent" and "ssh-add" to enable ssh-agent on your local system.  This will enble you to use your keys without having to use your Passphrase every time you use them.  You will need to run these 2 commands each time you reboot your local system.
-<pre lang="console" lang="english"><code>
+<pre lang="english"><code>
 [bobsmith@Bobs-Mac ~] $ <b>ssh-agent</b>
 SSH_AUTH_SOCK=/var/folders/xb/8jxv_1495w7f7ym9w89ksg8m0000gn/T//ssh-IAaQtZb85RG5/agent.63154; export SSH_AUTH_SOCK;
 SSH_AGENT_PID=63155; export SSH_AGENT_PID;
@@ -106,7 +106,7 @@ Enter passphrase for /Users/bobsmith/.ssh/id_ecdsa: ***Passphrase Entered***
 Identity added: /Users/bobsmith/.ssh/id_ecdsa (bobsmith@Bobs-Mac.local)
 </code></pre>
 3) Copy your ssh public key up to the JHPCE cluster.  Please be sure to replace the "bsmith" in the example below with your JHPCE login ID.
-<pre lang="console" lang="english"><code>
+<pre lang="english"><code>
 [bobsmith@Bobs-Mac ~] $ <b>cat ~/.ssh/id_ecdsa.pub | ssh bsmith@jhpce01.jhsph.edu 'cat >> ~/.ssh/authorized_keys'</b>
 (bsmith@jhpce01.jhsph.edu) Password: <i>Enter your JHPCE Password</i>
 (bsmith@jhpce01.jhsph.edu) Verification code: <i>Enter your Google Authenticator Code</i>
