@@ -149,3 +149,46 @@ THAT MAY NOW BE MORE LIKELY TO HAPPEN because I undid the prev settings.
   height: 30%;
   width: 30%;
 }
+
+* Enforce 44x44px enhanced target size on buttons, form controls, and UI icons */
+button,
+[role="button"],
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+input[type="checkbox"],
+input[type="radio"],
+select,
+summary,
+.md-icon,
+.md-header__button,
+.md-nav__link,
+.md-tabs__link,
+.md-footer__link,
+.md-top,
+.md-clipboard,
+.headerlink {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* Keep left-aligned text in sidebar navigation links while preserving 44px height */
+.md-nav__link {
+  justify-content: flex-start;
+  padding-top: 1px;
+  padding-bottom: 1px;
+}
+
+/* Standalone links outside of running paragraph text (e.g., lists, cards, tables) */
+.md-typeset li > a:only-child,
+.md-typeset td > a:only-child,
+.md-button {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
