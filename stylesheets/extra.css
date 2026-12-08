@@ -137,6 +137,7 @@ THAT MAY NOW BE MORE LIKELY TO HAPPEN because I undid the prev settings.
 /* ==========================================
    END - ORIGINAL SETTINGS (PRESERVED)
    ========================================== */
+
 .md-header__button.md-logo {
   margin-top: 0;
   margin-bottom: 0;
@@ -195,6 +196,19 @@ summary,
 }
 
 /* Trying to set font size to see if that passes */
-/* html {
+html {
   font-size: 137.5%; /* Increases overall UI and text scale */
+} 
+
+/* nav a, 
+.navbar-nav .nav-link .nav-item .nav-container .nav-title .nav-icon .nav-list {
+  font-size: 24px;
 } */
+
+.md-nav--primary .md-nav__link {
+  font-size: 0.85rem;  /* default is about 0.7rem */
+}
+
+.md-sidebar--primary .md-nav__item {
+  font-size: 0.95rem;  /* default is about 0.7rem */
+}
