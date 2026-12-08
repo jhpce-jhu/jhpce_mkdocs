@@ -54,25 +54,27 @@ These ACE rules are displayed and manipulated by two commands:
 
 ## **Access Control Entry (ACE)**
 
-An ***ACE***, or ***Access Control Entry***, is a single control statement, indicating the access of a specific entity (usually a user or group). Thus, an Access Control List (ACL) is a list of ACEs. We here discuss some simple and common options for an ACE, but for a full description see the nfs4_acl(5) man page. A [later section](#ace-flags-explained) of this page gives the meaning for each of the single characters that are combined in ACEs to create cryptic strings like "rwaDxtTcCy"
+An ***ACE***, or ***Access Control Entry***, is a single control statement, indicating the access of a specific entity (usually a user or group). Thus, {==an Access Control List (ACL) is a list of ACEs==}. We here discuss some simple and common options for an ACE, but for a full description see the nfs4_acl(5) man page. A [later section](#ace-flags-explained) of this page gives the meaning for each of the single characters that are combined in ACEs to create cryptic strings like "rwaDxtTcCy"
 
 We will begin with the structure of an ACE:
 
 ```
-access type:[flags]:principal:permissions
+access_type:[flags]:principal:permissions
 ```
 
-All parts are required for every operation, though the `[flags]` section may be empty. Therefore all of your ACEs will always contain three colons.
+All parts are required for every operation, though the `[flags]` section may be empty. Therefore _all of your ACEs will always contain three colons_.
 
-**access type**
-: A (for Allow) (A D (for Deny) can be specified, but it is not needed & leads to trouble.)
+**access_type**
+: A (for Allow)
+: D (for Deny) This can be specified, but it is not needed & usually leads to trouble -- stick with the approach of not including access rather than explicitly denying.[^3]
+[^3]: Sysadmins: We DO use a Deny ACL in one place, `jade:/transfer/out/cms/<cdua>/<username>` vi templates/template.acl
 
 **flags**
 : **g** - If present, this means that this ACE applies to group principals, not user principals.
 : **fdi** - If present, this set of flags mean that the ACE is to be inherited.
 
 **principal**
-: The principal is the *entity* to which the ACE applies. These include user, group and everyone, either specific (a username) or generic (`OWNER@`). See below.
+: The principal is the *entity* to which the ACE applies. These include user, group and everyone, either specific (a user or group name) or generic (`OWNER@` and `GROUP@`). See below.
 : A key thing to know is that JHPCE uses a *Kerberos* database to store user and group information for all of our clusters, and that our *NFSv4* (Network File System, version 4) file systems look to that Kerberos database for ownership and permission information. Kerberos databases can hold information for one or more *domains*. JHPCE-maintained clusters only contains one domain and that is "cm.cluster"
 : **entity@domain** – Therefore our user and group principals have the form of **name@cm.cluster** If you fail to provide the full name for a principal, your ACL commands will fail.
 : **OWNER@** – This special principal refers to the owner of the file/directory. It must always be present. This means every file must have an @OWNER ACE in its ACL.
@@ -80,7 +82,7 @@ All parts are required for every operation, though the `[flags]` section may be 
 : **EVERYONE@** – This is a special catch-all principal which applies to any entity that is not matched by any of the above. Think of this as equivalent to “other” (aka “world”) in the traditional UNIX/Linux permissions model.
 
 **permissions**
-These can be combinations of the capitalized letters R, W, and X, or combinations of single letters like "rwaDxtTcCy", which are described in[this section](#ace-flags-explained). 
+: These can be combinations of the 'symbolic' capitalized letters R, W, and X, or combinations of the 'specific' single letters like "rwaDxtTcCy", which are described in [this section](#ace-flags-explained). 
 
 ## **Important Big-Picture Notes and Suggestions**
 

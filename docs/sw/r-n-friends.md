@@ -7,11 +7,23 @@ title: Running R in JHPCE
 
 ## R Basics
 
-There are a number of ways to run R on the JHPCE cluster.  There is a text-based version of R which is available as a module.  We also have a way to run rstudio over the X11 interface. We have a way to run Rstudio Server through an ssh tunnel.  Lastly we have a way to run Rstudio Server through our Web Application Server.
+There are a number of ways to run R on the JHPCE cluster:
 
-During orientation, participants are shown a number of example files stored in a directory copied into new account home directories. There is a copy of the latest set of those in the directory /jhpce/shared/jhpce/class-scripts/.  We have one set for users of the main cluster and a second for users of the C-SUB.  You can copy the latest files into your home directory with this command, replacing "*clustername*" with either "jhpce" or "c-sub"
+-  A text-based version of R, which is available as a module called `conda_R`.
+-  We also have a way to run `rstudio` over the X11 Windows graphic interface.
+-  We have a way to run `Rstudio Server` through an ssh tunnel.
+-  Lastly we have a way to run Rstudio Server through our Web Application Server [https://jhpce-app02.jhsph.edu](https://jhpce-app02.jhsph.edu)
+
+During new user orientation, participants are shown a number of example files stored in a `~/class-scripts` directory copied into new account home directories.
+
+<!--
+20261208 JRT commented out this paragraph b/c he (1) suspects that the latest class scripts for the jhpce cluster haven't been sync'd to the named directory and (2) the C-SUB is retired & he probably made changes to C-SUB files when creating new JADE
+accounts.
+
+There is a copy of the latest set of those in the directory /jhpce/shared/jhpce/class-scripts/.  We have one set for users of the main cluster and a second for users of the C-SUB.  You can copy the latest files into your home directory with this command, replacing "*clustername*" with either "jhpce" or "c-sub"
 `rsync -av /jhpce/shared/jhpce/slurm/class-scripts/clustername/ $HOME/class-scripts/`
 For that rsync command to work correctly, there needs to be a trailing slash on the path to the originals of the class-scripts.
+-->
 
 ## Ways to run R on JHPCE
 
@@ -48,7 +60,7 @@ Type 'q()' to quit R.
 
 #### Running R in batch mode
 
-In $HOME/class-scripts/R-demo there is an example of submitting an R job on the cluster.  You'll note that there are two files here, a SLURM batch job file and an R program file. Here is an example of running an R session interactively.
+In `$HOME/class-scripts/R-demo` there is an example of submitting an R job on the cluster.  Please note that there are two required files here: a SLURM batch job script and an R program file. Here is an example of creating & running a simple R batch job.
 
 1. Write your R source in a file with .r extension (e.g. plot1.r). Here is what the example file looks like:
 ```
@@ -70,7 +82,7 @@ lines(trucks, type="o", pch=22, lty=2, col="red")
 title(main="Autos", col.main="red", font.main=4)
 ```
 
-2. Write a submit job script (e.g. plot1.sh)
+2. Write a batch job script (e.g. `plot1.sh`)
 ```
 [test@login31 R-demo]$ cat plot1.sh 
 #!/bin/bash
@@ -95,14 +107,14 @@ Submitted batch job 3177833
            3177833    shared plot1.sh    test  R       0:03      1 compute-095
 ```
 
-5. When the job is finished, the output files are created in your Current Working Directory
+5. When the job is finished, the output files are (by default, unless you have used a SLURm directive like `--output`) created in same directory as you were located when you submitted the batch job. In this example, that is your home directory.
 ```
 -rw-r--r--    1 test test        22 Mar 13 16:29  slurm-3177833.out
 -rw-r--r--    1 test test      4988 Mar 13 16:29  plot1-R-results.pdf
 ```
 
-6. Look at the result file, plot1-R-results.pdf; you can use xpdf to view it if you have set X11 forward when login.
-   Otherwise, you need download the file to local machine to view it.
+6. Look at the result file, `plot1-R-results.pdf`; you can use `xpdf` to view it if you have set X11 forwarding when logging in (see below).
+   Otherwise, you need download the file to your local machine to view it.
 ```
 [test@login31 ~]$ xpdf plot1-R-results.pdf
 ```
@@ -110,9 +122,9 @@ Submitted batch job 3177833
 ### Running the X11 version of RStudio
 
 !!! Note "Note"
-    In order to run the X11 version of Rstudio, you need to have X11 setup on your local system.
-    - For Windows, MobaXterm has an X server built into it  
-    - For Mac, you need to have the XQuartz program installed (which requires a reboot), and you need to add the "-X" option to ssh:  
+    In order to run the X11 version of Rstudio, you need to have X11 support configured on your computer.
+    - For Windows, MobaXterm has an X server built into it and SSH Sessions by default enable X11.
+    - For Mac, you need to have the `XQuartz` program installed (which requires a reboot, so plan accordingly), and you need to add the "-X" option to ssh on the `Terminal.app` command line:  
     ```
     ssh -X yourusername@jhpce01.jhsph.edu
     ```
@@ -133,10 +145,9 @@ When you run rstudio, you should see the familiar graphical Rstudio interface co
 
 #### Resetting the Rstudio environment
 
-We have occasionally seen cases where Rstudio will fail to launch.  This can occur when the Rstudio environment
-either gets to large for your session to handle, or the environment becomes inconsistent in some way. There are 2 approaches to resolving this.
+We have occasionally seen cases where Rstudio will fail to launch.  This can occur when the Rstudio environment either gets to large for your session to handle, or the environment becomes inconsistent in some way. There are 2 approaches to resolving this.
 
-1.) You can request more RAM for your session.  We recommend 10G to start with, but if you need, say, 20G, you could use the following commands.
+1.) You can request more RAM for your session.  We recommend 10G to start with, but the size of your data files will determine how much you actually need. SLURM interactive and batch jobs will die if you use more memory than you specified.
 ```
 [test@login31 ~]$ srun --mem 20G --x11 --pty bash
 srun: job 3244191 queued and waiting for resources
@@ -146,7 +157,8 @@ Loading R/4.3
 (4.3)[test@compute-143 ~]$ module load rstudio
 (4.3)[test@compute-143 ~]$ rstudio
 ```
-2.) You may need to remove, or rename, the Rstudio environment and cache directories.  This can allow Rstudio to start running with a clean slate, though any saved session information you had will be reset.
+2.) You may need to remove, or rename, the Rstudio environment and cache directories, because their files are corrupted or too large, or something else.  That will cause Rstudio to start running with a clean slate. Consider renaming if you want to preserve accumulated settings and session info. This example uses the conservative approach of preserving your files:
+
 ```
 [test@login31 ~]$ srun --mem 20G --x11 --pty bash
 srun: job 3244192 queued and waiting for resources
