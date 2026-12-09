@@ -52,11 +52,11 @@ SLURM has many "knobs" that can be tuned to try to reach those goals. Some of th
 
 ### Priority access for Primary Investigator group members
 
-Our clusters (currently JHPCE and JADE) contain compute node hardware purchased, in the main, by primary investigators. Most of them choose to share their nodes with the larger community because they value collaboration and doing so reduces the costs of operating their nodes. We group nodes together into SLURM partions, each of which can have different rules applied to them. Those rules are part of implementing policies, such as giving members of a PI's research teams priority access to the hardware that team paid for.  As a general rule, this has resulted in having two sets of partitions: "private" ones for PI teams and "public" ones for everyone to use. (Details about partitions can be found at [here](../slurm/partitions.md].)
+Our clusters (currently JHPCE and JADE) contain compute node hardware purchased, in the main, by primary investigators. Most of them choose to share their nodes with the larger community because they value collaboration and doing so reduces the costs of operating their nodes. We group nodes together into SLURM partions, each of which can have different rules applied to them. Those rules are part of implementing policies, such as giving members of a PI's research teams priority access to the hardware that team paid for.  As a general rule, this has resulted in having two sets of partitions: "private" ones for PI teams and "public" ones for everyone to use. (Details about partitions can be found at [here](/slurm/partitions.md))
 
 ### Resource Limits
 
-Public partitions have rules in place which restrict the amount of each of the main types of job resources. For example, JHPCE's "shared" partition's definition includes a maximum job duration as well as a Quality of Service (QOS are described [here](../slurm/qos.md). The QOS for the shared partition limits the amount of RAM and CPUs that a user can consume at any one time.
+Public partitions have rules in place which restrict the amount of each of the main types of job resources. For example, JHPCE's "shared" partition's definition includes a maximum job duration as well as a Quality of Service (QOS are described [here](../slurm/qos.md)). The QOS for the shared partition limits the amount of RAM and CPUs that a user can consume at any one time.
 
 ### Per-job Priorities - Multifactor Job Priority
 
