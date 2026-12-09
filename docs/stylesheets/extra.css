@@ -183,6 +183,24 @@ THAT MAY NOW BE MORE LIKELY TO HAPPEN because I undid the prev settings.
   font-weight: bold;
 }
 
+/* MM - 2026-12-09 - Adding default forground and background colors for 
+                     dark and light options to meet Color contrast does not meet enhanced requirement  */
+
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #ffffff;
+  --md-default-fg-color: #1f2328;           /* Primary body text (~15.8:1 contrast) */
+  --md-default-fg-color--light: #424a53;    /* Secondary text / headings (~8.9:1 contrast) */
+  --md-typeset-a-color: #0969da;            /* Link text (~5.1:1 contrast) */
+}
+
+/* Dark Mode Overrides */
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #121212;           /* Deep dark background */
+  --md-default-fg-color: #e6edf3;           /* Primary body text (~15.2:1 contrast) */
+  --md-default-fg-color--light: #adbac7;    /* Secondary text / headings (~9.4:1 contrast) */
+  --md-typeset-a-color: #7299e1;            /* Desaturated link blue (~6.8:1 contrast) */
+}
+
 /* Below lines were an attemt to address the "Interactive element does not meet enhanced size"  Regardless of what was done, it still failed the SiteImprove metric */
 
 /* Enforce 44x44px enhanced target size on buttons, form controls, and UI icons */
