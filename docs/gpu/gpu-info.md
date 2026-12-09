@@ -120,7 +120,7 @@ As of July 2026, we have the following GPUs available:
 
 NVIDIA assigns different "Computing Capability" values to each GPU model. These values can be found [here](https://developer.nvidia.com/cuda-gpus), and help one determine what the GPU is capable of doing. Details can be found [here](https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capabilities). Specific descriptions for each generation as well as some specific CUDA routines to use with each are here: [7.x](https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability-7-x), [8.x](https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability-8-x), and [9.x](https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability-9-0)
 
-<center><table>
+<div class="center-table" markdown><table>
 <tr><td><strong>GPU Type</strong></td><td><strong>GRES  Option</strong></td><td><strong>Computing Capability</strong></td></tr>
 <tr><td>Nvidia Titan V with 11GB RAM</td><td>titanv</td><td>7.0</td></tr>
 <tr><td>Nvidia V100 with 32GB RAM</td><td>tesv100</td><td>7.0</td></tr>
@@ -128,7 +128,7 @@ NVIDIA assigns different "Computing Capability" values to each GPU model. These 
 <tr><td>Nvidia A100 with 80GB RAM</td><td>tesa100</td><td>8.0</td></tr>
 <tr><td>Nvidia H100 with 96GB RAM</td><td>tesh100</td><td>9.0</td></tr>
 <tr><td>Nvidia L40S with 46GB RAM</td><td>l40s</td><td>8.9</td></tr>
-</table></center>
+</table></div>
 
 ### Requesting specific GPU card types
 
@@ -147,7 +147,7 @@ You can request a particular model of GPU using the "GRES"
 
 The following GRES names are available for the various models of GPUS:
 
-<center><table>
+<div class="center-table" markdown><table>
 <tr><td><strong>GPU Type</strong></td><td><strong>GRES  Option</strong></td></tr>
 <tr><td>Nvidia Titan V with 11GB RAM</td><td>titanv</td></tr>
 <tr><td>Nvidia V100 with 32GB RAM</td><td>tesv100</td></tr>
@@ -155,7 +155,7 @@ The following GRES names are available for the various models of GPUS:
 <tr><td>Nvidia A100 with 80GB RAM</td><td>tesa100</td></tr>
 <tr><td>Nvidia H100 with 96GB RAM</td><td>tesh100</td></tr>
 <tr><td>Nvidia L40S with 46GB RAM</td><td>l40s</td></tr>
-</table></center>
+</table></div>
 
 You would use the value in the &#8220;GRES Option&#8221; column above to srun or sbatch.
 
