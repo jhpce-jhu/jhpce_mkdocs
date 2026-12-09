@@ -308,16 +308,6 @@ summary,
   right: 0.25rem;
 }
 
-.md-nav .md-nav__link,
-.md-nav[data-md-level] .md-nav__link,
-.md-nav__title {
-  min-height: 44px;
-  min-width: 44px;
-  display: flex;
-  align-items: center;
-  margin-top: 0;
-}
-
 /* Trying to set font size to see if that passes */
 html {
   font-size: 137.5%; /* Increases overall UI and text scale */
