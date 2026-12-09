@@ -139,7 +139,7 @@ Submitted batch job 3177833
     ```
     ssh -X yourusername@jhpce01.jhsph.edu
     ```
-    See more detailed info on X11 [here](../access/x11.md)
+    - See more detailed info on X11 [here](../access/x11.md)
 
 If you prefer the graphical version of R, you can the X11 version of Rstudio. Here is an example of running the X11 version of Rstudio:
 ```
@@ -193,38 +193,59 @@ Please see [our page](../portal/web-apps.md) about using the JHPCE Web Portal.
 
 You can run `RStudio Server` via the JADE Open OnDemand server [https://jade-ondemand01.jhsph.edu](https://jade-ondemand01.jhsph.edu). On this server you log in with your JADE account credentials, but must connect from a Hopkins network (which includes the VPN).
 
+!!! Warning "Correctly quitting the application"
+    Closing the RStudio application or the browser tab {==does not end the HPC job==}. ⁠ To properly terminate the session and release compute resources, you must manually delete the job _through the Open OnDemand interface_. Otherwise the job will keep running until it reaches the wall-time limit, costing your group money and preventing other jobs from using your allocated resources.
+    
+    Follow these steps to end your session:
+    1. **Quit the RStudio Session:** Inside the RStudio interface, go to the File menu and select `Quit Session...` (or click the power/stop icon). This closes the application but keeps the job running. 
+    2. **Delete the Interactive Session:** Return to the Open OnDemand dashboard and click on the My Interactive Sessions tab. Find your running RStudio job and click the red Delete (or Cancel) button.
+
 ### Running RStudio Server via a script - JHPCE cluster
 
-<--
+<!--
 Depending on which cluster you are using, run one of the following two scripts after starting an interactive session and landing on a compute node. (The discussion below assumes that you are on the jhpce cluster.) 
 
 - jhpce-rstudio-server
 - csub-rstudio-server
 -->
 
-Rstudio Server is a web based environment for developing R programs.  On the JHPCE cluster we have put together a script called `jhpce-rstudio-server` which will allow you to run your own personal copy of Rstudio Server and access it from a browser on your laptop or desktop.  When the “jhpce-rstudio-server” program is run, it starts an instance of the Rstudio Server web server within a Singularity image on a unique port number, and then provides instructions for setting up an _ssh tunnel_ to allow you to access Rstudio Server from your local system.
+RStudio Server is a web based environment for developing R programs.  On the JHPCE cluster we have put together a script called `jhpce-rstudio-server` which will allow you to run your own personal copy of RStudio Server on a compute node and access it from a browser on your laptop or desktop.
+
+When the `jhpce-rstudio-server` program is run, it starts an instance of the RStudio Server web server within a `Singularity` image _on a unique port number_, and then provides instructions for setting up an _ssh tunnel_ to allow you to access your instance of the RStudio Server running on a compute node from your local system. The tunnel allows your connection to traverse the cluster's login node.
+
+The need to work with the SSH tunnel is what makes this task more complicated than running other X11 applications.
+
+At a high level, the steps are:
+
+1. logging into the cluster,
+2. launching an interactive SLURM job to a compute node (allocating enough memory & CPU cores to be able to accomodate the data you are about to process),
+3. running the `jhpce-rstudio-server` script.
+4. The script will tell you the name of the compute node that SLURM allocated to your job, and the remote web server's TCP/IP port number that is listening on that node for your connection.
+5. You use that info to add a tunnel to the ssh session.
+6. You enter into your browser a URL which will traverse the tunnel.
 
 !!! Caution
-    - The need to work with the SSH tunnel is what makes this task more complicated than running other X11 applications.
+    - The unique TCP/IP port number used is based on the `uid` number of your account. You cannot run two sessions in parallel.
     - You will need to add a tunnel to your _existing_ ssh session to the JHPCE cluster, and know how to work with the tunnel.
     - The latter depends on the program you use to make the SSH connection (for example the command line (aka CLI) versus a GUI program like MobaXterm).
+    - We have a number of versions of the script -- you might need to use an older one because of R version issues. (Run this command to change directory so you can inspect those other scripts: cd `which jhpce-rstudio-server`)
 
-#### CLI: For Mac or Linux computers:
+#### SSH CLI: For Mac or Linux computers:
 
-To add this tunnel, first type `~C` (while holding down SHIFT, press “~” then “C”).  The ~C is used to send an interrupt to your ssh session.  The ~C will likely not show up, but you should see an “ssh>” prompt as a result.  At this “ssh>” prompt you activate the tunnel by typing  -L XXXXX:compute-YYY:XXXXX  .  This will allow your laptop/desktop to access the compute node compute-YYY on port XXXXX (in the above example, the port used was 12345 and the compute node used was compute-012).
+Tunnels are added to existing connections by telling the SSH program to pause sending your keystrokes to the remote computer. To add this tunnel, first type `~C` (while holding down SHIFT, press “~” then “C”).  The ~C is used to send an interrupt to your ssh session.  The ~C will likely not show up, but you should see an “ssh>” prompt as a result.  At this “ssh>” prompt you activate the tunnel by typing  -L XXXXX:compute-YYY:XXXXX  .  This will allow your laptop/desktop to access the compute node compute-YYY on port XXXXX (in the above example, the port used was 12345 and the compute node used was compute-012).
 
-!!! tip
-    In UNIX CLI such as Terminal.app on a Mac, you send interrupt signals to a running foreground program using the key combination ++control+c++ This is historically written as `^C`  Note that you DO NOT actually use the SHIFT key to capitalize the C. The way it is written is misleading. It is simply a historical convention dating back to the time when computer keyboards and software only used capitalized letters.  {==You do NOT type ++control+shift+c++ ==} to send signals. However this `^C` is the way it has been written for decades, and we will do so. You will see this notation in web pages and web search results.
+!!! tip "The capitalization of the letter c"
+    In UNIX command line, such as `Terminal.app` on a Mac, you send interrupt signals to a running foreground program using the key combination ++control+c++ This is historically written as `^C` or `CTRL-C` (or `CONTROL-C` etc).  {==Note that you DO NOT actually use the SHIFT key to capitalize the C.==} The way it is written is misleading. It is simply a historical convention dating back to the time when computer keyboards and software *only used capitalized letters*.  {==You do NOT type ++control+shift+c++ ==} to send signals. However this `^C` is the way it has been written for decades, and we will do so. You will see this notation in web pages and web search results.
     
 !!! warning
-    However, you DO need to capitalize the letter `c` when trying to send an interrupt signal to the ssh program on Mac or Linux computers. The key combination for an ssh interrupt is `~ SHIFT c` or ++tilde+shift+c++
+    However, you DO need to capitalize the letter `c` when trying to send an SSH _command_ to the ssh program on Mac or Linux computers. The key combination for issuing an SSH command is `~ SHIFT c` or ++tilde+shift+c++
 
 
-#### For Windows computers, or from the SAFE Desktop:
+#### SSH in a GUI: For the Windows MobaXterm or other such programs:
 
 If you connected to the JHPCE cluster with MobaXterm from a Windows-based system or SAFE desktop, you should ignore the first step (entering ~C and adding the local tunnel). 
 
-Instead, you will need to  add a tunnel from MobaXterm.
+Instead, you will need to  add a tunnel from MobaXterm. Other GUI SSH programs will have their own way (or not support tunneling).
 
 Before setting up the tunnel you may find it helpful to set up an SSH key using the steps at [this page about ssh](../access/ssh.md#ssh-keys)   While not a requirement, this will eliminate the need to login using your password and Google Verification Code.  Note that if you are setting up the tunnel for the C-SUB, you will not be able to use SSH keys due to the enhanced security of the C-SUB.
 
@@ -241,7 +262,7 @@ Enter the following in the window:
 *   For “Forwarded Port”, enter the port number displayed (this is 12345 in the example)
 *   For “Remote Server”, enter the compute node (compute-012 in the example)
 *   For “Remote Port”, enter the port number (12345 in the example)
-*   For “SSH Server”, enter “jhpce01.jhsph.edu” if you are on the JHPCE cluster, or “jhpcecms01.jhsph.edu” if you are on the CSUB.
+*   For “SSH Server”, enter “jhpce01.jhsph.edu” or “jhpce03.jhsph.edu” (whichever one you logged into).
 *   For “SSH Login”, enter your JHPCE cluster login name (jdoe1 in the example)
 *   For “SSH Port”, enter “22”
 
@@ -251,7 +272,7 @@ Then click “Save”, and you’ll be take back to the “MobaSSHTunnel” scre
 
 Next, click on the yellow “Key” icon  [![](https://jhpce.jhu.edu/wp-content/uploads/2019/05/Screen-Shot-2019-05-29-at-12.48.29-PM.png)](https://jhpce.jhu.edu/wp-content/uploads/2019/05/Screen-Shot-2019-05-29-at-12.48.29-PM.png) and browse to the location of your private key (the “.ppk” file).  Now start your tunnel by clicking on the Green triangle icon[![](https://jhpce.jhu.edu/wp-content/uploads/2019/05/Screen-Shot-2019-05-29-at-12.48.20-PM.png)](https://jhpce.jhu.edu/wp-content/uploads/2019/05/Screen-Shot-2019-05-29-at-12.48.20-PM.png) in the “Start/Stop” column.
 
-Now that the tunnel is established, you can then access Rstudio Server from your laptop/desktop by using a web browser, and connecting to the url, **http://localhost:XXXXX** .  Once connected you will be prompted for your login and password, and you will need to enter you your JHPCE login and password at this point.
+Now that the tunnel is established, you can then access RStudio Server from your laptop/desktop by using a web browser, and connecting to the url, **http://localhost:XXXXX** .  Once connected you will be prompted for your login and password, and you will need to enter you your JHPCE login and password at this point.
 
 ![](images/Screen-Shot-2019-05-28-at-3.01.05-PM.png)
 
@@ -260,10 +281,10 @@ Once you enter your login and password, you should see Rstudio running in your b
 ![](images/Screen-Shot-2019-05-28-at-3.02.11-PM-1.png)
 
 
-#### Shutting down the Rstudio Server
+#### Shutting down the RStudio Server
 --------------------------------
 
-When you have finished using Rstudio Server, you should close the browser tab or window that you are using to run Rstudio Server, and then return to the ssh session where you ran the “jhpce-rstudio-server” command.  To stop the Rstudio Server, type “^C”.  You will then be given a few additional steps to run to deactivate the port forward. As with the establishment of the tunnel, these steps are for MacOS and Linux based desktops/laptops.  You will again be prompted to type “~C”, and then enter “-KL XXXXX” at the “ssh>” prompt to stop the forwarding (NOTE: you’ll need to hit <enter> once before typing “~C”).  The session should look similar to:
+When you have finished using Rstudio Server, you should close the browser tab or window that you are using to run RStudio Server, and then return to the ssh session where you ran the “jhpce-rstudio-server” command.  To stop the RStudio Server, type “^C”.  You will then be given a few additional steps to run to deactivate the port forward. As with the establishment of the tunnel, these steps are for MacOS and Linux based desktops/laptops.  You will again be prompted to type “~C”, and then enter “-KL XXXXX” at the “ssh>” prompt to stop the forwarding (NOTE: you’ll need to hit <enter> once before typing “~C”).  The session should look similar to:
 
 ```console
 [login31 /users/jdoe1] $ srun --pty --x11 --mem=10G bash
@@ -284,7 +305,7 @@ Loading conda_R/3.5.x
 3) When prompted for Username, enter your JHPCE ID:  jdoe1
 4) When prompted for Password, enter your JHPCE password.
 
-When you are finished using Rstudio Server, type <CTRL>-C
+When you are finished using RStudio Server, type <CTRL>-C
 
 ~C
 ssh> -L 12345:compute-012:12345
@@ -349,9 +370,9 @@ drwxr-xr-x 19 mmill116 mmi 25 Apr 10 10:58 sf
 ```
 The same directory is used for both the text-based version of R and the X11 version of Rstuido, since they rely on the same "conda_R" packages.
 
-However for the Rstudio Server options mentioned above the R version will be contained in the
-singularity used to run Rstudio Server.  So, any R packages that were installed under the
-conda_R will need to be reinstalled under the Rstudio Server environment.  Any R packages you
+However for the RStudio Server options mentioned above the R version will be contained in the
+singularity used to run RStudio Server.  So, any R packages that were installed under the
+conda_R will need to be reinstalled under the RStudio Server environment.  Any R packages you
 install will be installed in the directory $HOME/R/packages/singularity-R$VERSION.
 
 In all of the above cases, when you change the version of R that you are using, you will need
@@ -394,28 +415,28 @@ For more information about slurmjobs, see
 
 [http://research.libd.org/slurmjobs/articles/slurmjobs.html](http://research.libd.org/slurmjobs/articles/slurmjobs.html#basics)
 
-For Windows desktops/laptops, you should also use “^C” to terminate the Rstudio Server, but to stop the tunnel you will need to return to the MobaSSHTunnel screen, and use the “Stop” icon  in the Start/Stop column.  You can keep this tunnel configuration in MobaSSHTunnel, and reuse it the next time you run Rstudio Server, however you will need to edit the tunnel configuration and change the “Remote Server” to match the compute node you are running on.
+For Windows desktops/laptops, you should also use “^C” to terminate the RStudio Server, but to stop the tunnel you will need to return to the MobaSSHTunnel screen, and use the “Stop” icon  in the Start/Stop column.  You can keep this tunnel configuration in MobaSSHTunnel, and reuse it the next time you run RStudio Server, however you will need to edit the tunnel configuration and change the “Remote Server” to match the compute node you are running on.
 
 ### FAQs/Comments
 
 Q) Why did you do this?  R works just fine for me on the cluster!
 
-A) On the JHPCE cluster we have historically had several ways to run R programs.  Often  people will use the text-based version of R to run programs, and that works well for a lot of people.  Some people prefer to work in a graphical environment, so we also have the X11-based “Rstudio” available on the cluster, which is great, except that on a slower network connection, this can get quite laggy.  The web based Rstudio Server provides the same graphical version available in Rstudio, but over a much lighter network protocol than the X11-based Rstudio, so it is much faster and more responsive to use.
+A) On the JHPCE cluster we have historically had several ways to run R programs.  Often  people will use the text-based version of R to run programs, and that works well for a lot of people.  Some people prefer to work in a graphical environment, so we also have the X11-based “RStudio” available on the cluster, which is great, except that on a slower network connection, this can get quite laggy.  The web based RStudio Server provides the same graphical version available in RStudio, but over a much lighter network protocol than the X11-based RStudio, so it is much faster and more responsive to use.
 
-Q) Why not just set up a dedicated web server to run Rstudio Server like I had back at ZZZZ?
+Q) Why not just set up a dedicated web server to run RStudio Server like I had back at ZZZZ?
 
-A) Rstudio Server does not play well with clusters.  For us to run a dedicated Rstudio Server server, we would need to purchase a fairly large system with lots of RAM and CPU power.  This was considered, but in the end was deemed cost prohibitive, and it didn’t allow the use of the JHPCE cluster resources to run R programs.  This solution allows the nice web-based Rstudio Server to be used, while making use of the existing CPU and RAM resources available on the cluster.
+A) RStudio Server does not play well with clusters.  For us to run a dedicated RStudio Server server, we would need to purchase a fairly large system with lots of RAM and CPU power.  This was considered, but in the end was deemed cost prohibitive, and it didn’t allow the use of the JHPCE clusters' distributed resources to run R programs.  This solution allows the nice web-based RStudio Server to be used, while making use of the existing CPU and RAM resources available on the cluster.
 
 Q) My program can’t run because it needs XXX package!
 
-A) The R that is run within the Rstudio Server is completely separate  from the default version of R that is used on the JHPCE cluster, therefor you may need to install packages using the install.packages() function, or through the Rstudio Server GUI .
+A) The R that is run within the RStudio Server is completely separate  from the default version of R that is used on the JHPCE cluster, therefor you may need to install packages using the install.packages() function, or through the RStudio Server GUI .
 
-Q) I forgot to cleanly disconnect from the Rstudio Server/My session got disconnected.
+Q) I forgot to cleanly disconnect from the RStudio Server/My session got disconnected.
 
-A) This should be fine.  Your interactive srun session will eventually time out and will kill the Rstudio Server that was running.  You may get warning messages about ports being in use – if so, please wait a few minutes and try again.
+A) This should be fine.  Your interactive srun session will eventually time out and will kill the RStudio Server that was running.  You may get warning messages about ports being in use – if so, please wait a few minutes and try again.
 
 Q) When I try to add the port forward, I get an error message about “Port is in use”.  How do I fix this?
 
-A) You can only run one instance of Rstudio Server. You likely have another SSH session running that has the port forward lingering.  If you had been using Rstudio Server in another SSH session, you will need to either need to log out of that ssh session, or run the “~C” “-KL XXXXX” command to tear down the port forward.
+A) You can only run one instance of RStudio Server. You likely have another SSH session running that has the port forward lingering.  If you had been using RStudio Server in another SSH session, you will need to either need to log out of that ssh session, or run the “~C” “-KL XXXXX” command to tear down the port forward.
 
-If you have any questions  about using Rstudio Server, please feel free to email us at bitsupport.
+If you have any questions  about using RStudio Server, please feel free to email us at bitsupport.
