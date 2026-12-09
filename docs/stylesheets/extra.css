@@ -304,8 +304,9 @@ summary,
   right: 0.25rem;
 }
 
-.md-nav__link,
-.md-nav__toggle ~ .md-nav__link {
+.md-nav .md-nav__link,
+.md-nav[data-md-level] .md-nav__link,
+.md-nav__title {
   min-height: 44px;
   min-width: 44px;
   display: flex;
