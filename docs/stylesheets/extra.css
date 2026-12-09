@@ -308,40 +308,14 @@ summary,
   right: 0.25rem;
 }
 
-/* 1. Reset the wrapper container so it doesn't shrink the inner items */
-.md-nav__container.md-nav__link {
-  display: flex !important;
-  align-items: center !important;
-  padding: 0 !important;
-  min-height: 44px !important;
-}
-
-/* 2. Make all interactive links and folder labels at least 44px tall */
-.md-nav a.md-nav__link,
-.md-nav label.md-nav__link,
+.md-nav .md-nav__link,
+.md-nav[data-md-level] .md-nav__link,
 .md-nav__title {
   min-height: 44px !important;
   min-width: 44px !important;
   display: flex !important;
-  align-items: center !important;
-  margin-top: 0 !important;
-  box-sizing: border-box;
-}
-
-/* 3. Specifically fix the narrow chevron toggle <label> inside .md-nav__container */
-.md-nav__container > label.md-nav__link {
-  width: 44px !important;
-  min-width: 44px !important;
-  height: 44px !important;
-  min-height: 44px !important;
-  justify-content: center !important;
-  padding: 0 !important;
-  flex-shrink: 0 !important;
-}
-
-/* 4. Ensure the link next to that toggle fills the remaining width */
-.md-nav__container > a.md-nav__link {
-  flex: 1 1 auto !important;
+  align-items: center;
+  margin-top: 0;
 }
 
 /* Trying to set font size to see if that passes */
