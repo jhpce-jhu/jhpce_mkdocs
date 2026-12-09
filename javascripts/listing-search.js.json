@@ -352,8 +352,8 @@
   {
     "page_name": "ACL",
     "page_url": "/files/acl/",
-    "text": "access type:[flags]:principal:permissions\n",
-    "html": "<pre><span></span><code>access type:[flags]:principal:permissions\n</code></pre>",
+    "text": "access_type:[flags]:principal:permissions\n",
+    "html": "<pre><span></span><code>access_type:[flags]:principal:permissions\n</code></pre>",
     "language": ""
   },
   {

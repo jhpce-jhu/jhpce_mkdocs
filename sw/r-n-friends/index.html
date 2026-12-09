@@ -4301,22 +4301,44 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#running-rstudio-server" class="md-nav__link">
+  <a href="#running-rstudio-server-via-web-portal-jhpce-cluster" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Running RStudio Server
+        Running RStudio Server via web portal - JHPCE cluster
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Running RStudio Server">
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#running-rstudio-server-via-open-ondemand-web-portal-jade-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running RStudio Server via Open OnDemand web portal - JADE cluster
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#running-rstudio-server-via-a-script-jhpce-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running RStudio Server via a script - JHPCE cluster
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Running RStudio Server via a script - JHPCE cluster">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#for-mac-or-linux-computers" class="md-nav__link">
+  <a href="#cli-for-mac-or-linux-computers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        For Mac or Linux computers:
+        CLI: For Mac or Linux computers:
       
     </span>
   </a>
@@ -4347,17 +4369,6 @@
         
       </ul>
     </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#running-rstudio-server-via-web" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Running RStudio Server via web
-      
-    </span>
-  </a>
   
 </li>
         
@@ -6450,22 +6461,44 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#running-rstudio-server" class="md-nav__link">
+  <a href="#running-rstudio-server-via-web-portal-jhpce-cluster" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Running RStudio Server
+        Running RStudio Server via web portal - JHPCE cluster
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Running RStudio Server">
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#running-rstudio-server-via-open-ondemand-web-portal-jade-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running RStudio Server via Open OnDemand web portal - JADE cluster
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#running-rstudio-server-via-a-script-jhpce-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running RStudio Server via a script - JHPCE cluster
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Running RStudio Server via a script - JHPCE cluster">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#for-mac-or-linux-computers" class="md-nav__link">
+  <a href="#cli-for-mac-or-linux-computers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        For Mac or Linux computers:
+        CLI: For Mac or Linux computers:
       
     </span>
   </a>
@@ -6496,17 +6529,6 @@
         
       </ul>
     </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#running-rstudio-server-via-web" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Running RStudio Server via web
-      
-    </span>
-  </a>
   
 </li>
         
@@ -6612,10 +6634,23 @@
 
 <h1 id="running-r-in-jhpce">Running R in JHPCE<a class="headerlink" href="#running-r-in-jhpce" title="Anchor link to this section for reference">&para;</a></h1>
 <h2 id="r-basics">R Basics<a class="headerlink" href="#r-basics" title="Anchor link to this section for reference">&para;</a></h2>
-<p>There are a number of ways to run R on the JHPCE cluster.  There is a text-based version of R which is available as a module.  We also have a way to run rstudio over the X11 interface. We have a way to run Rstudio Server through an ssh tunnel.  Lastly we have a way to run Rstudio Server through our Web Application Server.</p>
-<p>During orientation, participants are shown a number of example files stored in a directory copied into new account home directories. There is a copy of the latest set of those in the directory /jhpce/shared/jhpce/class-scripts/.  We have one set for users of the main cluster and a second for users of the C-SUB.  You can copy the latest files into your home directory with this command, replacing "<em>clustername</em>" with either "jhpce" or "c-sub"
-<code>rsync -av /jhpce/shared/jhpce/slurm/class-scripts/clustername/ $HOME/class-scripts/</code>
-For that rsync command to work correctly, there needs to be a trailing slash on the path to the originals of the class-scripts.</p>
+<p>There are a number of ways to run R on the JHPCE cluster:</p>
+<ul>
+<li>A text-based version of R, which is available as a module called <code>conda_R</code>.</li>
+<li>We also have a way to run <code>rstudio</code> over the X11 Windows graphic interface.</li>
+<li>We have a way to run <code>Rstudio Server</code> through an ssh tunnel.</li>
+<li>Lastly we have a way to run Rstudio Server through our Web Application Server <a href="https://jhpce-app02.jhsph.edu">https://jhpce-app02.jhsph.edu</a></li>
+</ul>
+<p>During new user orientation, participants are shown a number of example files stored in a <code>~/class-scripts</code> directory copied into new account home directories.</p>
+<!--
+20261208 JRT commented out this paragraph b/c he (1) suspects that the latest class scripts for the jhpce cluster haven't been sync'd to the named directory and (2) the C-SUB is retired & he probably made changes to C-SUB files when creating new JADE
+accounts.
+
+There is a copy of the latest set of those in the directory /jhpce/shared/jhpce/class-scripts/.  We have one set for users of the main cluster and a second for users of the C-SUB.  You can copy the latest files into your home directory with this command, replacing "*clustername*" with either "jhpce" or "c-sub"
+`rsync -av /jhpce/shared/jhpce/slurm/class-scripts/clustername/ $HOME/class-scripts/`
+For that rsync command to work correctly, there needs to be a trailing slash on the path to the originals of the class-scripts.
+-->
+
 <h2 id="ways-to-run-r-on-jhpce">Ways to run R on JHPCE<a class="headerlink" href="#ways-to-run-r-on-jhpce" title="Anchor link to this section for reference">&para;</a></h2>
 <h3 id="using-the-text-based-version-of-r">Using the text-based version of R<a class="headerlink" href="#using-the-text-based-version-of-r" title="Anchor link to this section for reference">&para;</a></h3>
 <p>There are 2 ways to make use of the text-based version of R on the cluster.  You can either run R interactively, and enter your R code in the R, or you can submit an non-interactive batch program that uses R.</p>
@@ -6643,7 +6678,7 @@ Type 'q()' to quit R.
 &gt; 
 </code></pre></div>
 <h4 id="running-r-in-batch-mode">Running R in batch mode<a class="headerlink" href="#running-r-in-batch-mode" title="Anchor link to this section for reference">&para;</a></h4>
-<p>In $HOME/class-scripts/R-demo there is an example of submitting an R job on the cluster.  You'll note that there are two files here, a SLURM batch job file and an R program file. Here is an example of running an R session interactively.</p>
+<p>In <code>$HOME/class-scripts/R-demo</code> there is an example of submitting an R job on the cluster.  Please note that there are two required files here: a SLURM batch job script and an R program file. Here is an example of creating &amp; running a simple R batch job.</p>
 <ol>
 <li>
 <p>Write your R source in a file with .r extension (e.g. plot1.r). Here is what the example file looks like:
@@ -6666,7 +6701,7 @@ title(main="Autos", col.main="red", font.main=4)
 </code></pre></div></p>
 </li>
 <li>
-<p>Write a submit job script (e.g. plot1.sh)
+<p>Write a batch job script (e.g. <code>plot1.sh</code>)
 <div class="highlight"><pre><span></span><code>[test@login31 R-demo]$ cat plot1.sh 
 #!/bin/bash
 
@@ -6691,14 +6726,14 @@ Submitted batch job 3177833
 </code></pre></div></p>
 </li>
 <li>
-<p>When the job is finished, the output files are created in your Current Working Directory
+<p>When the job is finished, the output files are (by default, unless you have used a SLURm directive like <code>--output</code>) created in same directory as you were located when you submitted the batch job. In this example, that is your home directory.
 <div class="highlight"><pre><span></span><code>-rw-r--r--    1 test test        22 Mar 13 16:29  slurm-3177833.out
 -rw-r--r--    1 test test      4988 Mar 13 16:29  plot1-R-results.pdf
 </code></pre></div></p>
 </li>
 <li>
-<p>Look at the result file, plot1-R-results.pdf; you can use xpdf to view it if you have set X11 forward when login.
-   Otherwise, you need download the file to local machine to view it.
+<p>Look at the result file, <code>plot1-R-results.pdf</code>; you can use <code>xpdf</code> to view it if you have set X11 forwarding when logging in (see below).
+   Otherwise, you need download the file to your local machine to view it.
 <div class="highlight"><pre><span></span><code>[test@login31 ~]$ xpdf plot1-R-results.pdf
 </code></pre></div></p>
 </li>
@@ -6706,9 +6741,9 @@ Submitted batch job 3177833
 <h3 id="running-the-x11-version-of-rstudio">Running the X11 version of RStudio<a class="headerlink" href="#running-the-x11-version-of-rstudio" title="Anchor link to this section for reference">&para;</a></h3>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>In order to run the X11 version of Rstudio, you need to have X11 setup on your local system.
-- For Windows, MobaXterm has an X server built into it<br />
-- For Mac, you need to have the XQuartz program installed (which requires a reboot), and you need to add the "-X" option to ssh:<br />
+<p>In order to run the X11 version of Rstudio, you need to have X11 support configured on your computer.
+- For Windows, MobaXterm has an X server built into it and SSH Sessions by default enable X11.
+- For Mac, you need to have the <code>XQuartz</code> program installed (which requires a reboot, so plan accordingly), and you need to add the "-X" option to ssh on the <code>Terminal.app</code> command line:<br />
 <div class="highlight"><pre><span></span><code>ssh -X yourusername@jhpce01.jhsph.edu
 </code></pre></div>
 See more detailed info on X11 <a href="../../access/x11/">here</a></p>
@@ -6724,9 +6759,8 @@ Loading R/4.3
 </code></pre></div></p>
 <p>When you run rstudio, you should see the familiar graphical Rstudio interface come up.</p>
 <h4 id="resetting-the-rstudio-environment">Resetting the Rstudio environment<a class="headerlink" href="#resetting-the-rstudio-environment" title="Anchor link to this section for reference">&para;</a></h4>
-<p>We have occasionally seen cases where Rstudio will fail to launch.  This can occur when the Rstudio environment
-either gets to large for your session to handle, or the environment becomes inconsistent in some way. There are 2 approaches to resolving this.</p>
-<p>1.) You can request more RAM for your session.  We recommend 10G to start with, but if you need, say, 20G, you could use the following commands.
+<p>We have occasionally seen cases where Rstudio will fail to launch.  This can occur when the Rstudio environment either gets to large for your session to handle, or the environment becomes inconsistent in some way. There are 2 approaches to resolving this.</p>
+<p>1.) You can request more RAM for your session.  We recommend 10G to start with, but the size of your data files will determine how much you actually need. SLURM interactive and batch jobs will die if you use more memory than you specified.
 <div class="highlight"><pre><span></span><code>[test@login31 ~]$ srun --mem 20G --x11 --pty bash
 srun: job 3244191 queued and waiting for resources
 srun: job 3244191 has been allocated resources
@@ -6735,7 +6769,7 @@ Loading R/4.3
 (4.3)[test@compute-143 ~]$ module load rstudio
 (4.3)[test@compute-143 ~]$ rstudio
 </code></pre></div>
-2.) You may need to remove, or rename, the Rstudio environment and cache directories.  This can allow Rstudio to start running with a clean slate, though any saved session information you had will be reset.
+2.) You may need to remove, or rename, the Rstudio environment and cache directories, because their files are corrupted or too large, or something else.  That will cause Rstudio to start running with a clean slate. Consider renaming if you want to preserve accumulated settings and session info. This example uses the conservative approach of preserving your files:</p>
 <div class="highlight"><pre><span></span><code>[test@login31 ~]$ srun --mem 20G --x11 --pty bash
 srun: job 3244192 queued and waiting for resources
 srun: job 3244192 has been allocated resources
@@ -6745,26 +6779,33 @@ Loading R/4.3
 (4.3)[test@compute-065 ~]$ mv ~/.local/share/rstudio ~/.local/share/rstudio-backup
 (4.3)[test@compute-065 ~]$ mv ~/.config/rstudio ~/.config/rstudio-backup
 (4.3)[test@compute-065 ~]$ rstudio
-</code></pre></div></p>
+</code></pre></div>
 <p>If this resolves the issue, you can remove the ~/.local/share/rstudio-backup and ~/.config/rstudio-backup directories.</p>
-<h3 id="running-rstudio-server">Running RStudio Server<a class="headerlink" href="#running-rstudio-server" title="Anchor link to this section for reference">&para;</a></h3>
-<p>Depending on which cluster you are using, run one of the following two scripts after starting an interactive session and landing on a compute node. (The discussion below assumes that you are on the jhpce cluster.) </p>
+<h3 id="running-rstudio-server-via-web-portal-jhpce-cluster">Running RStudio Server via web portal - JHPCE cluster<a class="headerlink" href="#running-rstudio-server-via-web-portal-jhpce-cluster" title="Anchor link to this section for reference">&para;</a></h3>
+<p>You can run <code>RStudio Server</code> via the <a href="https://jhpce-app02.jhsph.edu/">JHPCE Application Portal</a> by logging in with your JHED ID and JHED password (<mark class="critic">not your JHPCE account credentials</mark>). You must have a valid JHED account and connect from a Hopkins network (which includes the VPN).
+Please see <a href="../../portal/web-apps/">our page</a> about using the JHPCE Web Portal.</p>
+<h3 id="running-rstudio-server-via-open-ondemand-web-portal-jade-cluster">Running RStudio Server via Open OnDemand web portal - JADE cluster<a class="headerlink" href="#running-rstudio-server-via-open-ondemand-web-portal-jade-cluster" title="Anchor link to this section for reference">&para;</a></h3>
+<p>You can run <code>RStudio Server</code> via the JADE Open OnDemand server <a href="https://jade-ondemand01.jhsph.edu">https://jade-ondemand01.jhsph.edu</a>. On this server you log in with your JADE account credentials, but must connect from a Hopkins network (which includes the VPN).</p>
+<h3 id="running-rstudio-server-via-a-script-jhpce-cluster">Running RStudio Server via a script - JHPCE cluster<a class="headerlink" href="#running-rstudio-server-via-a-script-jhpce-cluster" title="Anchor link to this section for reference">&para;</a></h3>
+<p>&lt;--
+Depending on which cluster you are using, run one of the following two scripts after starting an interactive session and landing on a compute node. (The discussion below assumes that you are on the jhpce cluster.) </p>
 <ul>
 <li>jhpce-rstudio-server</li>
-<li>csub-rstudio-server</li>
+<li>csub-rstudio-server
+--&gt;</li>
 </ul>
-<p>Rstudio Server is a web based environment for developing R programs.  On the JHPCE cluster we have put together a script called “jhpce-rstudio-server” which will allow you to run your own personal copy of Rstudio Server and access it from a browser on your laptop or desktop.  When the “jhpce-rstudio-server” program is run, it starts an instance of the Rstudio Server web server within a Singularity image on a unique port number, and then provides instructions for setting up an ssh tunnel to allow you to access Rstudio Server from your local system.</p>
-<p>You will need to perform one step to enable access to this Rstudio Server from your local laptop/desktop;  specifically, you will need to add a tunnel to your existing ssh session to the JHPCE cluster.</p>
+<p>Rstudio Server is a web based environment for developing R programs.  On the JHPCE cluster we have put together a script called <code>jhpce-rstudio-server</code> which will allow you to run your own personal copy of Rstudio Server and access it from a browser on your laptop or desktop.  When the “jhpce-rstudio-server” program is run, it starts an instance of the Rstudio Server web server within a Singularity image on a unique port number, and then provides instructions for setting up an <em>ssh tunnel</em> to allow you to access Rstudio Server from your local system.</p>
+<p>The need to work with the SSH tunnel is what makes this task more complicated than running other X11 applications. You will need to add a tunnel to your <em>existing</em> ssh session to the JHPCE cluster, and know how to work with the tunnel. The latter depends on the program you use to make the SSH connection (for example the command line (aka CLI) versus a GUI program like MobaXterm).</p>
+<h4 id="cli-for-mac-or-linux-computers">CLI: For Mac or Linux computers:<a class="headerlink" href="#cli-for-mac-or-linux-computers" title="Anchor link to this section for reference">&para;</a></h4>
+<p>To add this tunnel, first type <code>~C</code> (while holding down SHIFT, press “~” then “C”).  The ~C is used to send an interrupt to your ssh session.  The ~C will likely not show up, but you should see an “ssh&gt;” prompt as a result.  At this “ssh&gt;” prompt you activate the tunnel by typing  -L XXXXX:compute-YYY:XXXXX  .  This will allow your laptop/desktop to access the compute node compute-YYY on port XXXXX (in the above example, the port used was 12345 and the compute node used was compute-012).</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>In UNIX, you send an interrupt signal to a running foreground program using the key combination <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> This is historically written as <code>^C</code>  Note that you DO NOT actually use the SHIFT key to capitalize the C. The way it is written is misleading. You do NOT type <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-c">C</kbd></span>. However this <code>^C</code> is the way it has been written for decades, and we will do so.</p>
+<p>In UNIX CLI such as Terminal.app on a Mac, you send interrupt signals to a running foreground program using the key combination <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> This is historically written as <code>^C</code>  Note that you DO NOT actually use the SHIFT key to capitalize the C. The way it is written is misleading. It is simply a historical convention dating back to the time when computer keyboards and software only used capitalized letters.  <mark class="critic">You do NOT type <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-c">C</kbd></span> </mark> to send signals. However this <code>^C</code> is the way it has been written for decades, and we will do so. You will see this notation in web pages and web search results.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>However, you DO need to capitalize the letter <code>c</code> when trying to send an interrupt signal to the ssh program on Mac or Linux computers. The key combination for an ssh interrupt is <code>~ SHIFT c</code> or <span class="keys"><kbd class="key-tilde">~</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-c">C</kbd></span></p>
 </div>
-<h4 id="for-mac-or-linux-computers">For Mac or Linux computers:<a class="headerlink" href="#for-mac-or-linux-computers" title="Anchor link to this section for reference">&para;</a></h4>
-<p>To add this tunnel, first type ~C (while holding down SHIFT, press “~” then “C”).  The ~C is used to send an interrupt to your ssh session.  The ~C will likely not show up, but you should see an “ssh&gt;” prompt as a result.  At this “ssh&gt;” prompt you activate the tunnel by typing  -L XXXXX:compute-YYY:XXXXX  .  This will allow your laptop/desktop to access the compute node compute-YYY on port XXXXX (in the above example, the port used was 12345 and the compute node used was compute-012).</p>
 <h4 id="for-windows-computers-or-from-the-safe-desktop">For Windows computers, or from the SAFE Desktop:<a class="headerlink" href="#for-windows-computers-or-from-the-safe-desktop" title="Anchor link to this section for reference">&para;</a></h4>
 <p>If you connected to the JHPCE cluster with MobaXterm from a Windows-based system or SAFE desktop, you should ignore the first step (entering ~C and adding the local tunnel). </p>
 <p>Instead, you will need to  add a tunnel from MobaXterm.</p>
@@ -6829,9 +6870,6 @@ Loading R/4.3
 <span class="gp">[compute-012 /users/jdoe1] $ </span><span class="nb">exit</span>
 <span class="gp">[login31 /users/jdoe1] $ </span><span class="nb">exit</span>
 </code></pre></div>
-<h3 id="running-rstudio-server-via-web">Running RStudio Server via web<a class="headerlink" href="#running-rstudio-server-via-web" title="Anchor link to this section for reference">&para;</a></h3>
-<p>You can run RStudio via <a href="https://jhpce-app02.jhsph.edu/">JHPCE Application Portal</a> by login with your JHED ID and password.
-Please see <a href="../../portal/web-apps/">our page</a> about using the JHPCE Web Portal.</p>
 <h2 id="r-on-jhpce-common-considerations">R on JHPCE - Common Considerations<a class="headerlink" href="#r-on-jhpce-common-considerations" title="Anchor link to this section for reference">&para;</a></h2>
 <h3 id="installing-r-packages">Installing R Packages<a class="headerlink" href="#installing-r-packages" title="Anchor link to this section for reference">&para;</a></h3>
 <p>In all cases, there are a number of R packages preinstalled in each of the R environments.</p>
@@ -6926,7 +6964,7 @@ Here is one example from the <a href="https://iowabiostat.github.io/hpc/12.html"
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 21, 2026 16:21:01 UTC">September 21, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 00:03:11 UTC">December 9, 2026</span>
   </span>
 
     
