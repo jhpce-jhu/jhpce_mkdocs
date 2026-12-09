@@ -1,20 +1,26 @@
 ---
 tags:
   - in-progress
-title: Running R in JHPCE
+title: Running R in JHPCE clusters
 ---  
 # Running R in JHPCE
 
-## R Basics
+## R and Friends Basics
 
 There are a number of ways to run R on the JHPCE cluster:
 
 -  A text-based version of R, which is available as a module called `conda_R`.
 -  We also have a way to run `rstudio` over the X11 Windows graphic interface.
 -  We have a way to run `Rstudio Server` through an ssh tunnel.
--  Lastly we have a way to run Rstudio Server through our Web Application Server [https://jhpce-app02.jhsph.edu](https://jhpce-app02.jhsph.edu)
+-  You can run `Rstudio Server` through one of our web portals (the JHPCE Web Application Server [https://jhpce-app02.jhsph.edu](https://jhpce-app02.jhsph.edu) or the JADE Open OnDemand server [https://jade-ondemand01.jhsph.edu](https://jade-ondemand01.jhsph.edu).
 
-During new user orientation, participants are shown a number of example files stored in a `~/class-scripts` directory copied into new account home directories.
+!!! Caution
+    {==Our command line R program is not a 'clean' default compiled R program.==} It is a customized version, which is only available when you load the `conda_R` module. If you want a clean copy of raw `R`, you will need to compile it yourself. `conda_R` was built by a community member with many frequently-used packages loaded, so that users don't need to find or build those themselves. They took care to include packages which are compatible with others in terms of version numbers.
+    We have other R-related modules which may or may not include the same version of R or the packages found in `conda_R`.
+    There are multiple versions of all of these modules available. You may need to use one that is not the current default (meaning you need to specify the version that is loaded, such as this command which loads an older version `module load conda_R/4.3`).
+    
+## Getting help with conda_R module issues
+JHPCE maintains two mailing lists for those seeking assistance. `bitsupport@lists.jh.edu` is the primary place to ask questions or make requests of systems administrators. However, more complex issues with topics like R programming when using `conda_R` are best sent instead to `bithelp@lists.jh.edu`. That email traffic is watched by the maintainers who have contributed module packages.
 
 <!--
 20261208 JRT commented out this paragraph b/c he (1) suspects that the latest class scripts for the jhpce cluster haven't been sync'd to the named directory and (2) the C-SUB is retired & he probably made changes to C-SUB files when creating new JADE
@@ -29,10 +35,9 @@ For that rsync command to work correctly, there needs to be a trailing slash on 
 
 ### Using the text-based version of R
 
-There are 2 ways to make use of the text-based version of R on the cluster.  You can either run R interactively, and enter your R code in the R, or you can submit an non-interactive batch program that uses R.
+There are 2 ways to make use of the text-based version of R on the cluster.  You can either run R interactively, and enter your R code at the R prompt, or you can submit an non-interactive batch program that uses R.
 
 #### Running R Interactively
-
 
 ```
 [test@login31 ~]$ srun --pty bash
@@ -59,6 +64,8 @@ Type 'q()' to quit R.
 ```
 
 #### Running R in batch mode
+
+During new user orientation, participants are shown a number of example files stored in a `$HOME/class-scripts` directory copied into new account home directories.
 
 In `$HOME/class-scripts/R-demo` there is an example of submitting an R job on the cluster.  Please note that there are two required files here: a SLURM batch job script and an R program file. Here is an example of creating & running a simple R batch job.
 
