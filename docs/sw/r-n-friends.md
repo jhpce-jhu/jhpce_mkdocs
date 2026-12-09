@@ -173,26 +173,38 @@ Loading R/4.3
 
 If this resolves the issue, you can remove the ~/.local/share/rstudio-backup and ~/.config/rstudio-backup directories.
 
-### Running RStudio Server
+### Running RStudio Server via web portal - JHPCE cluster
 
+You can run `RStudio Server` via the [JHPCE Application Portal](https://jhpce-app02.jhsph.edu/) by logging in with your JHED ID and JHED password ({==not your JHPCE account credentials==}). You must have a valid JHED account and connect from a Hopkins network (which includes the VPN).
+Please see [our page](../portal/web-apps.md) about using the JHPCE Web Portal.
+
+### Running RStudio Server via Open OnDemand web portal - JADE cluster
+
+You can run `RStudio Server` via the JADE Open OnDemand server [https://jade-ondemand01.jhsph.edu](https://jade-ondemand01.jhsph.edu). On this server you log in with your JADE account credentials, but must connect from a Hopkins network (which includes the VPN).
+
+### Running RStudio Server via a script - JHPCE cluster
+
+<--
 Depending on which cluster you are using, run one of the following two scripts after starting an interactive session and landing on a compute node. (The discussion below assumes that you are on the jhpce cluster.) 
 
 - jhpce-rstudio-server
 - csub-rstudio-server
+-->
 
-Rstudio Server is a web based environment for developing R programs.  On the JHPCE cluster we have put together a script called “jhpce-rstudio-server” which will allow you to run your own personal copy of Rstudio Server and access it from a browser on your laptop or desktop.  When the “jhpce-rstudio-server” program is run, it starts an instance of the Rstudio Server web server within a Singularity image on a unique port number, and then provides instructions for setting up an ssh tunnel to allow you to access Rstudio Server from your local system.
+Rstudio Server is a web based environment for developing R programs.  On the JHPCE cluster we have put together a script called `jhpce-rstudio-server` which will allow you to run your own personal copy of Rstudio Server and access it from a browser on your laptop or desktop.  When the “jhpce-rstudio-server” program is run, it starts an instance of the Rstudio Server web server within a Singularity image on a unique port number, and then provides instructions for setting up an _ssh tunnel_ to allow you to access Rstudio Server from your local system.
 
-You will need to perform one step to enable access to this Rstudio Server from your local laptop/desktop;  specifically, you will need to add a tunnel to your existing ssh session to the JHPCE cluster.
+The need to work with the SSH tunnel is what makes this task more complicated than running other X11 applications. You will need to add a tunnel to your _existing_ ssh session to the JHPCE cluster, and know how to work with the tunnel. The latter depends on the program you use to make the SSH connection (for example the command line (aka CLI) versus a GUI program like MobaXterm).
+
+#### CLI: For Mac or Linux computers:
+
+To add this tunnel, first type `~C` (while holding down SHIFT, press “~” then “C”).  The ~C is used to send an interrupt to your ssh session.  The ~C will likely not show up, but you should see an “ssh>” prompt as a result.  At this “ssh>” prompt you activate the tunnel by typing  -L XXXXX:compute-YYY:XXXXX  .  This will allow your laptop/desktop to access the compute node compute-YYY on port XXXXX (in the above example, the port used was 12345 and the compute node used was compute-012).
 
 !!! tip
-    In UNIX, you send an interrupt signal to a running foreground program using the key combination ++control+c++ This is historically written as `^C`  Note that you DO NOT actually use the SHIFT key to capitalize the C. The way it is written is misleading. You do NOT type ++control+shift+c++. However this `^C` is the way it has been written for decades, and we will do so.
+    In UNIX CLI such as Terminal.app on a Mac, you send interrupt signals to a running foreground program using the key combination ++control+c++ This is historically written as `^C`  Note that you DO NOT actually use the SHIFT key to capitalize the C. The way it is written is misleading. It is simply a historical convention dating back to the time when computer keyboards and software only used capitalized letters.  {==You do NOT type ++control+shift+c++ ==} to send signals. However this `^C` is the way it has been written for decades, and we will do so. You will see this notation in web pages and web search results.
     
 !!! warning
     However, you DO need to capitalize the letter `c` when trying to send an interrupt signal to the ssh program on Mac or Linux computers. The key combination for an ssh interrupt is `~ SHIFT c` or ++tilde+shift+c++
 
-#### For Mac or Linux computers:
-
-To add this tunnel, first type ~C (while holding down SHIFT, press “~” then “C”).  The ~C is used to send an interrupt to your ssh session.  The ~C will likely not show up, but you should see an “ssh>” prompt as a result.  At this “ssh>” prompt you activate the tunnel by typing  -L XXXXX:compute-YYY:XXXXX  .  This will allow your laptop/desktop to access the compute node compute-YYY on port XXXXX (in the above example, the port used was 12345 and the compute node used was compute-012).
 
 #### For Windows computers, or from the SAFE Desktop:
 
@@ -277,10 +289,6 @@ Canceled forwarding.
 [compute-012 /users/jdoe1] $ exit
 [login31 /users/jdoe1] $ exit
 ```
-
-### Running RStudio Server via web
-You can run RStudio via [JHPCE Application Portal](https://jhpce-app02.jhsph.edu/) by login with your JHED ID and password.
-Please see [our page](../portal/web-apps.md) about using the JHPCE Web Portal.
 
 ## R on JHPCE - Common Considerations
 
