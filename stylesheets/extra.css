@@ -138,6 +138,7 @@ THAT MAY NOW BE MORE LIKELY TO HAPPEN because I undid the prev settings.
    END - ORIGINAL SETTINGS (PRESERVED)
    ========================================== */
 
+/* 2026-12-08 - MM - Added scaling for JHU Logo */
 .md-header__button.md-logo {
   margin-top: 0;
   margin-bottom: 0;
@@ -151,14 +152,11 @@ THAT MAY NOW BE MORE LIKELY TO HAPPEN because I undid the prev settings.
   width: 30%;
 }
 
-* Enforce 44x44px enhanced target size on buttons, form controls, and UI icons */
-button,
-[role="button"],
-input[type="button"],
-input[type="submit"],
-input[type="reset"],
-input[type="checkbox"],
-input[type="radio"],
+/* Below lines were an attemt to address the "Interactive element does not meet enhanced size"  Regardless of what was done, it still failed the SiteImprove metric */
+
+/* Enforce 44x44px enhanced target size on buttons, form controls, and UI icons */
+
+input,
 select,
 summary,
 .md-icon,
