@@ -7,20 +7,22 @@ title: Running R in JHPCE clusters
 
 ## R and Friends Basics
 
-There are a number of ways to run R on the JHPCE cluster:
+There are a number of ways to run R on the JHPCE clusters:
 
--  A text-based version of R, which is available as a module called `conda_R`.
--  We also have a way to run `rstudio` over the X11 Windows graphic interface.
--  We have a way to run `Rstudio Server` through an ssh tunnel.
--  You can run `Rstudio Server` through one of our web portals (the JHPCE Web Application Server [https://jhpce-app02.jhsph.edu](https://jhpce-app02.jhsph.edu) or the JADE Open OnDemand server [https://jade-ondemand01.jhsph.edu](https://jade-ondemand01.jhsph.edu).
+-  A text-based version of R, which is available via a [module](https://jhpce.jhu.edu/sw/modules) called `conda_R`.
+-  You can run `rstudio` over the X11 Windows graphic interface.
+-  You can run the `RStudio Server` integrated development environment (IDE) through an ssh tunnel. 
+-  You can run `RStudio Server` in a web browser through one of our web portals (the JHPCE Web Application Server [https://jhpce-app02.jhsph.edu](https://jhpce-app02.jhsph.edu) or the JADE Open OnDemand server [https://jade-ondemand01.jhsph.edu](https://jade-ondemand01.jhsph.edu).
 
 !!! Caution
-    {==Our command line R program is not a 'clean' default compiled R program.==} It is a customized version, which is only available when you load the `conda_R` module. If you want a clean copy of raw `R`, you will need to compile it yourself. `conda_R` was built by a community member with many frequently-used packages loaded, so that users don't need to find or build those themselves. They took care to include packages which are compatible with others in terms of version numbers.
-    We have other R-related modules which may or may not include the same version of R or the packages found in `conda_R`.
-    There are multiple versions of all of these modules available. You may need to use one that is not the current default (meaning you need to specify the version that is loaded, such as this command which loads an older version `module load conda_R/4.3`).
+    - {==Our command line R program is not a 'clean' default compiled R program.==} It is a customized version, which is only available when you load the `conda_R` [module](https://jhpce.jhu.edu/sw/modules).
+    - If you need a clean copy of raw `R`, you will need to compile it yourself.
+    - `conda_R` was built by a community member with many frequently-used packages loaded, so that users don't need to find or build those themselves. They took care to include packages which are compatible with others in terms of version numbers.
+    - We have other R-related modules which may or may not include the same version of R or the packages found in `conda_R`.
+    - There are multiple versions of all of these modules available. You may need to use one that is not the current default (meaning you need to specify the version that is loaded, such as this command which loads an older version `module load conda_R/4.3`).
     
 ## Getting help with conda_R module issues
-JHPCE maintains two mailing lists for those seeking assistance. `bitsupport@lists.jh.edu` is the primary place to ask questions or make requests of systems administrators. However, more complex issues with topics like R programming when using `conda_R` are best sent instead to `bithelp@lists.jh.edu`. That email traffic is watched by the maintainers who have contributed module packages.
+JHPCE maintains two mailing lists for those seeking assistance. `bitsupport@lists.jh.edu` is the primary place to ask questions or make requests of systems administrators. However, more complex issues with topics like R programming when using `conda_R` are best sent instead to `bithelp@lists.jh.edu` -- that email traffic is watched by the maintainers who have contributed module packages.
 
 <!--
 20261208 JRT commented out this paragraph b/c he (1) suspects that the latest class scripts for the jhpce cluster haven't been sync'd to the named directory and (2) the C-SUB is retired & he probably made changes to C-SUB files when creating new JADE
@@ -70,6 +72,7 @@ During new user orientation, participants are shown a number of example files st
 In `$HOME/class-scripts/R-demo` there is an example of submitting an R job on the cluster.  Please note that there are two required files here: a SLURM batch job script and an R program file. Here is an example of creating & running a simple R batch job.
 
 1. Write your R source in a file with .r extension (e.g. plot1.r). Here is what the example file looks like:
+
 ```
 [test@login31 R-demo]$ cat plot1.r
 # Set output file name
@@ -90,6 +93,7 @@ title(main="Autos", col.main="red", font.main=4)
 ```
 
 2. Write a batch job script (e.g. `plot1.sh`)
+
 ```
 [test@login31 R-demo]$ cat plot1.sh 
 #!/bin/bash
@@ -200,7 +204,10 @@ Depending on which cluster you are using, run one of the following two scripts a
 
 Rstudio Server is a web based environment for developing R programs.  On the JHPCE cluster we have put together a script called `jhpce-rstudio-server` which will allow you to run your own personal copy of Rstudio Server and access it from a browser on your laptop or desktop.  When the “jhpce-rstudio-server” program is run, it starts an instance of the Rstudio Server web server within a Singularity image on a unique port number, and then provides instructions for setting up an _ssh tunnel_ to allow you to access Rstudio Server from your local system.
 
-The need to work with the SSH tunnel is what makes this task more complicated than running other X11 applications. You will need to add a tunnel to your _existing_ ssh session to the JHPCE cluster, and know how to work with the tunnel. The latter depends on the program you use to make the SSH connection (for example the command line (aka CLI) versus a GUI program like MobaXterm).
+!!! Caution
+    - The need to work with the SSH tunnel is what makes this task more complicated than running other X11 applications.
+    - You will need to add a tunnel to your _existing_ ssh session to the JHPCE cluster, and know how to work with the tunnel.
+    - The latter depends on the program you use to make the SSH connection (for example the command line (aka CLI) versus a GUI program like MobaXterm).
 
 #### CLI: For Mac or Linux computers:
 
