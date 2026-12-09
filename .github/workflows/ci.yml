@@ -31,7 +31,7 @@ jobs:
             mkdocs-material-
       - name: Install dependencies
         run: |
-          pip install mkdocs-material \
+          pip install --upgrade mkdocs-material \
             mkdocs-open-in-new-tab \
             mkdocs-git-revision-date-localized-plugin \
             mkdocs-git-authors-plugin \
