@@ -44,7 +44,7 @@ UPDATE - The orientation slides are at [This Link](https://docs.google.com/prese
 ```
 
 ### ***Blank lines are required for some features to work:***
-Some elements, such as lists like this one, rely on there being a blank line above the first item. Same is true for [admonitions](../ourtools/features.md/#admonitions) and [details](../ourtools/features.md/#details).
+Some elements, such as lists like this one, rely on there being a blank line above the first item. Same is true for [admonitions](../ourtools/features.md/#admonitions-vertically-open-by-default-colored-blocks) and [details](../ourtools/features.md/#details-vertically-collapsed-by-default-colored-blocks).
 ### ***Frontmatter Indentation:***
 Items in YAML at the top of many pages **has to be indented** according to YAML rules, or things break.
 ### ***Indentation for block content:***

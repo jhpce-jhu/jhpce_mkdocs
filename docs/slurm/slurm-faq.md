@@ -61,7 +61,7 @@ See [this document](monitoring.md) for information about monitoring pending, run
 ## How do I hold or modify a job?
 
 ??? "Click to open"
-    Note that if you want to modify something about the job, instead of cancelling it and losing any accumulated [age priority](whenstart.md#priority) it has accrued, you can hold the job, modify it and release it with `scontrol` commands. Only some of the parameters of a job can be modified when it is pending.
+    Note that if you want to modify something about the job, instead of cancelling it and losing any accumulated [age priority](whenstart.md#partition-priority) it has accrued, you can hold the job, modify it and release it with `scontrol` commands. Only some of the parameters of a job can be modified when it is pending.
 
     `scontrol hold <jobid>` where <jobid> can be a comma-separated list.
 
