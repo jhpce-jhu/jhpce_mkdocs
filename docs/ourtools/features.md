@@ -670,7 +670,8 @@ A python example
 def fn():
 pass
 ```
-## Highlighting text
+
+## Highlighting
 
 ### Some reference resources
 
@@ -680,7 +681,8 @@ pass
 
 [https://squidfunk.github.io/mkdocs-material/setup/extensions/python-markdown-extensions/#caret-mark-tilde](https://squidfunk.github.io/mkdocs-material/setup/extensions/python-markdown-extensions/#caret-mark-tilde)
 
-### Highlighting
+### Highlighting Text Examples
+
 {==Highlighting==} is extremely useful!!!!
 
 There are tools which make collaborating on revising documents possible. You can also use them for emphasis.Text can be {--deleted--} and replacement text {++added++}. You can show _replacement_ of old text with new text {~~like~>this~~} operation.  {>>Comments can be added inline<<}.
