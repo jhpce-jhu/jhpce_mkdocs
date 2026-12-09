@@ -57,9 +57,9 @@ provide that opportunity to buy into a large storage purchase Every 12 - 18 mont
 <p>Rates in the JHPCE are calculated retrospectively at the end of every quarter and are based on that quarter’s actual configuration, actual expenses, actual institutional support, and actual usage. While the precise rates are not known until the end of the quarter, 7 years of experience has shown that rates have been stable from quarter-to-quarter with smooth and gradual changes. The only exception has been when major system upgrades have occurred. To PIs that are initially uncomfortable with retrospective rates, we point out that charges are the product of two terms: rates and usage. The latter is the dominant source of uncertainty in budget estimation. Our system allows PIs to use historical rates from recent quarters to estimate their computing budgets in grant applications. By smoothing and appropriate allocation of expenses, we are able to create highly stable rates and to substantially reduce quarterly fluctuations to only a few percent. The final advantage of the retrospective system is that since the software reconciles the budget on a quarterly basis, the service center knows on a quarterly basis, exactly where it stands financially. This is the recipe for a successful service center.</p>
 ### 4.5 Computing charges from rates and usage
 <p>Charges to individual users and stakeholders are calculated strictly in proportion to their share of usage of particular resources. Users with dedicated (i.e. unshared) resources are charged based on 100% usage (i.e. independently of actual usage). Thus stakeholders who purchase a compute node (or a fixed allocation in a shared storage device) will see a fixed charge (subject to aforementioned quarterly fluctuations). In addition, stakeholders who share their resources (e.g. by sharing excess compute cycles) see reduced cost in proportion to the amount of usage that is shared with others.</p>
-## 5 Current rate examples (Spring 2024)
+## 5 Current rate examples (Winter 2026)
 <h3>Computing</h3>
-<table border="1">
+<table style="height: 200px; width: 500px; overflow: scroll;" tabindex="0" border="1">
 <tbody>
 <tr>
 <th>queue</th>
@@ -67,16 +67,20 @@ provide that opportunity to buy into a large storage purchase Every 12 - 18 mont
 </tr>
 <tr>
 <td>shared</td>
-<td>$0.0015/GB-hour</td>
+<td>$0.00067/GB-hour</td>
 </tr>
 <tr>
 <td>sas</td>
-<td>$0.0224/GB-hour</td>
+<td>$0.1357/GB-hour</td>
+</tr>
+<tr>
+<td>gpu</td>
+<td>$0.02109/GB-hour</td>
 </tr>
 </tbody>
 </table>
 <h3>Storage</h3>
-<table style="height: 200px;" border="1">
+<table style="height: 200px; width: 500px; overflow: scroll;" tabindex="0" border="1">
 <tbody>
 <tr>
 <th>device</th>
@@ -86,22 +90,22 @@ provide that opportunity to buy into a large storage purchase Every 12 - 18 mont
 <tr>
 <td>home</td>
 <td>$0.0159/GB-month</td>
-<td>$190.99<span style="font-weight: inherit;">/TB-year</span></td>
-</tr>
-<tr>
-<td>dcl02 (Lustre allocation)</td>
-<td>$0.0021/GB-month</td>
-<td>$25.20/TB-year</td>
+<td>$386.90<span style="font-weight: inherit;">/TB-year</span></td>
 </tr>
 <tr>
 <td>dcs04 (ZFS allocation)</td>
-<td>$0.0019/GB-month</td>
-<td>$23.000/TB-year</td>
+<td>$0.0023/GB-month</td>
+<td>$27.700/TB-year</td>
 </tr>
 <tr>
 <td>dcs07 (ZFS allocation)</td>
-<td>$0.0016/GB-month</td>
-<td>$19.50/TB-year</td>
+<td>$0.0021/GB-month</td>
+<td>$24.60/TB-year</td>
+<tr>
+<td>dcs11 (ZFS allocation)</td>
+<td>$0.0017/GB-month</td>
+<td>$20.40/TB-year</td>
+</tr>
 </tr>
 </tbody>
 </table>
