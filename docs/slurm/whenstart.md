@@ -52,7 +52,7 @@ SLURM has many "knobs" that can be tuned to try to reach those goals. Some of th
 
 ### Priority access for Primary Investigator group members
 
-Our clusters (currently JHPCE and JADE) contain compute node hardware purchased, in the main, by primary investigators. Most of them choose to share their nodes with the larger community because they value collaboration and doing so reduces the costs of operating their nodes. We group nodes together into SLURM partions, each of which can have different rules applied to them. Those rules are part of implementing policies, such as giving members of a PI's research teams priority access to the hardware that team paid for.  As a general rule, this has resulted in having two sets of partitions: "private" ones for PI teams and "public" ones for everyone to use. (Details about partitions can be found at [here](../slurm/partitions.md))
+Our clusters (currently JHPCE and JADE) contain compute node hardware purchased, in the main, by primary investigators. Most of them choose to share their nodes with the larger community because they value collaboration and doing so reduces the costs of operating their nodes. We group nodes together into SLURM partions, each of which can have different rules applied to them. Those rules are part of implementing policies, such as giving members of a PI's research teams priority access to the hardware that team paid for.  As a general rule, this has resulted in having two sets of partitions: "private" ones for PI teams and "public" ones for everyone to use. (Details about partitions can be found at [here](../slurm/partitions))
 
 ### Resource Limits
 
