@@ -6925,8 +6925,6 @@ setfacl<span class="w"> </span>--restore<span class="w"> </span>-<span class="w"
 <p>You can copy the ACLs on a directory with rsync. You <strong>have to</strong> put trailing slashes on BOTH the source and destination.</p>
 <p><code>rsync -A public-exam1/ /dcs05/somegroup/data/otherdir/</code></p>
 <p>While -Ar preserves ACLs, it doesn't preserves ownerships and permissions. Use -Arogp (o=owner, g=group, p=permissions) or shorter and more common -Ara (a=archive) for a better copy of your directory.</p>
-<p>This <a href="https://portal.perforce.com/s/article/12405">page</a> has example scripts for saving and restoring ACLs on many files at once.</p>
-<p>This <a href="https://stackoverflow.com/questions/3450250/is-it-possible-to-create-a-script-to-save-and-restore-permissions">page</a> has different advice for the same goal.</p>
 <h2 id="ace-flags-explained"><strong>ACE Flags Explained</strong><a class="headerlink" href="#ace-flags-explained" title="Anchor link to this section for reference">&para;</a></h2>
 <p>The ACL on a normal directory looks like this:</p>
 <div class="highlight"><pre><span></span><code># file: .
@@ -7209,7 +7207,7 @@ other::r-x
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 23:20:44 UTC">December 8, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 15:31:25 UTC">December 9, 2026</span>
   </span>
 
     
