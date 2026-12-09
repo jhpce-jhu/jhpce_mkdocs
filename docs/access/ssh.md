@@ -17,7 +17,7 @@ By default, we use "2 Factor Authentication" in order to authenticate you access
 
 As an aside, there are commonly 3 factors that can be used when authenticating in the Cybersecurity world. These are, Something you Know, Something you Have, and Something you Are.  The 2 factors we're using on JHPCE are "Something you Know" (a password), and "Somthing you Have" (your one-time-use code from Google Authenticator). An example of methods that use "Something you Are" would be a fingerprint scanner or the Apple's Face ID.
 
-You can also allow the use of SSH keys to help smooth the login process with a passwordless process.  Please see [the section below](https://jhpce.jhu.edu/access/ssh.md#ssh-keys) for more details on SSH keys.
+You can also allow the use of SSH keys to help smooth the login process with a passwordless process.  Please see [the section below](https://jhpce.jhu.edu/access/ssh#ssh-keys) for more details on SSH keys.
 
 Here is what a normal ssh connection looks like to login to the jhcpe01.jhsph.edu login node as user "bsmith", coming from his Mac named "Bobs-Mac".
 
