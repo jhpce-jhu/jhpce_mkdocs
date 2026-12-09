@@ -240,6 +240,10 @@ THAT MAY NOW BE MORE LIKELY TO HAPPEN because I undid the prev settings.
   color: #ffa657;            /* Text color */
   background-color: #2b2118; /* Background color */
 }
+/* Color specifically for your custom copyright text */
+.md-copyright__highlight {
+  color: #ffffff;
+}
 
 
 
