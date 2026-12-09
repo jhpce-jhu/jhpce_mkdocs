@@ -307,9 +307,9 @@ summary,
 .md-nav .md-nav__link,
 .md-nav[data-md-level] .md-nav__link,
 .md-nav__title {
-  min-height: 44px;
-  min-width: 44px;
-  display: flex;
+  min-height: 44px !important;
+  min-width: 44px !important;
+  display: flex !important;
   align-items: center;
   margin-top: 0;
 }
