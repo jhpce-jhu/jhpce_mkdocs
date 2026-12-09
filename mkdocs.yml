@@ -47,7 +47,7 @@ nav:
          - 'Tips & Conventions': ourtools/tips-conventions.md
          - Wishlist: ourtools/wishlist.md
          - Page Tags Index: ourtools/site-tag-list.md
-    - FAQ: help/faq.md
+    - FAQs on JHPCE: help/faq.md
     - Job scheduler (SLURM): 
       - Getting Started: slurm/getting-started.md
       - About Jobs: slurm/about-jobs.md
