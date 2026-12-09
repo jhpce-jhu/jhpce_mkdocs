@@ -364,7 +364,7 @@ A workflow-creation tool for Python users called [snakemake](https://snakemake.g
 2. a lesson on [implementing snakemake with SLURM](https://www.hpc-carpentry.org/hpc-python/13-cluster/index.html) looks **very** nice for beginners!!! That web page is a part of an overall [short course on doing HPC in Python](https://www.hpc-carpentry.org/hpc-python/)
 2. the [BIH cluster's instructions](https://hpc-docs.cubi.bihealth.org/slurm/snakemake/)
 3. the [University of Zurich's instructions](https://docs.s3it.uzh.ch/how-to_articles/how_to_run_snakemake/)
-4. a [discussion of snakemake](https://news.ycombinator.com/item?id=36735616#) pros and other tools like Nextflow One group talking there developed their own suite called [SciPipe](https://academic.oup.com/gigascience/article/8/5/giz044/5480570)
+4. a [discussion of snakemake](https://news.ycombinator.com/item?id=36735616#) pros and other tools like Nextflow One group talking there developed their own suite called [SciPipe](https://scipipe.org)
 
 ### **Nextflow**
 Use with SLURM is mentioned [here](https://www.nextflow.io/docs/latest/executor.html)
