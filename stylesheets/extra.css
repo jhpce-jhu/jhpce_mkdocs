@@ -165,6 +165,19 @@ THAT MAY NOW BE MORE LIKELY TO HAPPEN because I undid the prev settings.
   background-color: rgba(255, 64, 129, 0.1); /* Optional highlight */
 }
 
+/* MM - 2026-12-09 - Add underline to all links - for "Links are not clearly identifiable" */
+.md-typeset a {
+  text-decoration: underline;
+}
+
+/* Optional: Exclude buttons, header anchors, or footnotes from being underlined */
+.md-typeset a.md-button,
+.md-typeset a.headerlink,
+.md-typeset a.footnote-ref,
+.md-typeset a.footnote-backref {
+  text-decoration: none;
+}
+
 /* Below lines were an attemt to address the "Interactive element does not meet enhanced size"  Regardless of what was done, it still failed the SiteImprove metric */
 
 /* Enforce 44x44px enhanced target size on buttons, form controls, and UI icons */
