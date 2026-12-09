@@ -940,7 +940,7 @@ There are MANY interesting icons you can use.
 
 ### Page Status
 
-One is by defining a "status" in the frontmatter for each document
+One is by defining a "status" in the frontmatter for each document.
 But the only three icons available are LAME LAME LAME in both resolution and appeal
 
 You can define a new icon to go with a status, but how to do that in the css file (`docs/stylesheets/extra.css`) isn't clear to me.
