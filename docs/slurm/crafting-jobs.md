@@ -353,7 +353,7 @@ Groups have created tools to help manage the processing of jobs. Some go quite f
 [Good examples](https://docs.nersc.gov/jobs/examples/).
 
 ### **USC Examples**
-[Good examples of basic different types of batch jobs](https://www.carc.usc.edu/user-information/user-guides/hpc-basics/slurm-templates)
+[Good examples of basic different types of batch jobs](https://www.carc.usc.edu/user-guides/hpc-systems/using-our-hpc-systems/slurm-templates)
 
 ### **Using Snakemake**
 A workflow-creation tool for Python users called [snakemake](https://snakemake.github.io) can be used to generate SLURM jobs. Here are some links about using snakemake with SLURM:
