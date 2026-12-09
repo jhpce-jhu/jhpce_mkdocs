@@ -5,9 +5,16 @@ hide:
 
 # Joint HPC Exchange
 <picture>
+  <!-- 1. Mobile (< 768px): Stops here and uses inline 1x1 pixel (0 network requests) -->
+  <source media="(max-width: 767px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+  
+  <!-- 2. Desktop (>= 768px) supporting WebP -->
   <source srcset="images/cluster_ai_2.webp" type="image/webp">
-  <img src="images/cluster_ai_2_sm_1920.png" alt="cluster logo" width="1920" height="600" fetchpriority="high" decoding="async">
+  
+  <!-- 3. Desktop (>= 768px) fallback PNG -->
+  <img src="images/cluster_ai_2_sm_1920.png" alt="cluster logo" class="desktop-only" width="1920" height="600" fetchpriority="high" decoding="async">
 </picture>
+
 
 ![cluster usage](images/pct.gif)
 
