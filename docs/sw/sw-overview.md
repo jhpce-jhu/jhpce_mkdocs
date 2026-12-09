@@ -24,9 +24,9 @@ You'll notice that the modules are divided up into groups. These divisions are d
 - "libd" ones are from the Lieber Institute for Brain Development.
 - The "community" ones are supported by volunteers from the broader JHPCE community.
 
-For more-involved issues with "libd" and "community", please contact the  [bitsupport@lists.jh.edu](bitsupport@lists.jh.edu) mailing list. Those maintainers are members of that list.
+For more-involved issues with "libd" and "community", please contact the  [bitsupport@lists.jh.edu](mailto:bitsupport@lists.jh.edu) mailing list. Those maintainers are members of that list.
 
-For "jhpce" modules, contact [bithelp@lists.jh.edu](bithelp@lists.jh.edu).
+For "jhpce" modules, contact [bithelp@lists.jh.edu](mailto:bithelp@lists.jh.edu).
 
 Of course, the modules you will see are the latest ones.
 
