@@ -50,7 +50,7 @@ Jeffrey recommends these features in particular:
 * [Admonitions](features.md#admonitions-vertically-open-by-default-colored-blocks) -- a lot!!
 * Details [(collapsed blocks)](features.md/#details-vertically-collapsed-by-default-colored-blocks)
 * Content Tabs [present diff info horizontally](features.md/#content-tabs-horizontally-collapsed-colored-tabs)
-* {==[highlighting text in various ways](features.md/#highlighting-text)==}
+* {==[highlighting text in various ways](features.md/#highlighting-text-examples)==}
 * [Code blocks](https://squidfunk.github.io/mkdocs-material/reference/code-blocks/) are a critical thing to understand in Materials for MkDocs. They are used for all kinds of formatting!!!!!!
 * [Fenced code blocks](features.md/#fenced-code-blocks)
 * [keyboard meta keys](features.md/#symbols-for-keyboard-keys) (like ++ctrl++)
