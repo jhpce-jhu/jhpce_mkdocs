@@ -152,6 +152,18 @@ THAT MAY NOW BE MORE LIKELY TO HAPPEN because I undid the prev settings.
   width: 30%;
 }
 
+/* 2026-12-09 - MM - Add hover link coloring to address "Links are not clearly identifiable" */
+
+.md-typeset a {
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.md-typeset a:hover {
+  color: #ff4081; /* Custom hover text color */
+  text-decoration: underline; /* Add underline on hover */
+  background-color: rgba(255, 64, 129, 0.1); /* Optional highlight */
+}
+
 /* Below lines were an attemt to address the "Interactive element does not meet enhanced size"  Regardless of what was done, it still failed the SiteImprove metric */
 
 /* Enforce 44x44px enhanced target size on buttons, form controls, and UI icons */
