@@ -270,7 +270,7 @@ Then click “Save”, and you’ll be take back to the “MobaSSHTunnel” scre
 
 ![](images/Screen-Shot-2019-05-28-at-4.08.55-PM.png)
 
-Next, click on the yellow “Key” icon  [![](https://jhpce.jhu.edu/wp-content/uploads/2019/05/Screen-Shot-2019-05-29-at-12.48.29-PM.png)](https://jhpce.jhu.edu/wp-content/uploads/2019/05/Screen-Shot-2019-05-29-at-12.48.29-PM.png) and browse to the location of your private key (the “.ppk” file).  Now start your tunnel by clicking on the Green triangle icon[![](https://jhpce.jhu.edu/wp-content/uploads/2019/05/Screen-Shot-2019-05-29-at-12.48.20-PM.png)](https://jhpce.jhu.edu/wp-content/uploads/2019/05/Screen-Shot-2019-05-29-at-12.48.20-PM.png) in the “Start/Stop” column.
+Next, click on the yellow “Key” icon  [![](images/yellow_key.png)](images/yellow_key.png) and browse to the location of your private key (the “.ppk” file).  Now start your tunnel by clicking on the Green triangle icon[![](images/green_triangle.png)](images/green_triangle.png) in the “Start/Stop” column.
 
 Now that the tunnel is established, you can then access RStudio Server from your laptop/desktop by using a web browser, and connecting to the url, **http://localhost:XXXXX** .  Once connected you will be prompted for your login and password, and you will need to enter you your JHPCE login and password at this point.
 
