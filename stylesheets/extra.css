@@ -95,8 +95,9 @@ THAT MAY NOW BE MORE LIKELY TO HAPPEN because I undid the prev settings.
   display: inline-block; 
 } 
 
+/* 2026-12-09 - Changed from 004fff to 00449E to meet "Color contrast does not meet enhanced requirement" requirement */
 .md-content { 
-  --md-typeset-a-color: #004fff; 
+  --md-typeset-a-color: #00449E; 
 }
 
 /* ==========================================
