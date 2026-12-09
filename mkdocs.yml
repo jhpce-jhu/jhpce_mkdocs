@@ -323,10 +323,10 @@ markdown_extensions:
   # https://squidfunk.github.io/mkdocs-material/reference/diagrams/?h=mermaid#diagrams
   - admonition
   - pymdownx.superfences: # allows for arbitrary nesting of content blocks
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
+#      custom_fences:
+#        - name: mermaid
+#          class: mermaid
+#          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.details # makes the resulting admonitions call-outs collapsible
   - pymdownx.tabbed: # enables tabs
       alternate_style: true
@@ -355,12 +355,13 @@ markdown_extensions:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+      use_pygments: true # Enable console highlighting
       linenums: false # add line numbers to code blocks by default? (to enable when desired
-                     # add linenums="1" after the initial three backticks)
   - pymdownx.inlinehilite
   - pymdownx.keys # keyboard meta keys displayed e.g. ++ctrl++
-  # To include a file you have to specify the full relative path to it starting inside of
-  # docs/ and define base_path: docs
   - pymdownx.snippets: # adds the ability to embed content from arbitrary files into a document
       check_paths: false # if true, if snippets cannot be found, the site cannot be rebuilt!!!
       base_path: docs

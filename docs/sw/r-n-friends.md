@@ -41,7 +41,7 @@ There are 2 ways to make use of the text-based version of R on the cluster.  You
 
 #### Running R Interactively
 
-```
+```console
 [test@login31 ~]$ srun --pty bash
 srun: job 3176550 queued and waiting for resources
 srun: job 3176550 has been allocated resources
@@ -73,7 +73,7 @@ In `$HOME/class-scripts/R-demo` there is an example of submitting an R job on th
 
 1. Write your R source in a file with .r extension (e.g. plot1.r). Here is what the example file looks like:
 
-```
+```console
 [test@login31 R-demo]$ cat plot1.r
 # Set output file name
 pdf("plot1-R-results.pdf")
@@ -94,7 +94,7 @@ title(main="Autos", col.main="red", font.main=4)
 
 2. Write a batch job script (e.g. `plot1.sh`)
 
-```
+```console
 [test@login31 R-demo]$ cat plot1.sh 
 #!/bin/bash
 
@@ -106,27 +106,27 @@ R CMD BATCH plot1.r
 ```
 
 3. Submit your R job
-```
+```console
 [test@login31 ~]$ sbatch plot1.sh 
 Submitted batch job 3177833
 ```
 
 4. Monitor the job status
-```
+```console
 [test@login31 ~]$ squeue --me
              JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
            3177833    shared plot1.sh    test  R       0:03      1 compute-095
 ```
 
 5. When the job is finished, the output files are (by default, unless you have used a SLURm directive like `--output`) created in same directory as you were located when you submitted the batch job. In this example, that is your home directory.
-```
+```console
 -rw-r--r--    1 test test        22 Mar 13 16:29  slurm-3177833.out
 -rw-r--r--    1 test test      4988 Mar 13 16:29  plot1-R-results.pdf
 ```
 
 6. Look at the result file, `plot1-R-results.pdf`; you can use `xpdf` to view it if you have set X11 forwarding when logging in (see below).
    Otherwise, you need download the file to your local machine to view it.
-```
+```console
 [test@login31 ~]$ xpdf plot1-R-results.pdf
 ```
 
@@ -136,13 +136,13 @@ Submitted batch job 3177833
     In order to run the X11 version of Rstudio, you need to have X11 support configured on your computer.
     - For Windows, MobaXterm has an X server built into it and SSH Sessions by default enable X11.
     - For Mac, you need to have the `XQuartz` program installed (which requires a reboot, so plan accordingly), and you need to add the "-X" option to ssh on the `Terminal.app` command line:  
-    ```
+    ```console
     ssh -X yourusername@jhpce01.jhsph.edu
     ```
     - See more detailed info on X11 [here](../access/x11.md)
 
 If you prefer the graphical version of R, you can the X11 version of Rstudio. Here is an example of running the X11 version of Rstudio:
-```
+```console
 [test@login31 ~]$ srun --mem 10G --x11 --pty bash
 srun: job 3244190 queued and waiting for resources
 srun: job 3244190 has been allocated resources
@@ -159,7 +159,7 @@ When you run rstudio, you should see the familiar graphical Rstudio interface co
 We have occasionally seen cases where Rstudio will fail to launch.  This can occur when the Rstudio environment either gets to large for your session to handle, or the environment becomes inconsistent in some way. There are 2 approaches to resolving this.
 
 1.) You can request more RAM for your session.  We recommend 10G to start with, but the size of your data files will determine how much you actually need. SLURM interactive and batch jobs will die if you use more memory than you specified.
-```
+```console
 [test@login31 ~]$ srun --mem 20G --x11 --pty bash
 srun: job 3244191 queued and waiting for resources
 srun: job 3244191 has been allocated resources
@@ -170,7 +170,7 @@ Loading R/4.3
 ```
 2.) You may need to remove, or rename, the Rstudio environment and cache directories, because their files are corrupted or too large, or something else.  That will cause Rstudio to start running with a clean slate. Consider renaming if you want to preserve accumulated settings and session info. This example uses the conservative approach of preserving your files:
 
-```
+```console
 [test@login31 ~]$ srun --mem 20G --x11 --pty bash
 srun: job 3244192 queued and waiting for resources
 srun: job 3244192 has been allocated resources
@@ -286,8 +286,8 @@ Once you enter your login and password, you should see Rstudio running in your b
 
 When you have finished using Rstudio Server, you should close the browser tab or window that you are using to run RStudio Server, and then return to the ssh session where you ran the “jhpce-rstudio-server” command.  To stop the RStudio Server, type “^C”.  You will then be given a few additional steps to run to deactivate the port forward. As with the establishment of the tunnel, these steps are for MacOS and Linux based desktops/laptops.  You will again be prompted to type “~C”, and then enter “-KL XXXXX” at the “ssh>” prompt to stop the forwarding (NOTE: you’ll need to hit <enter> once before typing “~C”).  The session should look similar to:
 
-```console
-[login31 /users/jdoe1] $ srun --pty --x11 --mem=10G bash
+```console title="Rstudio Server Example"
+$ srun --pty --x11 --mem=10G bash
 Last login: Wed May 1 17:02:29 2019 from login31.cm.cluster
 Loading conda_R/3.5.x
 [compute-012 /users/jdoe1] $ jhpce-rstudio-server
@@ -338,7 +338,7 @@ Biostatistics department in the BSPH.  Dr. Hansen preloads a
 You can see the various version of the conda_R packages that are available (as of April 2025)
 with the "module avail conda_R" command. 
 
-```
+```console
 [mmill116@compute-112 ~]$ module avail conda_R
 
 --------------------- /jhpce/shared/community/modulefiles ----------------------
@@ -351,7 +351,7 @@ Dr. Hansen preinstals a ton of R packages in these R modules.  If you find that 
 install your own modules, you can also install your own R packages to your home directory.  By
 deafult, these packages will be installed in the the R directory in your home directory
 
-```R linenums="0"
+```R
 [mmill116@jhpce01 ~]$ srun --pty --X11 bash
 [mmill116@compute-112 ~]$ module load conda_R
 (/jhpce/shared/community/core/conda_R/4.4) [mmill116@compute-112 ~]$ R
@@ -379,7 +379,7 @@ In all of the above cases, when you change the version of R that you are using, 
 to reinstall any R packages.
 
 When installing R packages from source with compiled programs, you can add custom compiler flags in ~/.R/Makevars. Adding optimization flags may provide a boost in performance for some packages. 
-```
+```console
 STDFLAGS = -O2 -pipe -Wall 
 ```
 We have a wide variety of CPU architecture across the cluster, so you probably don't want to add to STDFLAGS `-march=` and `-mtune=` arguments.
