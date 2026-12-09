@@ -42,7 +42,7 @@ characters: upper-case, lower-case, numerical digits, and special characters.
 
 If you have never used a Linux or Unix system before, we strongly
     recommend going through the [Unix Command
-    Line](https://www.digitalocean.com/community/tutorials/a-linux-command-line-primer%20)
+    Line](https://www.digitalocean.com/community/tutorials/a-linux-command-line-primer)
     tutorial. The cluster is entirely Linux based. Our Orientation is
     about using the cluster, not using Linux. This tutorial should
     only take 30 minutes or so to go through.
@@ -85,8 +85,8 @@ attending the Orientation Session for the CMS Subcluster of the JHPCE
         Install MobaXterm by following the first few steps of
         <https://jhpce.jhu.edu/access/mobaxterm/>
         .  Alternatively, if you already use an SSH client, (such as
-        [putty](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html)
-        or [Cygwin)](http://x.cygwin.com/) and an SCP client  (such as
+        [putty](https://putty.org/index.html)
+        or [Cygwin)](https://x.cygwin.com) and an SCP client  (such as
         [WinSCP),](http://winscp.net/eng/docs/free_sftp_client_for_windows)
         you can continue using that software.
     +   **Apple Macintosh** There are built in command line tools for ssh and scp that
@@ -99,7 +99,7 @@ attending the Orientation Session for the CMS Subcluster of the JHPCE
         your Mac, you will need to install XQuartz from
         <http://xquartz.macosforge.org/landing/>.- Optionally, you can
         also install a GUI based SFTP program such as
-        "[Filezilla](https://filezilla-project.org/)". One note about
+        "[Filezilla](https://filezilla-project.org)". One note about
         Filezilla -- if you download the package from the default link
         on SourceForge, you may be be blocked by your MalWare/Virus
         Scanner, or prompted to install Potentially Unwanted Programs
