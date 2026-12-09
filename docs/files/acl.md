@@ -329,9 +329,6 @@ You can copy the ACLs on a directory with rsync. You **have to** put trailing sl
 
 While -Ar preserves ACLs, it doesn't preserves ownerships and permissions. Use -Arogp (o=owner, g=group, p=permissions) or shorter and more common -Ara (a=archive) for a better copy of your directory.
 
-This [page](https://portal.perforce.com/s/article/12405) has example scripts for saving and restoring ACLs on many files at once.
-
-This [page](https://stackoverflow.com/questions/3450250/is-it-possible-to-create-a-script-to-save-and-restore-permissions) has different advice for the same goal.
 
 ## **ACE Flags Explained**
 
