@@ -296,18 +296,6 @@ summary,
   align-items: center;
 }
 
-.md-typeset .md-code__button {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  top: 0.25rem;
-  right: 0.25rem;
-}
-
 /* Trying to set font size to see if that passes */
 html {
   font-size: 137.5%; /* Increases overall UI and text scale */
