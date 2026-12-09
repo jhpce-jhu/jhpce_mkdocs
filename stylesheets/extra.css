@@ -188,9 +188,9 @@ THAT MAY NOW BE MORE LIKELY TO HAPPEN because I undid the prev settings.
 
 [data-md-color-scheme="default"] {
   --md-default-bg-color: #ffffff;
-  --md-default-fg-color: #1f2328;           /* Primary body text (~15.8:1 contrast) */
+  --md-default-fg-color: #000000;           /* Primary body text (~15.8:1 contrast) */
   --md-default-fg-color--light: #424a53;    /* Secondary text / headings (~8.9:1 contrast) */
-  --md-typeset-a-color: #0969da;            /* Link text (~5.1:1 contrast) */
+  --md-typeset-a-color: #1f2328;            /* Link text (~5.1:1 contrast) */
 }
 
 /* Dark Mode Overrides */
