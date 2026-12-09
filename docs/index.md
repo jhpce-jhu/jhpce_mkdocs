@@ -4,7 +4,10 @@ hide:
 ---
 
 # Joint HPC Exchange
-![cluster logo](images/cluster_ai_2_sm_1920.png)
+<picture>
+  <source srcset="images/cluster_ai_2.webp" type="image/webp">
+  <img src="images/cluster_ai_2_sm_1920.png" alt="cluster logo" width="1920" height="600" fetchpriority="high" decoding="async">
+</picture>
 
 ![cluster usage](images/pct.gif)
 
