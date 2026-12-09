@@ -945,7 +945,5 @@ But the only three icons available are LAME LAME LAME in both resolution and app
 
 You can define a new icon to go with a status, but how to do that in the css file (`docs/stylesheets/extra.css`) isn't clear to me.
 
-[This page from the Starfall site](https://www.starfallprojects.co.uk/blog/material-custom-status/#enable-the-feature) goes the furthest to document exactly how to do this, although they used this to define the word BETA rather than using an icon.
-
 [See also https://squidfunk.github.io/mkdocs-material/customization/#additional-css](https://squidfunk.github.io/mkdocs-material/customization/#additional-css)
 
