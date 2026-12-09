@@ -235,6 +235,7 @@ theme:
     - content.code.copy # allow users to copy code blocks via button on right
     # https://squidfunk.github.io/mkdocs-material/reference/code-blocks/#adding-annotations
     - content.code.annotate # Allow annotations inside blocks after comment chars
+    - content.tooltips # 2026-12-09 - MM - Adding hover for links
 #
 # PLUGINS
 #
@@ -443,5 +444,7 @@ validation:
 extra_javascript:
   - https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js
   - javascripts/tablesort.js
+# MM - 2026-12-09 - Add hover for links
+  - javascripts/link-tooltips.js
 extra_css:
   - stylesheets/extra.css
