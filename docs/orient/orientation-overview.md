@@ -39,7 +39,7 @@ The SSH client is a requirement; the SFTP and X11 clients are optional. For more
 
 #### **Microsoft Windows Users** 
 
-We have found that the easiest program to use for accessing the JHPCE cluster is MobaXterm as it combines the functionality of all 3 software packages (SSH, SFTP, and X11) in 1 program.&nbsp; Prior to the Orientation session, you should install MobaXterm by following the first few steps of [https://jhpce.jhu.edu/access/mobaxterm/](https://jhpce.jhu.edu/access/mobaxterm/) .&nbsp; Alternatively, if you already use an SSH client, (such as <a title="putty" href=" http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html">putty</a> or <a href="http://x.cygwin.com/">Cygwin) </a>and an SCP client&nbsp; (such as <a href="http://winscp.net/eng/docs/free_sftp_client_for_windows">WinSCP), </a>you can continue using that software.</li>
+We have found that the easiest program to use for accessing the JHPCE cluster is MobaXterm as it combines the functionality of all 3 software packages (SSH, SFTP, and X11) in 1 program.&nbsp; Prior to the Orientation session, you should install MobaXterm by following the first few steps of [https://jhpce.jhu.edu/access/mobaxterm/](https://jhpce.jhu.edu/access/mobaxterm/) .&nbsp; Alternatively, if you already use an SSH client, (such as <a title="putty" href="https://putty.org/index.html">putty</a> or <a href="http://x.cygwin.com/">Cygwin) </a>and an SCP client&nbsp; (such as <a href="http://winscp.net/eng/docs/free_sftp_client_for_windows">WinSCP), </a>you can continue using that software.</li>
 
 
 #### **Apple Macintosh Users**
