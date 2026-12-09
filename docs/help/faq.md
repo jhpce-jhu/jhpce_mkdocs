@@ -183,7 +183,7 @@ The Joint High Performance Computing Exchange (JHPCE) is a High-Performance Comp
 - What is the SAFE desktop?
 
 ??? "Click to expand answer"
-    The SAFE desktop is a virtual Windows computer that you can use to run scientific software and access JHPCE. For more information see this [item](../access/access-overview.md#safe-desktop).
+    The SAFE desktop is a virtual Windows computer that you can use to run scientific software and access JHPCE. For more information see this [item](../access/access-overview.md#safe-safer-desktops).
 
 ## RStudio
 - Why do I see a mass of error messages about "GL" and "GPU" every time I launch RStudio?
