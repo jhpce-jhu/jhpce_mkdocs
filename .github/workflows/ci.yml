@@ -37,4 +37,5 @@ jobs:
             mkdocs-git-authors-plugin \
             mkdocs-extract-listings-plugin \
             mkdocs-table-reader-plugin
- 
+      - name: Deploy site
+        run: mkdocs gh-deploy --force
