@@ -176,5 +176,3 @@ Submitted batch job 3178475
 
 Duke's Sociology department has a page titled [Giving the SAS Program Editor Under Linux A Windows Look and Feel](https://computing.soc.duke.edu/computing/Giving(20)the(20)SAS(20)Program(20)Editor(20)Under(20)Linux(20)a(20)Windows(20)Look(20)and(20)Feel.html)
 
-Other advice can be found in [this presentation](https://www.lexjansen.com/phuse/2015/is/iS07_ppt.pdf) for Windows users transitioning to using SAS in a Linux environment.
-bac
