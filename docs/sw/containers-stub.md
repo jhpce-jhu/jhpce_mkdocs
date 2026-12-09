@@ -33,4 +33,4 @@ The [Frontera](https://docs.tacc.utexas.edu/hpc/frontera/#containers) site's sec
 
 Zurich pages on [Singularity](https://doc.zih.tu-dresden.de/software/containers/) and [Recipes and Hints](https://doc.zih.tu-dresden.de/software/singularity_recipe_hints/)
 
-USC pages on [Singularity](https://www.carc.usc.edu/user-information/user-guides/software-and-programming/singularity)
+USC pages on [Apptainer (former Singularity)](https://www.carc.usc.edu/user-guides/hpc-systems/software/apptainer.html)
