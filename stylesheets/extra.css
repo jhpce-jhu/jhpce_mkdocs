@@ -314,3 +314,12 @@ html {
   font-size: 0.95rem;  /* default is about 0.7rem */
 }
 
+
+.center-table {
+  text-align: center;
+}
+
+/* Prevents cell text from being forced to center unless explicitly set in Markdown */
+.md-typeset .center-table :is(td, th):not([align]) {
+  text-align: initial;
+}
