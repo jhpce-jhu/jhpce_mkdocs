@@ -119,7 +119,7 @@ New Mexico State University job array section [here](https://hpc.nmsu.edu/discov
 
 Another nice straightforward description is in this [Ronin blog post](https://blog.ronin.cloud/slurm-job-arrays/). 
 
-[USC explanation](https://www.carc.usc.edu/user-information/user-guides/hpc-basics/slurm-templates) of job arrays.
+[USC explanation](https://www.carc.usc.edu/user-guides/hpc-systems/using-our-hpc-systems/slurm-templates) of job arrays.
 
 ### **Job Array Email Notifications**
  These are handled at the job level, not the individual task element level, _unless_ you provide an extra arguement. Please don't do that, unless you KNOW that your jobs are going to take a long time, so you don't create a mail "storm" of messages.[^1]
@@ -233,13 +233,11 @@ You can also ask SLURM to send specific signals to your program.
 
 This is an advanced topic and will require some care and perhaps experimentation to verify your solution.
 
-This cluster's [checkpointing](https://hpc-unibe-ch.github.io/slurm/checkpointing.html) page includes examples of handling signals with a focus on checkpointing. Signal handler examples are shown for bash, C/C++ and Python.
+This cluster's [checkpointing](https://hpc-unibe-ch.github.io/runjobs/scheduled-jobs/checkpointing/) page includes examples of handling signals with a focus on checkpointing. Signal handler examples are shown for bash, C/C++ and Python.
 
 See the [sbatch](https://slurm.schedmd.com/archive/slurm-22.05.9/sbatch.html) manual page's explanation for the `--signal` argument.
 
 Pay attention to which process(es) are sent signals. The batch job, all of the job steps, ...
-
-Here is a [blog post](https://dhruveshp.com/blog/2021/signal-propagation-on-slurm/) which discusses this in some detail.
 
 That post refers to [this one](https://hpc-discourse.usc.edu/t/signalling-a-job-before-time-limit-is-reached/314/4) which was updated after the post was written, so there might be newer info than was incorporated in the post.
 
@@ -361,9 +359,9 @@ Groups have created tools to help manage the processing of jobs. Some go quite f
 A workflow-creation tool for Python users called [snakemake](https://snakemake.github.io) can be used to generate SLURM jobs. Here are some links about using snakemake with SLURM:
 
 1. [vendor doc on snakemake and SLURM clusters](https://snakemake.readthedocs.io/en/v7.19.1/executing/cluster.html)
-2. a lesson on [implementing snakemake with SLURM](https://www.hpc-carpentry.org/hpc-python/13-cluster/index.html) looks **very** nice for beginners!!! That web page is a part of an overall [short course on doing HPC in Python](https://www.hpc-carpentry.org/hpc-python/)
+2. a lesson on [implementing snakemake with SLURM](https://hpc-carpentry.github.io/hpc-workflows/02-snakemake_on_the_cluster.html) looks **very** nice for beginners!!! That web page is a part of an overall [short course on doing HPC in Python](https://hpc-carpentry.github.io/hpc-workflows/)
 2. the [BIH cluster's instructions](https://hpc-docs.cubi.bihealth.org/slurm/snakemake/)
-3. the [University of Zurich's instructions](https://docs.s3it.uzh.ch/how-to_articles/how_to_run_snakemake/)
+3. the [University of Zurich's instructions](https://docs.s3it.uzh.ch/cluster/how_to_run_snakemake/)
 4. a [discussion of snakemake](https://news.ycombinator.com/item?id=36735616#) pros and other tools like Nextflow One group talking there developed their own suite called [SciPipe](https://scipipe.org)
 
 ### **Nextflow**
