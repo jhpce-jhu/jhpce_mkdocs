@@ -201,9 +201,28 @@ THAT MAY NOW BE MORE LIKELY TO HAPPEN because I undid the prev settings.
   --md-typeset-a-color: #7299e1;            /* Desaturated link blue (~6.8:1 contrast) */
 }
 
+/* INcrease code color contrast to resolve "Color contrast does not meet enhanced requirement" */
+/* Darker code block & inline code colors for Light Mode (WCAG AA compliant against #f5f5f5) */
+[data-md-color-scheme="default"] {
+  /* Base foreground text for plain/console blocks (Contrast ~14.7:1 on #f5f5f5) */
+  --md-code-fg-color: #080808;
+  --md-code-bg-color: #f5f5f5;
+
+  /* Pygments syntax tokens commonly seen in console/bash blocks */
+  --md-code-hl-comment-color: #525252;    /* Comments & dimmed output (~7.1:1) */
+  --md-code-hl-punctuation-color: #262626;/* Prompts like $ or # (~13.8:1) */
+  --md-code-hl-generic-color: #262626;    /* Generic console output (~13.8:1) */
+  --md-code-hl-string-color: #0b5394;     /* Strings & paths (~7.3:1) */
+  --md-code-hl-keyword-color: #741b47;    /* Commands & keywords (~9.8:1) */
+  --md-code-hl-number-color: #134f5c;     /* Numbers & flags (~8.3:1) */
+  --md-code-hl-variable-color: #351c75;   /* Environment variables (~11.4:1) */
+  --md-code-hl-name-color: var(--md-code-fg-color);
+  --md-code-hl-variable-color: var(--md-code-fg-color);
+}
+
 /* Below lines were an attemt to address the "Interactive element does not meet enhanced size"  Regardless of what was done, it still failed the SiteImprove metric */
 
-/* Enforce 44x44px enhanced target size on buttons, form controls, and UI icons */
+/* Enforce 44x44px enhanced target size on buttons, form controls, and UI icons  12/09/2026*/
 
 input,
 select,
