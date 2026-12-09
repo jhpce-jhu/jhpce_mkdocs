@@ -143,7 +143,7 @@ nav:
       - GPU: 
         - Using GPUs on JHPCE: gpu/gpu-info.md
         - Alphafold: gpu/alphafold.md
-      - Cost Calculator: help/cost-calculator.md
+#      - Cost Calculator: help/cost-calculator.md
       - Navigating Deep Directory Trees: files/deep-paths.md
       - SED Modifying Files en Masse: files/sed-tips.md
       - Using FreeIPA: sw/freeipa.md
