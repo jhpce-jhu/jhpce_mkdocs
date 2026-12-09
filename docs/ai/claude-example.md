@@ -6,7 +6,7 @@ tags:
 ---
 
 # Claude notes
-Most users use Claude interactively. (It can also be run in [batch mode](running-claude-in-batch-jobs).) An example interactive Claude CLI session is included below which walks you through creating a simple Python script, submitting it as a Slurm job, monitoring the run, and gathering the output.
+Most users use Claude interactively. (It can also be run in [batch mode](https://jhpce.jhu.edu/ai/claude-example/#running-claude-in-batch-jobs).) An example interactive Claude CLI session is included below which walks you through creating a simple Python script, submitting it as a Slurm job, monitoring the run, and gathering the output.
 
 ## Important warnings about using Claude on JHPCE
 
