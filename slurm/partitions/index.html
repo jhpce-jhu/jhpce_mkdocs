@@ -6430,8 +6430,8 @@
 <h3 id="consider-submitting-non-batch-jobs-to-multiple-partitions">Consider Submitting Non-batch Jobs To Multiple Partitions<a class="headerlink" href="#consider-submitting-non-batch-jobs-to-multiple-partitions" title="Anchor link to this section for reference">&para;</a></h3>
 <p><strong>Jobs can be submitted to multiple partitions to increase the odds that they will start more quickly.</strong> They will generally start in the first partition that has the required resources. There are a number of ways in which partitions are configured which may nudge a pending job to one partition over others. Pending jobs in some partitions are evaluated ahead of others. Priorities can be set on some partitions (such as <code>interactive</code>) as described <a href="../whenstart/#partition-priority">here</a>.</p>
 <p>Simply separate partition names with commas (and no spaces!!). For example, in a batch job file:</p>
-<div class="highlight"><pre><span></span><code>#SBATCH --partition=cancergen,shared
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>#SBATCH --partition=cancergen,shared
+</span></code></pre></div>
 <p>This tactic is useful for several cases:</p>
 <ul>
 <li>
@@ -6451,12 +6451,12 @@ For example, if one had a 2,000 element array batch job, and they submitted it t
 <h3 id="what-partitions-exist">What Partitions Exist?<a class="headerlink" href="#what-partitions-exist" title="Anchor link to this section for reference">&para;</a></h3>
 <p>Several tables appear later in this page which list all of the partitions and provide important details on resource limits. The command <code>slurmpic --all</code> will show the partitions each node belongs to. Here is <a href="../slurmpic/">our web page</a> about the command.</p>
 <p>You can view a list with this command:<br></p>
-<div class="highlight"><pre><span></span><code>list-partitions
-</code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>list-partitions
+</span></code></pre></div>
 <p>You will not see any partitions which have either been marked hidden (which we haven't done) or have a rule saying the partition can only be used by members of a UNIX users group. The latter is true for a few "PI partitions".</p>
 <p>You can view the details with a specific one with this command:<br></p>
-<p><div class="highlight"><pre><span></span><code>scontrol show partition &lt;partitionname&gt;
-</code></pre></div>
+<p><div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>scontrol show partition &lt;partitionname&gt;
+</span></code></pre></div>
 (For tips about using <code>scontrol</code>, see our <a href="../tips-scontrol/">local scontrol tips</a> page.)</p>
 <h3 id="a-better-view-of-partitions">A Better View of Partitions<a class="headerlink" href="#a-better-view-of-partitions" title="Anchor link to this section for reference">&para;</a></h3>
 <p>Our command <code>slurmpic</code> shows information about partitions, including the member nodes, their current utilization, and some summary statistics. Text is color-coded to try to indicate how fully consumed nodes are. <mark>You should run slurmpic regularly to get a feeling for the state of the cluster.</mark></p>

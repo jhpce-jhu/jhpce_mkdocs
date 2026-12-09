@@ -6466,9 +6466,9 @@
 <p><code>slurmpic</code> (SLURM PICture) is a JHPCE-written program which is an important tool for both users and systems administrators. <mark>You should run slurmpic regularly</mark> to get a feeling for the state of the cluster, and whenever you are wondering about something such as why a node or partition you explicitly requested is not available (e.g. a node might be down). Run <code>slurmpic -h</code> to see important usage notes!</p>
 <p>It shows current information about individual compute nodes and partitions (groups of compute nodes). When <code>slurmpic --all</code> is run, it shows info about <strong>all</strong> of the nodes in the cluster, and therefore the statistics provided are for the whole cluster. Text is color-coded to try to indicate how fully consumed nodes are.</p>
 <p>The command takes these arguments:</p>
-<div class="highlight"><pre><span></span><code>slurmpic [-p|--partition &lt;PARTITION&gt;] [-a|--all] [-g|--gpu] [-r|--ramstats]
-slurmpic [-h|--help]
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>slurmpic [-p|--partition &lt;PARTITION&gt;] [-a|--all] [-g|--gpu] [-r|--ramstats]
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>slurmpic [-h|--help]
+</span></code></pre></div>
 <p>The SLURM command <a href="https://slurm.schedmd.com/archive/slurm-22.05.9/sinfo.html">"sinfo --node"</a> is the underlying tool. That produces a node-oriented format with one line per node. <code>slurmpic</code> modifies <code>sinfo</code> output by adding color-coding, a little upper/lower case modifications for NODESTATE and a summary block of statistics about the nodes displayed.</p>
 <h2 id="why-is-it-useful">Why is it useful?<a class="headerlink" href="#why-is-it-useful" title="Anchor link to this section for reference">&para;</a></h2>
 <p>The per-node lines give you specific answers to questions like:</p>

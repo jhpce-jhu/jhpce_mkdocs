@@ -6162,19 +6162,19 @@
 <p>Before you start, you will need to have an X11 graphical environment set up either by using <a href="https://mobaxterm.mobatek.net">MobaXterm</a> on a Windows system or <a href="https://www.xquartz.org">Xquartz</a> on a Mac.  </p>
 <p>To start using rclone to access Onedrive, login to the cluster as normal, and then srun into a compute node with a 10G RAM request (srun --pty --x11 --mem=10G bash ) .  </p>
 <p>Part of the rclone setup process will involve using a web browser to generate an authentication key.  Before starting the rclone configuration process, you should set your web browser on the cluster to use Chromium with the <code>xdg-settings</code> command.  When the browser does start, you may see a stream of warning message about “libGL errors”, but these are because we are using X11 forwarding and not a local graphics card, and assuming the browser starts up acter a few seconds, those messages can be ignored.</p>
-<div class="highlight"><pre><span></span><code>[compute-113 /users/bob]$ xdg-settings set default-web-browser chromium-browser.desktop
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>[compute-113 /users/bob]$ xdg-settings set default-web-browser chromium-browser.desktop
+</span></code></pre></div>
 <p>Now, from your srun session, you will need to run “module load rclone”, and then run “rclone config” to begin the rclone setup.</p>
-<div class="highlight"><pre><span></span><code><span class="gp">[jhpce01 /users/bob]$ </span>srun<span class="w"> </span>--pty<span class="w"> </span>--x11<span class="w"> </span>--mem<span class="o">=</span>10G<span class="w"> </span>bash
-<span class="gp">[compute-113 /users/bob]$ </span>module<span class="w"> </span>load<span class="w"> </span>rclone
-<span class="gp">[compute-113 /users/bob]$ </span>rclone<span class="w"> </span>config
-<span class="go">NOTICE: Config file "/users/bob/.config/rclone/rclone.conf" not found - using defaults"</span>
-<span class="go">No remotes found - make a new on</span>
-<span class="go">n) New remote</span>
-<span class="go">s) Set configuration password</span>
-<span class="go">q) Quit config</span>
-<span class="go">n/s/q&gt; n</span>
-</code></pre></div>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="gp">[jhpce01 /users/bob]$ </span>srun<span class="w"> </span>--pty<span class="w"> </span>--x11<span class="w"> </span>--mem<span class="o">=</span>10G<span class="w"> </span>bash
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="gp">[compute-113 /users/bob]$ </span>module<span class="w"> </span>load<span class="w"> </span>rclone
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="gp">[compute-113 /users/bob]$ </span>rclone<span class="w"> </span>config
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="go">NOTICE: Config file "/users/bob/.config/rclone/rclone.conf" not found - using defaults"</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="go">No remotes found - make a new on</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="go">n) New remote</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="go">s) Set configuration password</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="go">q) Quit config</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="go">n/s/q&gt; n</span>
+</span></code></pre></div>
 <p>When prompted to “make a new remote”, enter “n” for “new remote”.
 When prompted for a name, enter something descriptive, like “OneDrive”.
 Next, you will be presented with a long list of storage types.</p>
@@ -6211,56 +6211,56 @@ You will also get a confirmation message, and you should select “y”.</p>
 <li>The second item to note is that the name of your remote must end in a colon.</li>
 <li>Thirdly, if you will be copying large amounts of data, this should be run from the transfer node, as seen below.</li>
 </ul>
-<p><div class="highlight"><pre><span></span><code><span class="gp">[jhpce01 /users/bob]$ </span>srun<span class="w"> </span>--pty<span class="w"> </span>--x11<span class="w"> </span>-p<span class="w"> </span>transfer<span class="w"> </span>bash
-<span class="gp">[transfer-01 /users/bob]$ </span>module<span class="w"> </span>load<span class="w"> </span>rclone
-<span class="gp">[transfer-01 /users/bob]$ </span>rclone<span class="w"> </span>lsd<span class="w"> </span>OneDrive:
-<span class="go">          -1 2019-12-21 01:54:32         2 BoxMigration</span>
-<span class="go">          -1 2014-11-05 17:23:32        25 Documents</span>
-<span class="go">          -1 2014-11-05 17:22:55       173 HomeDir</span>
-<span class="go">          -1 2021-01-19 13:12:36         2 JHPCE-Billing-Videos</span>
-<span class="go">          -1 2015-12-03 11:37:36         1 Lustre</span>
-<span class="go">          -1 2019-07-11 17:25:16        10 OLDVMs</span>
-<span class="go">          -1 2014-11-05 15:15:11         1 Shared with Everyone</span>
-<span class="go">          -1 2019-07-11 12:13:21         0 USB</span>
-</code></pre></div>
+<p><div class="language-console highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gp">[jhpce01 /users/bob]$ </span>srun<span class="w"> </span>--pty<span class="w"> </span>--x11<span class="w"> </span>-p<span class="w"> </span>transfer<span class="w"> </span>bash
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="gp">[transfer-01 /users/bob]$ </span>module<span class="w"> </span>load<span class="w"> </span>rclone
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="gp">[transfer-01 /users/bob]$ </span>rclone<span class="w"> </span>lsd<span class="w"> </span>OneDrive:
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="go">          -1 2019-12-21 01:54:32         2 BoxMigration</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="go">          -1 2014-11-05 17:23:32        25 Documents</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="go">          -1 2014-11-05 17:22:55       173 HomeDir</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="go">          -1 2021-01-19 13:12:36         2 JHPCE-Billing-Videos</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="go">          -1 2015-12-03 11:37:36         1 Lustre</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="go">          -1 2019-07-11 17:25:16        10 OLDVMs</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="go">          -1 2014-11-05 15:15:11         1 Shared with Everyone</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="go">          -1 2019-07-11 12:13:21         0 USB</span>
+</span></code></pre></div>
 To see the files in a particular directory, you would use “rclone ls” and supply a directory name after the colon.</p>
-<div class="highlight"><pre><span></span><code><span class="gp">[compute-113 /users/bob]$ </span>rclone<span class="w"> </span>ls<span class="w"> </span>OneDrive:Documents
-<span class="go">    84842 FY2014Q3 JHPCE Charges.xlsx</span>
-<span class="go">    89229 FY2014Q4 JHPCE Charges.xlsx</span>
-<span class="go">    57580 Globus-compute-022.rtf</span>
-<span class="go">    43103 HPSCC Expenses.xlsx</span>
-<span class="go">   684491 JHPCE-Overview-2014.pdf</span>
-<span class="go">  1061265 JHPCE-Overview-2014.pptx</span>
-<span class="go">    71168 JHU-Intel-Test-Cluster-Access.xls</span>
-<span class="go">. . .</span>
-<span class="go">   410012 pg10031.txt</span>
-<span class="go">  4454050 pg31100.txt</span>
-<span class="go">  1418582 pg6400.txt</span>
-<span class="go">      426 plot1.r</span>
-<span class="go">       20 plot1.sh</span>
-<span class="go">       83 test1.sh</span>
-<span class="gp">[compute-113 /users/bob]$ </span>
-</code></pre></div>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="gp">[compute-113 /users/bob]$ </span>rclone<span class="w"> </span>ls<span class="w"> </span>OneDrive:Documents
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="go">    84842 FY2014Q3 JHPCE Charges.xlsx</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="go">    89229 FY2014Q4 JHPCE Charges.xlsx</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="go">    57580 Globus-compute-022.rtf</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="go">    43103 HPSCC Expenses.xlsx</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="go">   684491 JHPCE-Overview-2014.pdf</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="go">  1061265 JHPCE-Overview-2014.pptx</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="go">    71168 JHU-Intel-Test-Cluster-Access.xls</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="go">. . .</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="go">   410012 pg10031.txt</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="go">  4454050 pg31100.txt</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="go">  1418582 pg6400.txt</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="go">      426 plot1.r</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="go">       20 plot1.sh</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="go">       83 test1.sh</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="gp">[compute-113 /users/bob]$ </span>
+</span></code></pre></div>
 <p>Finally “rclone copy” can be used to transfer files between your OneDrive and the JHPCE cluster.</p>
-<div class="highlight"><pre><span></span><code><span class="gp">[compute-113 /users/bob]$ </span>ls<span class="w"> </span>pg6400.txt
-<span class="go">ls: cannot access pg6400.txt: No such file or directory</span>
-<span class="gp">[compute-113 /users/bob]$ </span>rclone<span class="w"> </span>copy<span class="w"> </span>OneDrive:Documents/pg6400.txt<span class="w"> </span>.
-<span class="gp">[compute-113 /users/bob]$ </span>ls<span class="w"> </span>-l<span class="w"> </span>pg6400.txt
-<span class="go">-rw-r--r-- 1 bob mmi 1418582 Nov  5  2014 pg6400.txt</span>
-<span class="gp">[compute-113 /users/bob]$ </span>touch<span class="w"> </span>zzz-test.txt
-<span class="gp">[compute-113 /users/bob]$ </span>rclone<span class="w"> </span>copy<span class="w"> </span>zzz-test.txt<span class="w"> </span>OneDrive:Documents
-<span class="gp">[compute-113 /users/bob]$ </span>rclone<span class="w"> </span>ls<span class="w"> </span>OneDrive:Documents<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail
-<span class="go">  2806147 ge_presentation.pdf</span>
-<span class="go">   320053 pdf.tgz</span>
-<span class="go">  5589891 pg100.txt</span>
-<span class="go">   410012 pg10031.txt</span>
-<span class="go">  4454050 pg31100.txt</span>
-<span class="go">  1418582 pg6400.txt</span>
-<span class="go">      426 plot1.r</span>
-<span class="go">       20 plot1.sh</span>
-<span class="go">       83 test1.sh</span>
-<span class="go">        0 zzz-test.txt</span>
-</code></pre></div>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="gp">[compute-113 /users/bob]$ </span>ls<span class="w"> </span>pg6400.txt
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="go">ls: cannot access pg6400.txt: No such file or directory</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="gp">[compute-113 /users/bob]$ </span>rclone<span class="w"> </span>copy<span class="w"> </span>OneDrive:Documents/pg6400.txt<span class="w"> </span>.
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="gp">[compute-113 /users/bob]$ </span>ls<span class="w"> </span>-l<span class="w"> </span>pg6400.txt
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="go">-rw-r--r-- 1 bob mmi 1418582 Nov  5  2014 pg6400.txt</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="gp">[compute-113 /users/bob]$ </span>touch<span class="w"> </span>zzz-test.txt
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="gp">[compute-113 /users/bob]$ </span>rclone<span class="w"> </span>copy<span class="w"> </span>zzz-test.txt<span class="w"> </span>OneDrive:Documents
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="gp">[compute-113 /users/bob]$ </span>rclone<span class="w"> </span>ls<span class="w"> </span>OneDrive:Documents<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="go">  2806147 ge_presentation.pdf</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="go">   320053 pdf.tgz</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="go">  5589891 pg100.txt</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="go">   410012 pg10031.txt</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="go">  4454050 pg31100.txt</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="go">  1418582 pg6400.txt</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="go">      426 plot1.r</span>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="go">       20 plot1.sh</span>
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="go">       83 test1.sh</span>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="go">        0 zzz-test.txt</span>
+</span></code></pre></div>
 <p>This should give you a good start on using “rclone” to access your OneDrive. Please email “bitsupport” if you have any questions.</p>
 
 

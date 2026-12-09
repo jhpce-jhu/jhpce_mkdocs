@@ -6300,19 +6300,19 @@ using what is called a Grandparent-Parent-Child backups scheme. </p>
 <p>We make snapshots of the /users file system for fourteen days (currently at 11:30pm). You can restore files you have deleted recently from one or more of those directories. </p>
 <p>Files created and deleted in-between snapshots are not recoverable.</p>
 <p>At any one time there are fourteen subdirectories in the path <code>/users/.zfs/snapshot/</code> They have the form of <code>YYYY-MM-DD-HH:MM</code> Immediately below them are the home directories for everyone, which are named <code>&lt;your-userid&gt;</code>.</p>
-<p><div class="highlight"><pre><span></span><code>ls /users/.zfs/snapshot
-2025-05-29-23:30/  2025-06-01-23:30/  2025-06-04-23:30/  2025-06-07-23:30/  2025-06-10-23:30/
-2025-05-30-23:30/  2025-06-02-23:30/  2025-06-05-23:30/  2025-06-08-23:30/  2025-06-11-23:30/
-2025-05-31-23:30/  2025-06-03-23:30/  2025-06-06-23:30/  2025-06-09-23:30/  2025-06-12-23:30/
-</code></pre></div>
+<p><div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ls /users/.zfs/snapshot
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>2025-05-29-23:30/  2025-06-01-23:30/  2025-06-04-23:30/  2025-06-07-23:30/  2025-06-10-23:30/
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>2025-05-30-23:30/  2025-06-02-23:30/  2025-06-05-23:30/  2025-06-08-23:30/  2025-06-11-23:30/
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>2025-05-31-23:30/  2025-06-03-23:30/  2025-06-06-23:30/  2025-06-09-23:30/  2025-06-12-23:30/
+</span></code></pre></div>
 WORKING WITH THESE DIRECTORIES</p>
 <p>It is common to not know which files are available to restore, and which ones are the best candidates.</p>
 <p>Do <strong>not</strong> try to drill down by simply changing directory with <code>cd</code> into a directory tree and then <code>ls</code> each level to see what is present!</p>
 <p>It is important for you to know that these diretories are actually file systems which are <em><em>created on the fly</em></em> by the operating system kernel. It frequently happens very quickly in your working with these file systems that the operating system gets confused and begins preventing you from accessing some of them. That should not happen, but it does. The error you will see will look like this:</p>
-<div class="highlight"><pre><span></span><code>cd /users/.zfs/snapshot/
-cd 2026-04-09-23:30
-bash: cd: 2026-04-09-23:30: Stale file handle
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>cd /users/.zfs/snapshot/
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cd 2026-04-09-23:30
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>bash: cd: 2026-04-09-23:30: Stale file handle
+</span></code></pre></div>
 <p>After some period of time where you don't try to work with that directory again, the files <strong>will</strong> become accessible again. This confusion is also confined to the particular computer you are logged into at the time. (So you can move to a different machine and try to use the knowledge you have gained from your previous search attempts to begin at a newer level.)</p>
 <p><strong>What we have found to work best is to use your understanding of the paths to your home directory</strong> </p>
 <p><code>/users/.zfs/snapshot/&lt;YYYY-MM-DD-HH:MM&gt;/&lt;your-username&gt;</code></p>
@@ -6339,14 +6339,14 @@ bash: cd: 2026-04-09-23:30: Stale file handle
 <li>If your files of restore interest include ones with ACL rules or symbolic links etc, you may need to use additional <code>rsync</code> arguments to keep those parameters. <code>cp -rp</code> will <strong>not</strong> recreate symbolic links. See the manual pages for <code>cp</code> and <code>rsync</code> for details.</li>
 </ul>
 </div>
-<div class="highlight"><pre><span></span><code>mkdir ~/restored-susan
-
-# If susan is a file
-cp -p 2024-02-16-23:00/&lt;your-userid&gt;/project1/sample5/susan ~/restored-susan/
-
-# If susan is a directory
-rsync -av 2024-02-16-23:00/&lt;your-userid&gt;/project1/sample5/susan/ ~/restored-susan/
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>mkdir ~/restored-susan
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a># If susan is a file
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>cp -p 2024-02-16-23:00/&lt;your-userid&gt;/project1/sample5/susan ~/restored-susan/
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a># If susan is a directory
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>rsync -av 2024-02-16-23:00/&lt;your-userid&gt;/project1/sample5/susan/ ~/restored-susan/
+</span></code></pre></div>
 
 
 

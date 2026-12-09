@@ -6225,8 +6225,8 @@ For your convenience we've put that command into a shell script called <code>sho
 </li>
 </ol>
 <p>You can see the <em>configuration</em> of a partition with the scontrol command. (<a href="https://slurm.schedmd.com/archive/slurm-22.05.9/scontrol.html">Vendor's scontrol manual page</a>. Our <a href="../tips-scontrol/">local scontrol tips</a> page.) Here is a command which will show you the QOS attributes on an exmple partition named <em>partitionname</em></p>
-<div class="highlight"><pre><span></span><code>scontrol<span class="w"> </span>show<span class="w"> </span>partition<span class="w"> </span>partitionname<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>qos
-</code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>scontrol<span class="w"> </span>show<span class="w"> </span>partition<span class="w"> </span>partitionname<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>qos
+</span></code></pre></div>
 <h2 id="user-qos">User QOS<a class="headerlink" href="#user-qos" title="Anchor link to this section for reference">&para;</a></h2>
 <p>User accounts have two QOS-related attributes:</p>
 <ol>

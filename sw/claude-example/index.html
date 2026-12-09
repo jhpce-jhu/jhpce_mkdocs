@@ -6066,106 +6066,106 @@ helpfulness can overreach boundaries and affect other users.</p>
 <li>An API key was generated on the Claude web site and added tothe file ~/.claude/settings.json file</li>
 <li>To running claude, you will need to srun into a compute node, load the "node" module, and run the "claude" command.
 .
-<div class="highlight"><pre><span></span><code><span class="gp">[user1@jhpce01 ~]$ </span>srun<span class="w"> </span>--pty<span class="w"> </span>--x11<span class="w"> </span>bash
-<span class="gp">[user1@compute-107 ~]$ </span>module<span class="w"> </span>load<span class="w"> </span>node
-<span class="gp">[user1@compute-107 ~]$ </span>claude
-<span class="go">╭─── Claude Code v2.1.150 ─────────────────────────────────────────────────────╮</span>
-<span class="go">│                                                    │ Tips for getting        │</span>
-<span class="go">│                Welcome back Marcus!                │ started                 │</span>
-<span class="go">│                                                    │ Run /init to create a … │</span>
-<span class="go">│                       ▐▛███▜▌                      │ Note: You have launche… │</span>
-<span class="go">│                      ▝▜█████▛▘                     │ ─────────────────────── │</span>
-<span class="go">│                        ▘▘ ▝▝                       │ What's new              │</span>
-<span class="go">│                                                    │ Bug fixes and reliabil… │</span>
-<span class="go">│    Opus 4.7 (1M context) · API Usage Billing ·     │ Bug fixes and reliabil… │</span>
-<span class="go">│    Marcus‘s Individual Org                         │ Added `fallbackModel` … │</span>
-<span class="go">│                  /users/user1                      │ /release-notes for more │</span>
-<span class="go">╰──────────────────────────────────────────────────────────────────────────────╯</span>
-<span class="go">&gt;  </span>
-</code></pre></div></li>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">[user1@jhpce01 ~]$ </span>srun<span class="w"> </span>--pty<span class="w"> </span>--x11<span class="w"> </span>bash
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">[user1@compute-107 ~]$ </span>module<span class="w"> </span>load<span class="w"> </span>node
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">[user1@compute-107 ~]$ </span>claude
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="go">╭─── Claude Code v2.1.150 ─────────────────────────────────────────────────────╮</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="go">│                                                    │ Tips for getting        │</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="go">│                Welcome back Marcus!                │ started                 │</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="go">│                                                    │ Run /init to create a … │</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="go">│                       ▐▛███▜▌                      │ Note: You have launche… │</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="go">│                      ▝▜█████▛▘                     │ ─────────────────────── │</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="go">│                        ▘▘ ▝▝                       │ What's new              │</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="go">│                                                    │ Bug fixes and reliabil… │</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="go">│    Opus 4.7 (1M context) · API Usage Billing ·     │ Bug fixes and reliabil… │</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="go">│    Marcus‘s Individual Org                         │ Added `fallbackModel` … │</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="go">│                  /users/user1                      │ /release-notes for more │</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="go">╰──────────────────────────────────────────────────────────────────────────────╯</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="go">&gt;  </span>
+</span></code></pre></div></li>
 </ul>
 <p>Below is an example of using claude to create a simple program and submit it as a job on the JHPCE cluster.</p>
-<div class="highlight"><pre><span></span><code><span class="gp">❯ </span>please<span class="w"> </span>make<span class="w"> </span>a<span class="w"> </span>directory<span class="w"> </span>called<span class="w"> </span>claude-demo<span class="w">                                    </span>
-
-<span class="go">● Bash(mkdir /users/user1/claude-demo)</span>
-<span class="go">  ⎿  Done</span>
-
-<span class="go">● Created /users/user1/claude-demo.</span>
-
-<span class="go">✻ Brewed for 5s</span>
-
-<span class="gp">❯ </span><span class="nb">cd</span><span class="w"> </span>claude-demo<span class="w">                                                                </span>
-
-<span class="go">● Bash(cd /users/user1/claude-demo &amp;&amp; pwd)</span>
-<span class="go">  ⎿  /users/user1/claude-demo</span>
-
-<span class="go">● Now in /users/user1/claude-demo.</span>
-
-<span class="go">✻ Brewed for 4s</span>
-
-<span class="gp">❯ </span>create<span class="w"> </span>a<span class="w"> </span>python<span class="w"> </span>script<span class="w"> </span>called<span class="w"> </span>count.py<span class="w"> </span>that<span class="w"> </span>prints<span class="w"> </span>the<span class="w"> </span>numbers<span class="w"> </span>from<span class="w"> </span><span class="m">1</span><span class="w"> </span>to<span class="w"> </span><span class="m">10</span>.<span class="w">  </span>
-
-<span class="go">● Write(count.py)</span>
-<span class="go">  ⎿  Wrote 2 lines to count.py</span>
-<span class="go">      1 for i in range(1, 11):</span>
-<span class="go">      2     print(i)</span>
-
-<span class="go">● Created count.py.</span>
-
-<span class="go">✻ Baked for 6s</span>
-
-<span class="gp">❯ </span>submit<span class="w"> </span>count.py<span class="w"> </span>as<span class="w"> </span>a<span class="w"> </span>slurm<span class="w"> </span>job<span class="w">                                                </span>
-
-<span class="go">● Bash(which sbatch &amp;&amp; sinfo 2&gt;/dev/null | head -20)</span>
-<span class="go">  ⎿  /usr/bin/sbatch</span>
-<span class="go">     PARTITION          AVAIL  TIMELIMIT  NODES  STATE NODELIST</span>
-<span class="go">     cluster-is-jhpce    down 90-00:00:0      1   idle compute-100</span>
-<span class="go">     … +18 lines (ctrl+o to expand)</span>
-
-<span class="go">● Write(count.sbatch)</span>
-<span class="go">  ⎿  Wrote 10 lines to count.sbatch</span>
-<span class="go">       1 #!/bin/bash</span>
-<span class="go">       2 #SBATCH --job-name=count</span>
-<span class="go">       3 #SBATCH --partition=shared</span>
-<span class="go">       4 #SBATCH --time=00:05:00</span>
-<span class="go">       5 #SBATCH --mem=1G</span>
-<span class="go">       6 #SBATCH --cpus-per-task=1</span>
-<span class="go">       7 #SBATCH --output=count_%j.out</span>
-<span class="go">       8 #SBATCH --error=count_%j.err</span>
-<span class="go">       9 </span>
-<span class="go">      10 python count.py                                     </span>
-
-<span class="go">● Bash(sbatch count.sbatch)</span>
-<span class="go">  ⎿  Submitted batch job 32459003</span>
-
-<span class="go">● Submitted job 32459003 to the shared partition. Output will land in</span>
-<span class="go">  count_32459003.out once it runs.</span>
-
-<span class="go">✻ Crunched for 13s</span>
-
-<span class="gp">❯ </span>show<span class="w"> </span>me<span class="w"> </span>the<span class="w"> </span>result<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>job<span class="w">                                                 </span>
-
-<span class="go">  Read 1 file (ctrl+o to expand)</span>
-
-<span class="go">● Job output:</span>
-
-<span class="go">  1</span>
-<span class="go">  2  </span>
-<span class="go">  3</span>
-<span class="go">  4</span>
-<span class="go">  5</span>
-<span class="go">  6</span>
-<span class="go">  7</span>
-<span class="go">  8</span>
-<span class="go">  9</span>
-<span class="go">  10</span>
-
-<span class="go">✻ Brewed for 5s</span>
-
-<span class="go">※ recap: You created a claude-demo directory with count.py (prints 1-10) and </span>
-<span class="go">  submitted it as a SLURM job, which completed successfully. Next: decide what </span>
-<span class="go">  to do with the demo, or move on to another task. (disable recaps in /config)</span>
-</code></pre></div>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="gp">❯ </span>please<span class="w"> </span>make<span class="w"> </span>a<span class="w"> </span>directory<span class="w"> </span>called<span class="w"> </span>claude-demo<span class="w">                                    </span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="go">● Bash(mkdir /users/user1/claude-demo)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="go">  ⎿  Done</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="go">● Created /users/user1/claude-demo.</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="go">✻ Brewed for 5s</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="gp">❯ </span><span class="nb">cd</span><span class="w"> </span>claude-demo<span class="w">                                                                </span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="go">● Bash(cd /users/user1/claude-demo &amp;&amp; pwd)</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="go">  ⎿  /users/user1/claude-demo</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="go">● Now in /users/user1/claude-demo.</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="go">✻ Brewed for 4s</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="gp">❯ </span>create<span class="w"> </span>a<span class="w"> </span>python<span class="w"> </span>script<span class="w"> </span>called<span class="w"> </span>count.py<span class="w"> </span>that<span class="w"> </span>prints<span class="w"> </span>the<span class="w"> </span>numbers<span class="w"> </span>from<span class="w"> </span><span class="m">1</span><span class="w"> </span>to<span class="w"> </span><span class="m">10</span>.<span class="w">  </span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="go">● Write(count.py)</span>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="go">  ⎿  Wrote 2 lines to count.py</span>
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="go">      1 for i in range(1, 11):</span>
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="go">      2     print(i)</span>
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="go">● Created count.py.</span>
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="go">✻ Baked for 6s</span>
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a><span class="gp">❯ </span>submit<span class="w"> </span>count.py<span class="w"> </span>as<span class="w"> </span>a<span class="w"> </span>slurm<span class="w"> </span>job<span class="w">                                                </span>
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>
+</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="go">● Bash(which sbatch &amp;&amp; sinfo 2&gt;/dev/null | head -20)</span>
+</span><span id="__span-1-33"><a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a><span class="go">  ⎿  /usr/bin/sbatch</span>
+</span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a><span class="go">     PARTITION          AVAIL  TIMELIMIT  NODES  STATE NODELIST</span>
+</span><span id="__span-1-35"><a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a><span class="go">     cluster-is-jhpce    down 90-00:00:0      1   idle compute-100</span>
+</span><span id="__span-1-36"><a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a><span class="go">     … +18 lines (ctrl+o to expand)</span>
+</span><span id="__span-1-37"><a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a>
+</span><span id="__span-1-38"><a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a><span class="go">● Write(count.sbatch)</span>
+</span><span id="__span-1-39"><a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a><span class="go">  ⎿  Wrote 10 lines to count.sbatch</span>
+</span><span id="__span-1-40"><a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a><span class="go">       1 #!/bin/bash</span>
+</span><span id="__span-1-41"><a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a><span class="go">       2 #SBATCH --job-name=count</span>
+</span><span id="__span-1-42"><a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a><span class="go">       3 #SBATCH --partition=shared</span>
+</span><span id="__span-1-43"><a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a><span class="go">       4 #SBATCH --time=00:05:00</span>
+</span><span id="__span-1-44"><a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a><span class="go">       5 #SBATCH --mem=1G</span>
+</span><span id="__span-1-45"><a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a><span class="go">       6 #SBATCH --cpus-per-task=1</span>
+</span><span id="__span-1-46"><a id="__codelineno-1-46" name="__codelineno-1-46" href="#__codelineno-1-46"></a><span class="go">       7 #SBATCH --output=count_%j.out</span>
+</span><span id="__span-1-47"><a id="__codelineno-1-47" name="__codelineno-1-47" href="#__codelineno-1-47"></a><span class="go">       8 #SBATCH --error=count_%j.err</span>
+</span><span id="__span-1-48"><a id="__codelineno-1-48" name="__codelineno-1-48" href="#__codelineno-1-48"></a><span class="go">       9 </span>
+</span><span id="__span-1-49"><a id="__codelineno-1-49" name="__codelineno-1-49" href="#__codelineno-1-49"></a><span class="go">      10 python count.py                                     </span>
+</span><span id="__span-1-50"><a id="__codelineno-1-50" name="__codelineno-1-50" href="#__codelineno-1-50"></a>
+</span><span id="__span-1-51"><a id="__codelineno-1-51" name="__codelineno-1-51" href="#__codelineno-1-51"></a><span class="go">● Bash(sbatch count.sbatch)</span>
+</span><span id="__span-1-52"><a id="__codelineno-1-52" name="__codelineno-1-52" href="#__codelineno-1-52"></a><span class="go">  ⎿  Submitted batch job 32459003</span>
+</span><span id="__span-1-53"><a id="__codelineno-1-53" name="__codelineno-1-53" href="#__codelineno-1-53"></a>
+</span><span id="__span-1-54"><a id="__codelineno-1-54" name="__codelineno-1-54" href="#__codelineno-1-54"></a><span class="go">● Submitted job 32459003 to the shared partition. Output will land in</span>
+</span><span id="__span-1-55"><a id="__codelineno-1-55" name="__codelineno-1-55" href="#__codelineno-1-55"></a><span class="go">  count_32459003.out once it runs.</span>
+</span><span id="__span-1-56"><a id="__codelineno-1-56" name="__codelineno-1-56" href="#__codelineno-1-56"></a>
+</span><span id="__span-1-57"><a id="__codelineno-1-57" name="__codelineno-1-57" href="#__codelineno-1-57"></a><span class="go">✻ Crunched for 13s</span>
+</span><span id="__span-1-58"><a id="__codelineno-1-58" name="__codelineno-1-58" href="#__codelineno-1-58"></a>
+</span><span id="__span-1-59"><a id="__codelineno-1-59" name="__codelineno-1-59" href="#__codelineno-1-59"></a><span class="gp">❯ </span>show<span class="w"> </span>me<span class="w"> </span>the<span class="w"> </span>result<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>job<span class="w">                                                 </span>
+</span><span id="__span-1-60"><a id="__codelineno-1-60" name="__codelineno-1-60" href="#__codelineno-1-60"></a>
+</span><span id="__span-1-61"><a id="__codelineno-1-61" name="__codelineno-1-61" href="#__codelineno-1-61"></a><span class="go">  Read 1 file (ctrl+o to expand)</span>
+</span><span id="__span-1-62"><a id="__codelineno-1-62" name="__codelineno-1-62" href="#__codelineno-1-62"></a>
+</span><span id="__span-1-63"><a id="__codelineno-1-63" name="__codelineno-1-63" href="#__codelineno-1-63"></a><span class="go">● Job output:</span>
+</span><span id="__span-1-64"><a id="__codelineno-1-64" name="__codelineno-1-64" href="#__codelineno-1-64"></a>
+</span><span id="__span-1-65"><a id="__codelineno-1-65" name="__codelineno-1-65" href="#__codelineno-1-65"></a><span class="go">  1</span>
+</span><span id="__span-1-66"><a id="__codelineno-1-66" name="__codelineno-1-66" href="#__codelineno-1-66"></a><span class="go">  2  </span>
+</span><span id="__span-1-67"><a id="__codelineno-1-67" name="__codelineno-1-67" href="#__codelineno-1-67"></a><span class="go">  3</span>
+</span><span id="__span-1-68"><a id="__codelineno-1-68" name="__codelineno-1-68" href="#__codelineno-1-68"></a><span class="go">  4</span>
+</span><span id="__span-1-69"><a id="__codelineno-1-69" name="__codelineno-1-69" href="#__codelineno-1-69"></a><span class="go">  5</span>
+</span><span id="__span-1-70"><a id="__codelineno-1-70" name="__codelineno-1-70" href="#__codelineno-1-70"></a><span class="go">  6</span>
+</span><span id="__span-1-71"><a id="__codelineno-1-71" name="__codelineno-1-71" href="#__codelineno-1-71"></a><span class="go">  7</span>
+</span><span id="__span-1-72"><a id="__codelineno-1-72" name="__codelineno-1-72" href="#__codelineno-1-72"></a><span class="go">  8</span>
+</span><span id="__span-1-73"><a id="__codelineno-1-73" name="__codelineno-1-73" href="#__codelineno-1-73"></a><span class="go">  9</span>
+</span><span id="__span-1-74"><a id="__codelineno-1-74" name="__codelineno-1-74" href="#__codelineno-1-74"></a><span class="go">  10</span>
+</span><span id="__span-1-75"><a id="__codelineno-1-75" name="__codelineno-1-75" href="#__codelineno-1-75"></a>
+</span><span id="__span-1-76"><a id="__codelineno-1-76" name="__codelineno-1-76" href="#__codelineno-1-76"></a><span class="go">✻ Brewed for 5s</span>
+</span><span id="__span-1-77"><a id="__codelineno-1-77" name="__codelineno-1-77" href="#__codelineno-1-77"></a>
+</span><span id="__span-1-78"><a id="__codelineno-1-78" name="__codelineno-1-78" href="#__codelineno-1-78"></a><span class="go">※ recap: You created a claude-demo directory with count.py (prints 1-10) and </span>
+</span><span id="__span-1-79"><a id="__codelineno-1-79" name="__codelineno-1-79" href="#__codelineno-1-79"></a><span class="go">  submitted it as a SLURM job, which completed successfully. Next: decide what </span>
+</span><span id="__span-1-80"><a id="__codelineno-1-80" name="__codelineno-1-80" href="#__codelineno-1-80"></a><span class="go">  to do with the demo, or move on to another task. (disable recaps in /config)</span>
+</span></code></pre></div>
 
 
 

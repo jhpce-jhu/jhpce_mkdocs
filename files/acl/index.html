@@ -6702,8 +6702,8 @@ finer-grained control of shared access is needed. Access Control Lists (ACLs) ca
 <h2 id="access-control-entry-ace"><strong>Access Control Entry (ACE)</strong><a class="headerlink" href="#access-control-entry-ace" title="Anchor link to this section for reference">&para;</a></h2>
 <p>An <strong><em>ACE</em></strong>, or <strong><em>Access Control Entry</em></strong>, is a single control statement, indicating the access of a specific entity (usually a user or group). Thus, <mark class="critic">an Access Control List (ACL) is a list of ACEs</mark>. We here discuss some simple and common options for an ACE, but for a full description see the nfs4_acl(5) man page. A <a href="#ace-flags-explained">later section</a> of this page gives the meaning for each of the single characters that are combined in ACEs to create cryptic strings like "rwaDxtTcCy"</p>
 <p>We will begin with the structure of an ACE:</p>
-<div class="highlight"><pre><span></span><code>access_type:[flags]:principal:permissions
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>access_type:[flags]:principal:permissions
+</span></code></pre></div>
 <p>All parts are required for every operation, though the <code>[flags]</code> section may be empty. Therefore <em>all of your ACEs will always contain three colons</em>.</p>
 <dl>
 <dt><strong>access_type</strong></dt>
@@ -6761,16 +6761,16 @@ finer-grained control of shared access is needed. Access Control Lists (ACLs) ca
 <p>A <a href="#ace-flags-explained">later section</a> of this page gives the meaning for each of the single characters that are combined in ACEs to create cryptic strings like "rwaDxtTcCy"</p>
 <p>These strings contain so many elements because ACLs can be used to create fine-grained permissions.</p>
 <p>By default, one’s home directory is only accessible to the owner. This is accomplished with basic UNIX permissions, not ACLs.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> The original ACL reflects this. For the user alice, the ACL on their home directory would look like:</p>
-<div class="highlight"><pre><span></span><code><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span><span class="nb">pwd</span>
-/users/alice
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>ls<span class="w"> </span>-ld<span class="w"> </span>.
-drwx------<span class="w"> </span><span class="m">63</span><span class="w"> </span>alice<span class="w"> </span>users<span class="w"> </span><span class="m">134</span><span class="w"> </span>Apr<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="m">14</span>:36<span class="w"> </span>./
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>.
-<span class="c1"># file: .</span>
-A::OWNER@:rwaDxtTcCy
-A::GROUP@:tcy
-A::EVERYONE@:tcy
-</code></pre></div>
+<div class="language-Shell highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span><span class="nb">pwd</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>/users/alice
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>ls<span class="w"> </span>-ld<span class="w"> </span>.
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>drwx------<span class="w"> </span><span class="m">63</span><span class="w"> </span>alice<span class="w"> </span>users<span class="w"> </span><span class="m">134</span><span class="w"> </span>Apr<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="m">14</span>:36<span class="w"> </span>./
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>.
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1"># file: .</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>A::OWNER@:rwaDxtTcCy
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>A::GROUP@:tcy
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>A::EVERYONE@:tcy
+</span></code></pre></div>
 <p>If you see the string "tcy", that means "no access".</p>
 <p>If you see the string "fdi", that indicates that the ACE is a "default" or "inherited" one.</p>
 <h3 id="read-permisions"><strong>Read permisions</strong><a class="headerlink" href="#read-permisions" title="Anchor link to this section for reference">&para;</a></h3>
@@ -6779,47 +6779,47 @@ A::EVERYONE@:tcy
   directory to the user bob, they would use the <code>nfs4_setfacl</code>
   command:</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A::bob@cm.cluster:RX<span class="w"> </span>.
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>.
-<span class="c1"># file: .</span>
-A::OWNER@:rwaDxtTcCy
-A::bob@cm.cluster:xtcy
-A::GROUP@:tcy
-A::EVERYONE@:tcy
-At<span class="w"> </span>this<span class="w"> </span>point,<span class="w"> </span>bob<span class="w"> </span>would<span class="w"> </span>be<span class="w"> </span>able<span class="w"> </span>to<span class="w"> </span>access<span class="w"> </span>alice’s<span class="w"> </span>home<span class="w"> </span>directory.<span class="w"> </span>Now<span class="w"> </span>suppose<span class="w"> </span>there<span class="w"> </span>is<span class="w"> </span>a<span class="w"> </span>file<span class="w"> </span>that<span class="w"> </span>alice<span class="w"> </span>wants<span class="w"> </span>to<span class="w"> </span><span class="nb">let</span><span class="w"> </span>bob<span class="w"> </span>update.<span class="w"> </span>Alice<span class="w"> </span>could<span class="w"> </span>use<span class="w"> </span>ACLs<span class="w"> </span>to<span class="w"> </span>grant<span class="w"> </span>write<span class="w"> </span>access<span class="w"> </span>to<span class="w"> </span>a<span class="w"> </span>particular<span class="w"> </span>file:
-
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>ls<span class="w"> </span>-l<span class="w"> </span>shared-data.txt
--rw-r--r--<span class="w"> </span><span class="m">1</span><span class="w"> </span>alice<span class="w"> </span>users<span class="w"> </span><span class="m">79691776</span><span class="w"> </span>Feb<span class="w">  </span><span class="m">2</span><span class="w"> </span><span class="m">07</span>:06<span class="w"> </span>shared-data.txt
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>shared-data.txt
-<span class="c1"># file: shared-data.txt</span>
-A::OWNER@:rwatTcCy
-A::GROUP@:rtcy
-A::EVERYONE@:rtcy
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A::bob@cm.cluster:RWX<span class="w"> </span>shared-data.txt<span class="w"> </span>
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>shared-data.txt
-nfs4_getfacl<span class="w"> </span>shared-data.txt
-<span class="c1"># file: shared-data.txt</span>
-A::OWNER@:rwatTcCy
-A::bob@cm.cluster:rwaxtcy
-A::GROUP@:rtcy
-A::EVERYONE@:rtcy
-</code></pre></div>
+<div class="language-Shell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A::bob@cm.cluster:RX<span class="w"> </span>.
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>.
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># file: .</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>A::OWNER@:rwaDxtTcCy
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>A::bob@cm.cluster:xtcy
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>A::GROUP@:tcy
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>A::EVERYONE@:tcy
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>At<span class="w"> </span>this<span class="w"> </span>point,<span class="w"> </span>bob<span class="w"> </span>would<span class="w"> </span>be<span class="w"> </span>able<span class="w"> </span>to<span class="w"> </span>access<span class="w"> </span>alice’s<span class="w"> </span>home<span class="w"> </span>directory.<span class="w"> </span>Now<span class="w"> </span>suppose<span class="w"> </span>there<span class="w"> </span>is<span class="w"> </span>a<span class="w"> </span>file<span class="w"> </span>that<span class="w"> </span>alice<span class="w"> </span>wants<span class="w"> </span>to<span class="w"> </span><span class="nb">let</span><span class="w"> </span>bob<span class="w"> </span>update.<span class="w"> </span>Alice<span class="w"> </span>could<span class="w"> </span>use<span class="w"> </span>ACLs<span class="w"> </span>to<span class="w"> </span>grant<span class="w"> </span>write<span class="w"> </span>access<span class="w"> </span>to<span class="w"> </span>a<span class="w"> </span>particular<span class="w"> </span>file:
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>ls<span class="w"> </span>-l<span class="w"> </span>shared-data.txt
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>-rw-r--r--<span class="w"> </span><span class="m">1</span><span class="w"> </span>alice<span class="w"> </span>users<span class="w"> </span><span class="m">79691776</span><span class="w"> </span>Feb<span class="w">  </span><span class="m">2</span><span class="w"> </span><span class="m">07</span>:06<span class="w"> </span>shared-data.txt
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>shared-data.txt
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="c1"># file: shared-data.txt</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>A::OWNER@:rwatTcCy
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>A::GROUP@:rtcy
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>A::EVERYONE@:rtcy
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A::bob@cm.cluster:RWX<span class="w"> </span>shared-data.txt<span class="w"> </span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>shared-data.txt
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>nfs4_getfacl<span class="w"> </span>shared-data.txt
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="c1"># file: shared-data.txt</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>A::OWNER@:rwatTcCy
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>A::bob@cm.cluster:rwaxtcy
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>A::GROUP@:rtcy
+</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>A::EVERYONE@:rtcy
+</span></code></pre></div>
 <h3 id="write-permissions">Write permissions<a class="headerlink" href="#write-permissions" title="Anchor link to this section for reference">&para;</a></h3>
 <ul>
 <li>Now suppose alice wanted to create a directory that bob could write to. </li>
 <li>Alice could create a directory, and grant bob write access to it:</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>mkdir<span class="w"> </span>shared
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A::bob@cm.cluster:RWX<span class="w"> </span>shared
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>shared
-nfs4_getfacl<span class="w"> </span>shared-data.txt
-<span class="c1"># file: shared-data.txt</span>
-A::OWNER@:rwatTcCy
-A::bob@cm.cluster:rwaxtcy
-A::GROUP@:rtcy
-A::EVERYONE@:rtcy
-Now<span class="w"> </span>the<span class="w"> </span>user<span class="w"> </span>bob<span class="w"> </span>can<span class="w"> </span>copy<span class="w"> </span>or<span class="w"> </span>save<span class="w"> </span>files<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>“shared”<span class="w"> </span>directory.
-</code></pre></div>
+<div class="language-Shell highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>mkdir<span class="w"> </span>shared
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A::bob@cm.cluster:RWX<span class="w"> </span>shared
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>shared
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>nfs4_getfacl<span class="w"> </span>shared-data.txt
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="c1"># file: shared-data.txt</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>A::OWNER@:rwatTcCy
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>A::bob@cm.cluster:rwaxtcy
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>A::GROUP@:rtcy
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>A::EVERYONE@:rtcy
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>Now<span class="w"> </span>the<span class="w"> </span>user<span class="w"> </span>bob<span class="w"> </span>can<span class="w"> </span>copy<span class="w"> </span>or<span class="w"> </span>save<span class="w"> </span>files<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>“shared”<span class="w"> </span>directory.
+</span></code></pre></div>
 <h3 id="inherited-defaults">Inherited Defaults<a class="headerlink" href="#inherited-defaults" title="Anchor link to this section for reference">&para;</a></h3>
 <p>To set an inherited “default” ACL that will allow bob access on all
 new files and directories that get saved into <code>/users/alice/shared</code>, you
@@ -6829,86 +6829,86 @@ would need to</p>
 <li>add a second set of ACLs that will be inherited using the <code>fdi</code> option to the <code>nfs4_setacl</code> command.</li>
 </ol>
 <p><mark class="critic">One issue we’ve seen is that, in addition to the ACE you would expect was needed, you need to also add both a <code>@USER</code> and <code>@GROUP</code> ACE need to be explicitly set for permissions to be work as expected. </mark></p>
-<div class="highlight"><pre><span></span><code><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A:fdi:bob@cm.cluster:RWX<span class="w"> </span>shared
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A:fdi:OWNER@:RWX<span class="w"> </span>shared
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A:fdi:GROUP@:RWX<span class="w"> </span>shared
-
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>shared
-nfs4_getfacl<span class="w"> </span>shared-data.txt
-<span class="c1"># file: shared-data.txt</span>
-A::OWNER@:rwatTcCy
-A::bob@cm.cluster:rwaxtcy
-A::GROUP@:rtcy
-A::EVERYONE@:rtcy
-A:fdi:OWNER@:rwaDxtTcCy
-A:fdi:bob@cm.cluster:rwaDxtcy
-A:fdi:GROUP@:rwaDxtcy
-A:fdi:EVERYONE@:tcy
-</code></pre></div>
+<div class="language-Shell highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A:fdi:bob@cm.cluster:RWX<span class="w"> </span>shared
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A:fdi:OWNER@:RWX<span class="w"> </span>shared
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A:fdi:GROUP@:RWX<span class="w"> </span>shared
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>shared
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>nfs4_getfacl<span class="w"> </span>shared-data.txt
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># file: shared-data.txt</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>A::OWNER@:rwatTcCy
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>A::bob@cm.cluster:rwaxtcy
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>A::GROUP@:rtcy
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>A::EVERYONE@:rtcy
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>A:fdi:OWNER@:rwaDxtTcCy
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>A:fdi:bob@cm.cluster:rwaDxtcy
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>A:fdi:GROUP@:rwaDxtcy
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>A:fdi:EVERYONE@:tcy
+</span></code></pre></div>
 <p>To set a Group ACL, you need to add the <code>g</code> option to the <code>nfs4_getfacl</code> command.</p>
-<div class="highlight"><pre><span></span><code><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>mkdir<span class="w"> </span>shared
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A:g:hpscc@cm.cluster:RWX<span class="w"> </span>shared
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>shared
-nfs4_getfacl<span class="w"> </span>shared-data.txt
-<span class="c1"># file: shared-data.txt</span>
-A::OWNER@:rwatTcCy
-A::GROUP@:rtcy
-A:g:hpscc@cm.cluster:rwaDxtcy
-A::EVERYONE@:rtcy
-To<span class="w"> </span><span class="nb">set</span><span class="w"> </span>a<span class="w"> </span>Group<span class="w"> </span>Inherited<span class="w"> </span>ACL,<span class="w"> </span>you<span class="w"> </span>need<span class="w"> </span>to<span class="w"> </span>add<span class="w"> </span>the<span class="w"> </span>“gfdi”<span class="w"> </span>option<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>“nfs4_getfacl”<span class="w"> </span>command.<span class="w"> </span>With<span class="w"> </span>this<span class="w"> </span>inherited<span class="w"> </span>group<span class="w"> </span>ACL<span class="w"> </span>set,<span class="w"> </span>all<span class="w"> </span>new<span class="w"> </span>files<span class="w"> </span>and<span class="w"> </span>directories<span class="w"> </span>will<span class="w"> </span>inherit<span class="w"> </span>the<span class="w"> </span>group<span class="w"> </span>settings.
-
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A:gfdi:swdev@cm.cluster:RWX<span class="w"> </span>shared
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A:fdi:OWNER@:RWX<span class="w"> </span>shared
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A:fdi:GROUP@:RWX<span class="w"> </span>shared
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>shared
-
-<span class="c1"># file: shared</span>
-A::OWNER@:rwaDxtTcCy
-A::GROUP@:rwaDxtcy
-A:g:hpscc@cm.cluster:rwaDxtcy
-A::EVERYONE@:rxtcy
-A:fdi:OWNER@:rwaDxtTcCy
-A:fdi:GROUP@:rwaDxtcy
-A:fdig:swdev@cm.cluster:rwaDxtcy
-A:fdi:EVERYONE@:tcy
-</code></pre></div>
+<div class="language-Shell highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>mkdir<span class="w"> </span>shared
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A:g:hpscc@cm.cluster:RWX<span class="w"> </span>shared
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>shared
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>nfs4_getfacl<span class="w"> </span>shared-data.txt
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># file: shared-data.txt</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>A::OWNER@:rwatTcCy
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>A::GROUP@:rtcy
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>A:g:hpscc@cm.cluster:rwaDxtcy
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>A::EVERYONE@:rtcy
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>To<span class="w"> </span><span class="nb">set</span><span class="w"> </span>a<span class="w"> </span>Group<span class="w"> </span>Inherited<span class="w"> </span>ACL,<span class="w"> </span>you<span class="w"> </span>need<span class="w"> </span>to<span class="w"> </span>add<span class="w"> </span>the<span class="w"> </span>“gfdi”<span class="w"> </span>option<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>“nfs4_getfacl”<span class="w"> </span>command.<span class="w"> </span>With<span class="w"> </span>this<span class="w"> </span>inherited<span class="w"> </span>group<span class="w"> </span>ACL<span class="w"> </span>set,<span class="w"> </span>all<span class="w"> </span>new<span class="w"> </span>files<span class="w"> </span>and<span class="w"> </span>directories<span class="w"> </span>will<span class="w"> </span>inherit<span class="w"> </span>the<span class="w"> </span>group<span class="w"> </span>settings.
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A:gfdi:swdev@cm.cluster:RWX<span class="w"> </span>shared
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A:fdi:OWNER@:RWX<span class="w"> </span>shared
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A:fdi:GROUP@:RWX<span class="w"> </span>shared
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>shared
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="c1"># file: shared</span>
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>A::OWNER@:rwaDxtTcCy
+</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>A::GROUP@:rwaDxtcy
+</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>A:g:hpscc@cm.cluster:rwaDxtcy
+</span><span id="__span-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>A::EVERYONE@:rxtcy
+</span><span id="__span-5-22"><a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>A:fdi:OWNER@:rwaDxtTcCy
+</span><span id="__span-5-23"><a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>A:fdi:GROUP@:rwaDxtcy
+</span><span id="__span-5-24"><a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>A:fdig:swdev@cm.cluster:rwaDxtcy
+</span><span id="__span-5-25"><a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>A:fdi:EVERYONE@:tcy
+</span></code></pre></div>
 <p>Example showing the impact of adding a default (or inherited) ACE to a directory which provides read, write, and execute permissions for the UNIX group "hpscc"  Then, depending on the umask in force, files created inside this directory will be created with different permissions.</p>
-<div class="highlight"><pre><span></span><code><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A:gfdi:hpscc@cm.cluster:RWX<span class="w"> </span>test1
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>touch<span class="w"> </span>test1/f1
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>test1/f1
-
-<span class="c1"># file: test1/f1</span>
-A::OWNER@:rwatTcCy
-A::GROUP@:rtcy
-A:g:hpscc@cm.cluster:rtcy
-A::EVERYONE@:rtcy
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span><span class="nb">umask</span><span class="w"> </span><span class="m">0002</span>
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>touch<span class="w"> </span>test1/f2
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>test1/f2
-
-<span class="c1"># file: test1/f2</span>
-A::OWNER@:rwatTcCy
-A::GROUP@:rwatcy
-A:g:hpscc@cm.cluster:rwatcy
-A::EVERYONE@:rtcy
-</code></pre></div>
+<div class="language-Shell highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A:gfdi:hpscc@cm.cluster:RWX<span class="w"> </span>test1
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>touch<span class="w"> </span>test1/f1
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>test1/f1
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="c1"># file: test1/f1</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>A::OWNER@:rwatTcCy
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>A::GROUP@:rtcy
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>A:g:hpscc@cm.cluster:rtcy
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>A::EVERYONE@:rtcy
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span><span class="nb">umask</span><span class="w"> </span><span class="m">0002</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>touch<span class="w"> </span>test1/f2
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>test1/f2
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="c1"># file: test1/f2</span>
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>A::OWNER@:rwatTcCy
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>A::GROUP@:rwatcy
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>A:g:hpscc@cm.cluster:rwatcy
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>A::EVERYONE@:rtcy
+</span></code></pre></div>
 <h3 id="removing-an-acl"><strong>Removing an ACL</strong><a class="headerlink" href="#removing-an-acl" title="Anchor link to this section for reference">&para;</a></h3>
 <p>Use the <code>-x</code> option to <code>nfs4_setfacl</code> to remove an ACE from an ACL. Please note that you need to use the full (and exact) ACE, and not the <code>RWX</code> shortcuts.</p>
-<div class="highlight"><pre><span></span><code><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-x<span class="w"> </span>A::bob@cm.cluster:rwaxtcy<span class="w"> </span>shared
-<span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>shared
-nfs4_getfacl<span class="w"> </span>shared-data.txt
-<span class="c1"># file: shared-data.txt</span>
-A::OWNER@:rwatTcCy
-A::GROUP@:rtcy
-A::EVERYONE@:rtcy
-</code></pre></div>
+<div class="language-Shell highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-x<span class="w"> </span>A::bob@cm.cluster:rwaxtcy<span class="w"> </span>shared
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="o">[</span>alice@compute-123<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>nfs4_getfacl<span class="w"> </span>shared
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>nfs4_getfacl<span class="w"> </span>shared-data.txt
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="c1"># file: shared-data.txt</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>A::OWNER@:rwatTcCy
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>A::GROUP@:rtcy
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>A::EVERYONE@:rtcy
+</span></code></pre></div>
 <h3 id="applying-acls-recursively"><strong>Applying ACLs Recursively</strong><a class="headerlink" href="#applying-acls-recursively" title="Anchor link to this section for reference">&para;</a></h3>
 <p>You can use the <code>-R</code> flag to <code>nfs4_setfacl</code> to apply your changes recursively.</p>
 <p>Sometimes you want to set a rule only on files or on directories. You can use the <code>find</code> command to generate lists of each type of object which are then passed to the <code>xargs</code> command, which runs the command it is given on each object. By default <code>find</code> starts at the path you give it and, if it is a directory, descends into it recursively.  Note that this example adds arguements to <code>find</code> and <code>xargs</code> which handle the case where files or directory names contain evil, no-good, awful characters like white space, quote marks, or backslashes:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>into-the-top-of-the-directory-tree
-find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>d<span class="w"> </span>-print0<span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>--null<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A::bob@cm.cluster:RWX
-find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-print0<span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>--null<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A::bob@cm.cluster:R
-</code></pre></div>
+<div class="language-Shell highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">cd</span><span class="w"> </span>into-the-top-of-the-directory-tree
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>d<span class="w"> </span>-print0<span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>--null<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A::bob@cm.cluster:RWX
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-print0<span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>--null<span class="w"> </span>nfs4_setfacl<span class="w"> </span>-a<span class="w"> </span>A::bob@cm.cluster:R
+</span></code></pre></div>
 <h3 id="duplicating-existing-acls"><strong>Duplicating Existing ACLs</strong><a class="headerlink" href="#duplicating-existing-acls" title="Anchor link to this section for reference">&para;</a></h3>
 <div class="admonition caution">
 <p class="admonition-title">This section under development</p>
@@ -6916,22 +6916,22 @@ find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </spa
 </div>
 <p>You can copy working ACLs but you must be very careful and check the results. Did your umask contribute an unexpected change to the process?</p>
 <p>One technique is to save and restore the settings. The second example uses input/output redirection to connect the two commands.</p>
-<div class="highlight"><pre><span></span><code>nfs4_getfacl<span class="w"> </span>-R<span class="w"> </span>source_dir<span class="w"> </span>&gt;<span class="w"> </span>tmpfile1
-setfacl<span class="w"> </span>--restore<span class="w"> </span>tmpfile1<span class="w"> </span>destination_dir
-
-nfs4_getfacl<span class="w"> </span>-R<span class="w"> </span>source_dir<span class="w"> </span><span class="p">|</span>
-setfacl<span class="w"> </span>--restore<span class="w"> </span>-<span class="w"> </span>destination_dir
-</code></pre></div>
+<div class="language-Shell highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>nfs4_getfacl<span class="w"> </span>-R<span class="w"> </span>source_dir<span class="w"> </span>&gt;<span class="w"> </span>tmpfile1
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>setfacl<span class="w"> </span>--restore<span class="w"> </span>tmpfile1<span class="w"> </span>destination_dir
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>nfs4_getfacl<span class="w"> </span>-R<span class="w"> </span>source_dir<span class="w"> </span><span class="p">|</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>setfacl<span class="w"> </span>--restore<span class="w"> </span>-<span class="w"> </span>destination_dir
+</span></code></pre></div>
 <p>You can copy the ACLs on a directory with rsync. You <strong>have to</strong> put trailing slashes on BOTH the source and destination.</p>
 <p><code>rsync -A public-exam1/ /dcs05/somegroup/data/otherdir/</code></p>
 <p>While -Ar preserves ACLs, it doesn't preserves ownerships and permissions. Use -Arogp (o=owner, g=group, p=permissions) or shorter and more common -Ara (a=archive) for a better copy of your directory.</p>
 <h2 id="ace-flags-explained"><strong>ACE Flags Explained</strong><a class="headerlink" href="#ace-flags-explained" title="Anchor link to this section for reference">&para;</a></h2>
 <p>The ACL on a normal directory looks like this:</p>
-<div class="highlight"><pre><span></span><code># file: .
-A::OWNER@:rwaDxtTcCy
-A::GROUP@:tcy
-A::EVERYONE@:tcy
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a># file: .
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>A::OWNER@:rwaDxtTcCy
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>A::GROUP@:tcy
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>A::EVERYONE@:tcy
+</span></code></pre></div>
 <p>What does "tcy" mean? How about "rwaDxtTcCy"?  This section contains the answer, with flags grouped by common occurrence. Copied from <a href="https://www.osc.edu/book/export/html/4523">this page</a>.</p>
 <h3 id="alias-flags">ALIAS FLAGS<a class="headerlink" href="#alias-flags" title="Anchor link to this section for reference">&para;</a></h3>
 <p>Aliases such as 'R', 'W', and 'X' can be used as permissions. These work simlarly to POSIX Read/Write/Execute. </p>
@@ -7082,96 +7082,96 @@ access, or read-write access on a directory or file to specific users.</p>
 <p>Let’s say there is a directory <code>/dcl02/project/data/alice</code> that alice
 owns. The <code>getfacl</code> command could be used to see the current ACL set
 on the directory:</p>
-<div class="highlight"><pre><span></span><code>[alice@compute-123 ]$ pwd
-/dcl02/project/data/alice
-[alice@compute-123 ]$ getfacl .
-# file: .
-# owner: alice
-# group: users
-user::rwx
-group::---
-other::---
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>[alice@compute-123 ]$ pwd
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>/dcl02/project/data/alice
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>[alice@compute-123 ]$ getfacl .
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a># file: .
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a># owner: alice
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a># group: users
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>user::rwx
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>group::---
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>other::---
+</span></code></pre></div>
 <h4 id="read">Read<a class="headerlink" href="#read" title="Anchor link to this section for reference">&para;</a></h4>
 <p>Now, if alice wanted to grant read-only access to <code>/dcl02/project/data/alice</code> to the user bob, they would use the <code>setfacl</code> command:</p>
-<div class="highlight"><pre><span></span><code>[alice@compute-123 ]$ setfacl -m user:bob:rx .
-[alice@compute-123 ]$ getfacl .
-# file: .
-# owner: alice
-# group: users
-user::rwx
-user:bob:r-x
-group::---
-mask::r-x
-other::---
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>[alice@compute-123 ]$ setfacl -m user:bob:rx .
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>[alice@compute-123 ]$ getfacl .
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a># file: .
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a># owner: alice
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a># group: users
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>user::rwx
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>user:bob:r-x
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>group::---
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>mask::r-x
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>other::---
+</span></code></pre></div>
 <h4 id="write">Write<a class="headerlink" href="#write" title="Anchor link to this section for reference">&para;</a></h4>
 <p>Now suppose there is a file that alice wants to let bob update. Alice could use ACLs to grant write access to a particular file:</p>
-<div class="highlight"><pre><span></span><code>[alice@compute-123 ]$ ls -l shared-data.txt
--rw-r--r-- 1 alice users 79691776 Feb  2 07:06 shared-data.txt
-[alice@compute-123 ]$ getfacl shared-data.txt
-# file: shared-data.txt
-# owner: alice
-# group: users
-user::rw-
-group::r--
-other::r--
-
-[alice@compute-123 ]$ setfacl -m user:bob:rw shared-data.txt 
-[alice@compute-123 ]$ getfacl shared-data.txt
-# file: shared-data.txt
-# owner: alice
-# group: users
-user::rw-
-user:bob:rw-
-group::r--
-mask::rwx
-other::r--
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>[alice@compute-123 ]$ ls -l shared-data.txt
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>-rw-r--r-- 1 alice users 79691776 Feb  2 07:06 shared-data.txt
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>[alice@compute-123 ]$ getfacl shared-data.txt
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a># file: shared-data.txt
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a># owner: alice
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a># group: users
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>user::rw-
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>group::r--
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>other::r--
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>[alice@compute-123 ]$ setfacl -m user:bob:rw shared-data.txt 
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>[alice@compute-123 ]$ getfacl shared-data.txt
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a># file: shared-data.txt
+</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a># owner: alice
+</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a># group: users
+</span><span id="__span-13-16"><a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>user::rw-
+</span><span id="__span-13-17"><a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>user:bob:rw-
+</span><span id="__span-13-18"><a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>group::r--
+</span><span id="__span-13-19"><a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>mask::rwx
+</span><span id="__span-13-20"><a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a>other::r--
+</span></code></pre></div>
 <h4 id="creating-a-common-dir">Creating a common dir<a class="headerlink" href="#creating-a-common-dir" title="Anchor link to this section for reference">&para;</a></h4>
 <p>Now suppose alice wanted to create a directory that bob could write to. Alice could create a directory, and grant bob write access to it:</p>
-<div class="highlight"><pre><span></span><code>[alice@compute-123 ~]$ mkdir shared
-[alice@compute-123 ]$ setfacl -m user:bob:rwx shared
-[alice@compute-123 ]$ getfacl shared
-# file: shared
-# owner: alice
-# group: users
-user::rwx
-user:bob:rwx
-group::r-x
-mask::rwx
-other::r-x 
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>[alice@compute-123 ~]$ mkdir shared
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>[alice@compute-123 ]$ setfacl -m user:bob:rwx shared
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>[alice@compute-123 ]$ getfacl shared
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a># file: shared
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a># owner: alice
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a># group: users
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>user::rwx
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>user:bob:rwx
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>group::r-x
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>mask::rwx
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>other::r-x 
+</span></code></pre></div>
 <p>Now the user bob can copy or save files in the “shared” directory.</p>
 <h4 id="default-acls">Default ACLs<a class="headerlink" href="#default-acls" title="Anchor link to this section for reference">&para;</a></h4>
 <p>To set an inherited default ACL that will allow bob access on all new files and directories that get saved into <code>shared</code>, you would need to use the <code>-d</code> option to the <code>setacl</code> command:</p>
-<div class="highlight"><pre><span></span><code>[[alice@compute-123 ~]$ setfacl -d -m user:bob:rwx shared
-[alice@compute-123 ]$ getfacl shared
-# file: shared
-# owner: alice
-# group: users
-user::rwx
-user:bob:rwx
-group::r-x
-mask::rwx
-other::r-x
-default:user::rwx
-default:user:bob:rwx
-default:group::--x
-default:mask::rwx
-default:other::r-x
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>[[alice@compute-123 ~]$ setfacl -d -m user:bob:rwx shared
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>[alice@compute-123 ]$ getfacl shared
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a># file: shared
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a># owner: alice
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a># group: users
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>user::rwx
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>user:bob:rwx
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>group::r-x
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>mask::rwx
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>other::r-x
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>default:user::rwx
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>default:user:bob:rwx
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>default:group::--x
+</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>default:mask::rwx
+</span><span id="__span-15-15"><a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a>default:other::r-x
+</span></code></pre></div>
 <p>If you want to remove and ACL, you can use the “-x” option to setfacl.</p>
-<div class="highlight"><pre><span></span><code>[alice@compute-123 ]$ setfacl -x user:bob shared
-[alice@compute-123 ]$ getfacl shared
-# file: shared
-# owner: alice
-# group: users
-user::rwx
-group::r-x
-mask::r-x
-other::r-x
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>[alice@compute-123 ]$ setfacl -x user:bob shared
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>[alice@compute-123 ]$ getfacl shared
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a># file: shared
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a># owner: alice
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a># group: users
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>user::rwx
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>group::r-x
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>mask::r-x
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>other::r-x
+</span></code></pre></div>
 <hr />
 <div class="footnote">
 <hr />

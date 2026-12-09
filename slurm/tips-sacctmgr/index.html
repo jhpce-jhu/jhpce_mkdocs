@@ -6650,22 +6650,22 @@
 <p><a href="https://slurm.schedmd.com/archive/slurm-22.05.9/sacctmgr.html">Sacctmgr</a> is mostly used by systems administrators. Only they are allowed to make changes. Users can use it to view settings.</p>
 <p><code>sacctmgr</code> is used by systems administrators to create and modify user accounts as well as to define QOS (qualities of service -- see our <a href="../qos/">QOS page</a> for more information) and to define TRES (Trackable RESources). <mark>Cluster users cannot run SLURM jobs unless they have been correctly defined in the <code>sacctmgr</code> database.</mark></p>
 <h2 id="sacctmgr-for-users"><strong>Sacctmgr for Users</strong><a class="headerlink" href="#sacctmgr-for-users" title="Anchor link to this section for reference">&para;</a></h2>
-<div class="highlight"><pre><span></span><code># See your entry in the sacctmgr database
-sacctmgr show user withassoc where name=$USER
-
-# See our currently defined QOS in default format
-sacctmgr show qos
-
-# See our currently defined QOS in a readable format
-# Use our "showqos" script for this task. It does something like:
-sacctmgr show qos format=Name%20,Priority,Flags%30,MaxWall,MaxTRESPU%20,MaxJobsPU,MaxSubmitPU,MaxTRESPA%25
-
-# See all users database values
-sacctmgr show user withassoc  | less
-
-# See a particular user's database values
-sacctmgr show user withassoc where name=jsmith
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a># See your entry in the sacctmgr database
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sacctmgr show user withassoc where name=$USER
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a># See our currently defined QOS in default format
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>sacctmgr show qos
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a># See our currently defined QOS in a readable format
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a># Use our "showqos" script for this task. It does something like:
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>sacctmgr show qos format=Name%20,Priority,Flags%30,MaxWall,MaxTRESPU%20,MaxJobsPU,MaxSubmitPU,MaxTRESPA%25
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a># See all users database values
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>sacctmgr show user withassoc  | less
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a># See a particular user's database values
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>sacctmgr show user withassoc where name=jsmith
+</span></code></pre></div>
 <h2 id="sacctmgr-for-systems-administrators"><strong>Sacctmgr for Systems Administrators</strong><a class="headerlink" href="#sacctmgr-for-systems-administrators" title="Anchor link to this section for reference">&para;</a></h2>
 <p><code>sacctmgr</code> groups entities in various ways, which shows up in the components you have to use when constructing commands.  The primary entities you will use are User, Association, QOS, Account, and TRES.</p>
 <p>Like some SLURM commands, you can run the <code>sacctmgr</code> command by itself to enter into its shell version. This is useful if you are exploring some situation, although you cannot paginate output, and your or other users cannot later inspect account history to see what was done. The shell environment supports the use of <span class="keys"><kbd class="key-arrow-up">Up</kbd></span> and <span class="keys"><kbd class="key-arrow-down">Down</kbd></span> to get at the command history. Issuing the command "verbose" when in the interactive shell may display interesting info.</p>
@@ -6698,24 +6698,24 @@ sacctmgr show user withassoc where name=jsmith
 <p>There are three ways:</p>
 <ol>
 <li>sacctmgr dump — the flat-file dump includes all user record fields, including the GroupId
-<div class="highlight"><pre><span></span><code>sacctmgr dump cluster=yourcluster file=/tmp/dump.txt
-grep "^User - bob" /tmp/dump.txt
-</code></pre></div></li>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sacctmgr dump cluster=yourcluster file=/tmp/dump.txt
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>grep "^User - bob" /tmp/dump.txt
+</span></code></pre></div></li>
 <li>Job records via sacct — every job record carries the GroupId that was captured when the user submitted:
-<div class="highlight"><pre><span></span><code>sacct -u bob --format=JobID,User,Group,Account -S yesterday
-</code></pre></div></li>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sacct -u bob --format=JobID,User,Group,Account -S yesterday
+</span></code></pre></div></li>
 <li>Query the database directly (requires DB access as the slurmdbd user):
-<div class="highlight"><pre><span></span><code>SELECT name, group_id FROM users WHERE name = 'bob';
-</code></pre></div></li>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>SELECT name, group_id FROM users WHERE name = 'bob';
+</span></code></pre></div></li>
 </ol>
 <h3 id="creating-slurm-user-associations"><strong>Creating SLURM user associations</strong><a class="headerlink" href="#creating-slurm-user-associations" title="Anchor link to this section for reference">&para;</a></h3>
-<div class="highlight"><pre><span></span><code># How JHPCE3 users accounts are created in the sacctmgr database
-sacctmgr -i create user name=$userid cluster=jhpce3 account=jhpce 
-
-# How JADE users accounts are created in the sacctmgr database on jade-slurm01
-sacctmgr -i create user name=$userid account=jade-&lt;COMMUNITY&gt; cluster=jade
-    (where &lt;COMMUNITY&gt; is one of the valid community names (e.g. cms, dbgap, misc, nist800-171 and sysadmin))
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a># How JHPCE3 users accounts are created in the sacctmgr database
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>sacctmgr -i create user name=$userid cluster=jhpce3 account=jhpce 
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a># How JADE users accounts are created in the sacctmgr database on jade-slurm01
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>sacctmgr -i create user name=$userid account=jade-&lt;COMMUNITY&gt; cluster=jade
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    (where &lt;COMMUNITY&gt; is one of the valid community names (e.g. cms, dbgap, misc, nist800-171 and sysadmin))
+</span></code></pre></div>
 <h4 id="associations">Associations<a class="headerlink" href="#associations" title="Anchor link to this section for reference">&para;</a></h4>
 <p>TL;DR: To see all of the information about a user, you need to add the argument "withassoc" to sacctmgr commands.</p>
 <p>Our users normally have a single entry in the sacctmgr database. This is called an association. Associations are 4-tuples of {user, account, cluster, partition}. There are limits in each association, such as maxjobs, maxsubmit(jobs), ....  You will not see those limits unless you use "withassoc"!!!</p>
@@ -6736,99 +6736,99 @@ Therefore almost every QOS needs <code>MaxSubmitJobsPU=10000</code>==. (Some par
 <p>Accounts and groups have been discussed earlier. However, remember that in the QOS context, "group" refers to an association and its children.</p>
 <p>Note that one <em>can</em> use the fact that all (JHPCE) or many users (JADE) are in the same account to limit the total number of users in the cluster who can do some things, like submit jobs, or whatever the parameter category is. But take care to consider the granularity level you are considering using.</p>
 <p>Here are examples of important tasks. Note that many start by defining a QOS, then use additional commands to flesh it out. Here I am using the <code>-i</code> argument to immediately execute the change. </p>
-<div class="highlight"><pre><span></span><code># DEFINE A QOS TO USE IN A PARTITION DEFINITION:
-
-# It sets: default &amp; max job durations, limits CPU &amp; RAM consumption
-# (We have typically set limits such that any one user cannot use more than
-# 10% of the cluster.)
-
-# JADE: Always start a QOS name with the letter of the community it is to apply to.
-sacctmgr -i add qos c-shared
-
-# You MUST define these flags for the QOS to work as expected
-sacctmgr -i modify qos c-shared set flags=DenyOnLimit,OverPartQOS
-
-# We limit almost all partitions to 10,000 jobs per user to prevent users from
-# controlling the cluster. slurmctld can only support something less than 100,000
-# jobs because of its RAM limits).
-# (We also add that limit to the "normal" QOS when setting up a cluster.)
-sacctmgr -i modify qos c-shared set MaxSubmitJobsPU=10000
-
-# Limit each user to 100 CPU and 512GB (you must specify RAM in megabytes):
-sacctmgr modify qos c-shared set MaxTRESPerUser=mem=524288 MaxTRESPerUser=cpu=100
-</code></pre></div>
-<div class="highlight"><pre><span></span><code># DEFINE A QOS LIMITING EACH USER TO 25 RUNNING JOBS WITH A MAX OF 25 MORE PENDING JOBS
-# This QOS won't change any behavior until it is added to a partition or association etc.
-
-sacctmgr -i add qos job-25run50sub
-sacctmgr -i modify qos job-25run50sub set flags=DenyOnLimit,OverPartQOS MaxSubmitJobsPU=10000
-
-# Add the job-limiting arguments 
-sacctmgr -i modify qos job-25run50sub set MaxJobsPerUser=25 MaxSubmitJobsPerUser=50
-
-# Remove one of those parameters
-sacctmgr modify qos job-25run50sub set MaxJobsPerUser=-1
-
-# Delete the QOS (they can't be renamed!!)
-# You CANNOT delete a QOS which is part of a PartitionName definition
-# You CANNOT delete a QOS which is associated with running jobs!!!
-# (What about pending jobs which have explicitly specified that QOS?)
-
-sacctmgr -i delete qos job-25run50sub
-</code></pre></div>
-<div class="highlight"><pre><span></span><code># CREATE AN ACCOUNT FOR A COMMUNITY IN JADE
-sacctmgr create account name=jade-nist800171 desc="jade-nist800171" parent=jade
-</code></pre></div>
-<div class="highlight"><pre><span></span><code># Limit the amount of a Trackable RESource
-sacctmgr modify qos public-gpu-limit set MaxTRESPerUser=gres/gpu=4
-sacctmgr modify qos local-scharpf set MaxTRESPerUser=local-scharpf=1848
-
-# Limit maximum job run time to 1 day
-sacctmgr modify qos cms-larger set MaxWallDurationPerJob=1-0
-</code></pre></div>
-<div class="highlight"><pre><span></span><code># Limit each user to one of: a pending or running job.
-# Limit whole cluster to running 1 job with up to one more pending
-
-# This means only one job using this QOS can run in the whole cluster. To put a lid
-# on things. If you include MaxJobsPA=1 then no second user in the same account can submit
-# much less run a job (within the scope of the QOS (scope meaning within a partition which
-# uses DefaultQOS=&lt;this QOS&gt;))
-# JHPCE: MaxJobsPA=1 applied to the "normal" QOS would be, well, bad
-# JADE: Note that this cluster has one account per community, so we can now
-# control how many jobs a community can run
-sacctmgr modify qos cms-larger set MaxJobsPerUser=1 MaxSubmitJobsPerUser=1  MaxSubmitJobsPA=2
-</code></pre></div>
-<div class="highlight"><pre><span></span><code># You cannot rename a QOS, so you have to delete the old name -- be aware that jobs might
-# be using it!!! (You also may not be allowed to delete it while it is still included in
-# a `partitions.conf` configuration.)
-sacctmgr delete qos &lt;qosname&gt;
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a># DEFINE A QOS TO USE IN A PARTITION DEFINITION:
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a># It sets: default &amp; max job durations, limits CPU &amp; RAM consumption
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a># (We have typically set limits such that any one user cannot use more than
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a># 10% of the cluster.)
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a># JADE: Always start a QOS name with the letter of the community it is to apply to.
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>sacctmgr -i add qos c-shared
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a># You MUST define these flags for the QOS to work as expected
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>sacctmgr -i modify qos c-shared set flags=DenyOnLimit,OverPartQOS
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a># We limit almost all partitions to 10,000 jobs per user to prevent users from
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a># controlling the cluster. slurmctld can only support something less than 100,000
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a># jobs because of its RAM limits).
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a># (We also add that limit to the "normal" QOS when setting up a cluster.)
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>sacctmgr -i modify qos c-shared set MaxSubmitJobsPU=10000
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>
+</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a># Limit each user to 100 CPU and 512GB (you must specify RAM in megabytes):
+</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>sacctmgr modify qos c-shared set MaxTRESPerUser=mem=524288 MaxTRESPerUser=cpu=100
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a># DEFINE A QOS LIMITING EACH USER TO 25 RUNNING JOBS WITH A MAX OF 25 MORE PENDING JOBS
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a># This QOS won't change any behavior until it is added to a partition or association etc.
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>sacctmgr -i add qos job-25run50sub
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>sacctmgr -i modify qos job-25run50sub set flags=DenyOnLimit,OverPartQOS MaxSubmitJobsPU=10000
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a># Add the job-limiting arguments 
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>sacctmgr -i modify qos job-25run50sub set MaxJobsPerUser=25 MaxSubmitJobsPerUser=50
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a># Remove one of those parameters
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>sacctmgr modify qos job-25run50sub set MaxJobsPerUser=-1
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a># Delete the QOS (they can't be renamed!!)
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a># You CANNOT delete a QOS which is part of a PartitionName definition
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a># You CANNOT delete a QOS which is associated with running jobs!!!
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a># (What about pending jobs which have explicitly specified that QOS?)
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>sacctmgr -i delete qos job-25run50sub
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a># CREATE AN ACCOUNT FOR A COMMUNITY IN JADE
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>sacctmgr create account name=jade-nist800171 desc="jade-nist800171" parent=jade
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a># Limit the amount of a Trackable RESource
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>sacctmgr modify qos public-gpu-limit set MaxTRESPerUser=gres/gpu=4
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>sacctmgr modify qos local-scharpf set MaxTRESPerUser=local-scharpf=1848
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a># Limit maximum job run time to 1 day
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>sacctmgr modify qos cms-larger set MaxWallDurationPerJob=1-0
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a># Limit each user to one of: a pending or running job.
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a># Limit whole cluster to running 1 job with up to one more pending
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a># This means only one job using this QOS can run in the whole cluster. To put a lid
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a># on things. If you include MaxJobsPA=1 then no second user in the same account can submit
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a># much less run a job (within the scope of the QOS (scope meaning within a partition which
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a># uses DefaultQOS=&lt;this QOS&gt;))
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a># JHPCE: MaxJobsPA=1 applied to the "normal" QOS would be, well, bad
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a># JADE: Note that this cluster has one account per community, so we can now
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a># control how many jobs a community can run
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>sacctmgr modify qos cms-larger set MaxJobsPerUser=1 MaxSubmitJobsPerUser=1  MaxSubmitJobsPA=2
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a># You cannot rename a QOS, so you have to delete the old name -- be aware that jobs might
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a># be using it!!! (You also may not be allowed to delete it while it is still included in
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a># a `partitions.conf` configuration.)
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>sacctmgr delete qos &lt;qosname&gt;
+</span></code></pre></div>
 <h3 id="managing-qos-for-users">Managing QOS for users<a class="headerlink" href="#managing-qos-for-users" title="Anchor link to this section for reference">&para;</a></h3>
 <p>See our <a href="../qos/">QOS page</a> for additional information.</p>
 <p>Our users by default have no limits on them, at the user account level, other than a 10,000 job limit. The typical account has a default QOS named "normal". If you run <code>showqos</code> you will see that "normal" doesn't have any restrictions other than the 10k job limit. Therefore users entitled to run jobs in their private per-research group partitions are not limited in how many of their nodes' resources they can consume. (Users found running jobs on partitions they are not entitled to use will have their jobs killed and have to acknowledge that they understand that they need to use public partitions.)</p>
 <p>For public partitions like "shared" and "interactive", the slurm config file <code>/etc/slurm/partitions.conf</code> specifies a default partition QOS of, for example, "shared-default". We use that to control how many CPUs and how much RAM each user can use in public partitions. We can change that setting for everyone as the cluster's resources shrink or grow by changing the appropriate single QOS.</p>
 <p>When changing qos, use the '=' operator when intending to explicitly set the qos to what you specify.  In most cases you will want to instead use the '+=' or '-=' operators to either add to, or remove from, the existing qos already in place.</p>
-<div class="highlight"><pre><span></span><code># Add a QOS to a user's existing allowed QOS:
-sacctmgr -i mod user mmill116 set qos+=high-priority
-# or, you can redefine their whole list
-sacctmgr mod user where name=tunison set qos=normal,shared-200-2
-
-# Remove a QOS from a user's existing allowed QOS:
-sacctmgr -i mod user where name=tunison set qos-=shared-200-2 # to remove
-
-# Limit a user's ability to run and submit jobs
-sacctmgr -i mod user where name=tunison set MaxJobs=100,MaxSubmit=200
-
-# An example of defining a QOS, then applying it to one user for each of three partitions:
-sacctmgr -i add qos deny-gpu-partition
-sacctmgr -i mod qos deny-gpu-partition set flags=DenyOnLimit,OverPartQOS MaxSubmitJobsPU=0
-sacctmgr -i add user where name=bob cluster=jhpce3 account=jhpce partition=bstgpu set qos=deny-gpu-partition
-sacctmgr -i add user where name=bob cluster=jhpce3 account=jhpce partition=bstgpu2 set qos=deny-gpu-partition
-sacctmgr -i add user where name=bob cluster=jhpce3 account=jhpce partition=bstgpu3 set qos=deny-gpu-partition
-
-# Finding users of a specific QOS:
-sacctmgr list assoc format=user,partition,qos where qos=shared-400-4
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a># Add a QOS to a user's existing allowed QOS:
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>sacctmgr -i mod user mmill116 set qos+=high-priority
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a># or, you can redefine their whole list
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>sacctmgr mod user where name=tunison set qos=normal,shared-200-2
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a># Remove a QOS from a user's existing allowed QOS:
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>sacctmgr -i mod user where name=tunison set qos-=shared-200-2 # to remove
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a># Limit a user's ability to run and submit jobs
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>sacctmgr -i mod user where name=tunison set MaxJobs=100,MaxSubmit=200
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a># An example of defining a QOS, then applying it to one user for each of three partitions:
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>sacctmgr -i add qos deny-gpu-partition
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>sacctmgr -i mod qos deny-gpu-partition set flags=DenyOnLimit,OverPartQOS MaxSubmitJobsPU=0
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>sacctmgr -i add user where name=bob cluster=jhpce3 account=jhpce partition=bstgpu set qos=deny-gpu-partition
+</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>sacctmgr -i add user where name=bob cluster=jhpce3 account=jhpce partition=bstgpu2 set qos=deny-gpu-partition
+</span><span id="__span-11-17"><a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>sacctmgr -i add user where name=bob cluster=jhpce3 account=jhpce partition=bstgpu3 set qos=deny-gpu-partition
+</span><span id="__span-11-18"><a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>
+</span><span id="__span-11-19"><a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a># Finding users of a specific QOS:
+</span><span id="__span-11-20"><a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a>sacctmgr list assoc format=user,partition,qos where qos=shared-400-4
+</span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>There are a number of parameters which allow you to place limits based on a user's Group or Account. We are not currently using those sets of limits.  As noted in the About Groups section, when working with QOS, "Group" does not mean user's GroupId. It means "an association and all of its children".</p>
@@ -6837,77 +6837,77 @@ sacctmgr list assoc format=user,partition,qos where qos=shared-400-4
 <p>Finding users who have any non-standard limits set on them requires looking at all associations and figuring out how to screen for each column. Probably by processing a text file. The "where" operator doesn't seem to be meant for searching in general. </p>
 <p>Multiple allowed QOS:  To find "non-standard" users who have access to multiple allowed QOS, more than the "normal" association, you run "sacctmgr show user withassoc" and remove the output lines which contain " normal " in them. (<strong>The space character on either side of the word normal is critical.</strong>)</p>
 <p>Here are tips about looking into the database for "non-standard" users.</p>
-<div class="highlight"><pre><span></span><code># WHO HAS EXTRA ASSOCIATIONS
-
-sacctmgr show user withassoc|grep -v " normal "
-
-produces a sixteen column wide display. NOTE: (**The space
-character on either side of the word normal is critical.**)
-
-Here are the fields and their awk field number, in case you
-want to craft an awk command to print only a few columns.
-
-$1 user
-$2 defaccount
-$3 adminpriv
-$4 cluster
-$5 account
-$6 partition
-$7 share
-$8 priority
-$9 maxjobs
-$10 maxnodes
-$11 maxcpus
-$12 maxsubmit
-$13 maxwall
-$14 maxcpumins
-$15 qos
-$16 defaultqos
-
-# This command was an attempt to print only some interesting
-# columns, but it does not behave as expected -- even the column
-# header lines printed do not make sense.
-# The printf args need field width specifications to better
-# align column entries
-# sacctmgr show user withassoc|grep -v "normal "|awk '{printf "%s\t\t%s\t%s\t\n", $1,$6,$15}'
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a># WHO HAS EXTRA ASSOCIATIONS
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>sacctmgr show user withassoc|grep -v " normal "
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>produces a sixteen column wide display. NOTE: (**The space
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>character on either side of the word normal is critical.**)
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>Here are the fields and their awk field number, in case you
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>want to craft an awk command to print only a few columns.
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>$1 user
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>$2 defaccount
+</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>$3 adminpriv
+</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>$4 cluster
+</span><span id="__span-12-15"><a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>$5 account
+</span><span id="__span-12-16"><a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>$6 partition
+</span><span id="__span-12-17"><a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a>$7 share
+</span><span id="__span-12-18"><a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>$8 priority
+</span><span id="__span-12-19"><a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a>$9 maxjobs
+</span><span id="__span-12-20"><a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a>$10 maxnodes
+</span><span id="__span-12-21"><a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a>$11 maxcpus
+</span><span id="__span-12-22"><a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a>$12 maxsubmit
+</span><span id="__span-12-23"><a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a>$13 maxwall
+</span><span id="__span-12-24"><a id="__codelineno-12-24" name="__codelineno-12-24" href="#__codelineno-12-24"></a>$14 maxcpumins
+</span><span id="__span-12-25"><a id="__codelineno-12-25" name="__codelineno-12-25" href="#__codelineno-12-25"></a>$15 qos
+</span><span id="__span-12-26"><a id="__codelineno-12-26" name="__codelineno-12-26" href="#__codelineno-12-26"></a>$16 defaultqos
+</span><span id="__span-12-27"><a id="__codelineno-12-27" name="__codelineno-12-27" href="#__codelineno-12-27"></a>
+</span><span id="__span-12-28"><a id="__codelineno-12-28" name="__codelineno-12-28" href="#__codelineno-12-28"></a># This command was an attempt to print only some interesting
+</span><span id="__span-12-29"><a id="__codelineno-12-29" name="__codelineno-12-29" href="#__codelineno-12-29"></a># columns, but it does not behave as expected -- even the column
+</span><span id="__span-12-30"><a id="__codelineno-12-30" name="__codelineno-12-30" href="#__codelineno-12-30"></a># header lines printed do not make sense.
+</span><span id="__span-12-31"><a id="__codelineno-12-31" name="__codelineno-12-31" href="#__codelineno-12-31"></a># The printf args need field width specifications to better
+</span><span id="__span-12-32"><a id="__codelineno-12-32" name="__codelineno-12-32" href="#__codelineno-12-32"></a># align column entries
+</span><span id="__span-12-33"><a id="__codelineno-12-33" name="__codelineno-12-33" href="#__codelineno-12-33"></a># sacctmgr show user withassoc|grep -v "normal "|awk '{printf "%s\t\t%s\t%s\t\n", $1,$6,$15}'
+</span></code></pre></div>
 <h3 id="tres-trackable-resources">TRES (Trackable RESources)<a class="headerlink" href="#tres-trackable-resources" title="Anchor link to this section for reference">&para;</a></h3>
 <p><code>TRES (Trackable RESources)</code> are distinct entities used when users request resources like GPU cards or units of storage for the "local-scharpf" partition. They are also used in accounting and configuration e.g. "TRESBillingWeights" in partition definitions. TRES can be specified in QOS definitions (fewer in version 22.05 than in newer versions).</p>
 <p>The first eight are provided by SLURM. We can add TRES items to the default list, and need to do so for, for example, each model of GPU card found in a cluster. They will be different on each cluster.</p>
-<div class="highlight"><pre><span></span><code>sacctmgr show tres
-    Type            Name     ID 
--------- --------------- ------ 
-     cpu                      1 
-     mem                      2 
-  energy                      3 
-    node                      4 
- billing                      5 
-      fs            disk      6 
-    vmem                      7 
-   pages                      8 
-    gres             gpu   1001 
-    gres     gpu:tesv100   1002 
-    gres      gpu:titanv   1003 
-    gres     gpu:tesa100   1004 
-    gres    gpu:tesv100s   1005
-    gres        gpu:l40s   1007 
-    gres           shard   1008 
-    gres   local-scharpf   1009 
-</code></pre></div>
-<div class="highlight"><pre><span></span><code>sacctmgr show qos where name=local-scharpf format=Name%15,MaxTRESPerNode%30
-           Name                 MaxTRESPerNode 
---------------- ------------------------------ 
-  local-scharpf        gres/local-scharpf=1848
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>sacctmgr show tres
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    Type            Name     ID 
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>-------- --------------- ------ 
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>     cpu                      1 
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>     mem                      2 
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>  energy                      3 
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>    node                      4 
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a> billing                      5 
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>      fs            disk      6 
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>    vmem                      7 
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>   pages                      8 
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>    gres             gpu   1001 
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>    gres     gpu:tesv100   1002 
+</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>    gres      gpu:titanv   1003 
+</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>    gres     gpu:tesa100   1004 
+</span><span id="__span-13-16"><a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>    gres    gpu:tesv100s   1005
+</span><span id="__span-13-17"><a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>    gres        gpu:l40s   1007 
+</span><span id="__span-13-18"><a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>    gres           shard   1008 
+</span><span id="__span-13-19"><a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>    gres   local-scharpf   1009 
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>sacctmgr show qos where name=local-scharpf format=Name%15,MaxTRESPerNode%30
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>           Name                 MaxTRESPerNode 
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>--------------- ------------------------------ 
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>  local-scharpf        gres/local-scharpf=1848
+</span></code></pre></div>
 <h3 id="backing-up-users-and-qos-databases">Backing Up Users and QOS Databases<a class="headerlink" href="#backing-up-users-and-qos-databases" title="Anchor link to this section for reference">&para;</a></h3>
 <p>Currently JRT has stored some in <code>/root/slurm/sacctmgr-stuff/sacctmgr-dumps/</code></p>
-<p><div class="highlight"><pre><span></span><code># Dump the accounting database
-sacctmgr dump &lt;cluster-name&gt; file=&lt;filename&gt;
-</code></pre></div>
+<p><div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a># Dump the accounting database
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>sacctmgr dump &lt;cluster-name&gt; file=&lt;filename&gt;
+</span></code></pre></div>
 That backup only contains users!!!! Other things are stored in the sacctmgr database, such as QOS definitions.</p>
-<div class="highlight"><pre><span></span><code># Dump the QOS definitions
-sacctmgr show qos &gt; qos_backup-date.txt
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a># Dump the QOS definitions
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>sacctmgr show qos &gt; qos_backup-date.txt
+</span></code></pre></div>
 <h3 id="database-transaction-history">Database Transaction History<a class="headerlink" href="#database-transaction-history" title="Anchor link to this section for reference">&para;</a></h3>
 <p>You can use variants of <code>sacctmgr list transactions</code> to inspect the database going back to its founding. The kinds of things you can see:</p>
 <ul>
@@ -6931,17 +6931,17 @@ sacctmgr show qos &gt; qos_backup-date.txt
 <li>Modify Clusters - I think that this might be <code>slurmctld</code> restarts.</li>
 </ul>
 <p>The right-most column in the default output is called "Info". It is truncated such that you can't see full QOS definition commands etc. You can see that info by adding format arguments or simply with the <code>-P</code> ("parsable 2") flag.</p>
-<div class="highlight"><pre><span></span><code>sacctmgr show transaction | less
-
-sacctmgr -P show transaction &gt; /tmp/lookatme
-
-# transactions involving cluster user simmons
-sacctmgr list transactions Users=simmons
-
-# Which users were created in January 2025?
-# Here is the version that will produce one user per line
-sacctmgr list transactions Action="Add Users" Start=2025-01-01 End=2025-01-31 format=Where,Time%10
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>sacctmgr show transaction | less
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>sacctmgr -P show transaction &gt; /tmp/lookatme
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a># transactions involving cluster user simmons
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>sacctmgr list transactions Users=simmons
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a># Which users were created in January 2025?
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a># Here is the version that will produce one user per line
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>sacctmgr list transactions Action="Add Users" Start=2025-01-01 End=2025-01-31 format=Where,Time%10
+</span></code></pre></div>
 <h3 id="elevated-account-privileges">Elevated account privileges<a class="headerlink" href="#elevated-account-privileges" title="Anchor link to this section for reference">&para;</a></h3>
 <p>There are three levels: None (default), Operator, and Admin.</p>
 <p>Adding Operator or Admin to a systems administrator account offers the advantages of not needing to become root to make changes, and to store in the sacctmgr command history the name of the person who made the change.</p>
@@ -6951,19 +6951,19 @@ sacctmgr list transactions Action="Add Users" Start=2025-01-01 End=2025-01-31 fo
 <p>sacctmgr modify user <username> set adminlevel=admin   </p>
 </blockquote>
 <h3 id="miscellaneous">Miscellaneous<a class="headerlink" href="#miscellaneous" title="Anchor link to this section for reference">&para;</a></h3>
-<div class="highlight"><pre><span></span><code># View the slurmdbd configuration in force
-sacctmgr show Configuration | less
-
-# Perform a self-check of database
-sacctmgr show problems
-
-# Check RPC statistics (watch out for users with extremely high numbers of RPC)
-# (these stats might be since the last time the slurmctld was restarted??)
-sacctmgr show stats | less
-
-# You can clear the stats and then watch how quickly a suspicious user racks up RPC calls
-sacctmgr clear stats
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a># View the slurmdbd configuration in force
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>sacctmgr show Configuration | less
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a># Perform a self-check of database
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>sacctmgr show problems
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a># Check RPC statistics (watch out for users with extremely high numbers of RPC)
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a># (these stats might be since the last time the slurmctld was restarted??)
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>sacctmgr show stats | less
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a># You can clear the stats and then watch how quickly a suspicious user racks up RPC calls
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>sacctmgr clear stats
+</span></code></pre></div>
 <p>```</p>
 
 

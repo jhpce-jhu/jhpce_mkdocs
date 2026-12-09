@@ -7214,11 +7214,11 @@
 <p>It isn't clear how much caution one should use in consulting MkDocs documents and people's solutions for it. JRT thinks that Material for MkDocs differs enough that one should definitely keep in mind whether your google search has turned up something about MkDocs.</p>
 <h2 id="modifying-text-patterns-across-the-site">Modifying text patterns across the site<a class="headerlink" href="#modifying-text-patterns-across-the-site" title="Anchor link to this section for reference">&para;</a></h2>
 <p>Example of changing all markdown files in a copy of the git repo:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>jhpce_mkdocs
-find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="se">\*</span>.md<span class="w"> </span>-exec<span class="w"> </span>grep<span class="w"> </span>-il<span class="w"> </span><span class="s2">"www.jhpce.jhu.edu"</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
-find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="se">\*</span>.md<span class="w"> </span>-exec<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="s2">"s/www.jhpce.jhu.edu/jhpce-old.jhu.edu/g"</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
-find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="se">\*</span>.md<span class="w"> </span>-exec<span class="w"> </span>grep<span class="w"> </span>-il<span class="w"> </span><span class="s2">"jhpce-old.jhu.edu"</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>git<span class="w"> </span>add
-</code></pre></div>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>jhpce_mkdocs
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="se">\*</span>.md<span class="w"> </span>-exec<span class="w"> </span>grep<span class="w"> </span>-il<span class="w"> </span><span class="s2">"www.jhpce.jhu.edu"</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="se">\*</span>.md<span class="w"> </span>-exec<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="s2">"s/www.jhpce.jhu.edu/jhpce-old.jhu.edu/g"</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="se">\*</span>.md<span class="w"> </span>-exec<span class="w"> </span>grep<span class="w"> </span>-il<span class="w"> </span><span class="s2">"jhpce-old.jhu.edu"</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>git<span class="w"> </span>add
+</span></code></pre></div>
 <h2 id="admonitions-vertically-open-by-default-colored-blocks">Admonitions (vertically open-by-default colored blocks)<a class="headerlink" href="#admonitions-vertically-open-by-default-colored-blocks" title="Anchor link to this section for reference">&para;</a></h2>
 <p>(These don't render correctly in MacDown.app)</p>
 <p>Admonitions are a kind of code block which begins with three
@@ -7253,8 +7253,8 @@ https://squidfunk.github.io/mkdocs-material/reference/admonitions/#usage</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Code block inside of an admonition</p>
-<div class="highlight"><span class="filename">Show my failed jobs between noon and now</span><pre><span></span><code>sacct<span class="w"> </span>-s<span class="w"> </span>F<span class="w"> </span>-o<span class="w"> </span><span class="s2">"user,jobid,state,nodelist,start,end,exitcode"</span><span class="w"> </span>-S<span class="w"> </span>noon<span class="w"> </span>-E<span class="w"> </span>now
-</code></pre></div>
+<div class="language-Shell highlight"><span class="filename">Show my failed jobs between noon and now</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sacct<span class="w"> </span>-s<span class="w"> </span>F<span class="w"> </span>-o<span class="w"> </span><span class="s2">"user,jobid,state,nodelist,start,end,exitcode"</span><span class="w"> </span>-S<span class="w"> </span>noon<span class="w"> </span>-E<span class="w"> </span>now
+</span></code></pre></div>
 </div>
 <h2 id="details-vertically-collapsed-by-default-colored-blocks">Details (vertically collapsed-by-default colored blocks)<a class="headerlink" href="#details-vertically-collapsed-by-default-colored-blocks" title="Anchor link to this section for reference">&para;</a></h2>
 <p>(These don't render correctly in MacDown.app)</p>
@@ -7278,7 +7278,7 @@ opened up.</p>
 <p>Follow the start of the block with an optional class keyword (like "tip" or "warning") or classes (separated with spaces) and the summary contained in double quotes.</p>
 <p>After the header line which creates the detail block, add your content.</p>
 <p>Every line of the content must be indented with FOUR SPACES.</p>
-<div class="highlight"><pre><span></span><code>Nesting:
+<div class="language-text highlight"><pre><span></span><code>Nesting:
 </code></pre></div>
 <p>Another detail can be nested inside the first by adding another
 blank line, another detail header line and its content block. But <mark class="critic">this
@@ -7331,12 +7331,12 @@ tab characters though!!!)</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Mac Way</label><label for="__tabbed_2_2">Windows Way</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>Contents for Mac users
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Contents for Mac users
+</span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>Contents for Mac users
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Contents for Mac users
+</span></code></pre></div>
 </div>
 </div>
 </div>
@@ -7348,28 +7348,28 @@ tab characters though!!!)</p>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Contents for C++ code
-<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
-
-<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Hello World!"</span><span class="p">;</span>
-<span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="p">}</span>
-</code></pre></div></p>
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Hello World!"</span><span class="p">;</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">}</span>
+</span></code></pre></div></p>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="s1">'Hello, world!'</span><span class="p">)</span>
-</code></pre></div>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'Hello, world!'</span><span class="p">)</span>
+</span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <p>Discussion about bash code
-<div class="highlight"><pre><span></span><code>usage<span class="o">()</span>
-<span class="o">{</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s2">"Usage: </span><span class="nv">$0</span><span class="s2"> [-h] "</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s2">"Displays all defined QOS with nice formatting."</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s2">"Caution, this script may not show all fields relevant/used in future."</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s2">"    -h     |--help        display usage"</span>
-<span class="o">}</span>
-</code></pre></div></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>usage<span class="o">()</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="o">{</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Usage: </span><span class="nv">$0</span><span class="s2"> [-h] "</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Displays all defined QOS with nice formatting."</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Caution, this script may not show all fields relevant/used in future."</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"    -h     |--help        display usage"</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="o">}</span>
+</span></code></pre></div></p>
 </div>
 </div>
 </div>
@@ -7389,16 +7389,16 @@ to not display the page in the websites Table of Contents.</p>
 <p>An example of changing the page's handling in the website is a frontmatter directive which causes an icon to be displayed next to the page's name in the website's navigation sidebar. </p>
 <p>Frontmatter consists of a pair of three dashed lines, with directives between
 them. Example:</p>
-<div class="highlight"><pre><span></span><code>---
-tags:
-  - a-tag
-toc_depth: 2
-icon: material/eye
-title: some docs need explicit titles set b/c they can't be correctly guessed from page content
-hide:
-- toc
----
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>---
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>tags:
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>  - a-tag
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>toc_depth: 2
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>icon: material/eye
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>title: some docs need explicit titles set b/c they can't be correctly guessed from page content
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>hide:
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>- toc
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>---
+</span></code></pre></div>
 <h2 id="page-tags">Page Tags<a class="headerlink" href="#page-tags" title="Anchor link to this section for reference">&para;</a></h2>
 <p>An example of <a href="./#frontmatter">frontmatter</a> is the code to <a href="https://squidfunk.github.io/mkdocs-material/setup/setting-up-tags/">add tags</a> to documents. a page which made a list of tags and the pages which used them using a particular string. (On 20251220 I cannot remember if it worked or not. I thought that it did work. But we no longer see the tags on pages, so perhaps whatever change Makr made to hide the tags also prevents the tag-generation code fail.) See comments in <code>mkdocs.yml</code>'s navigation section for notes.</p>
 <p>A lot of optional tag-related settings/capabilities seem to be reserved for paying sponsers as of 20240201. See this <a href="https://squidfunk.github.io/mkdocs-material/insiders/">page</a>. Can users search for documents by tags in the search field?</p>
@@ -7408,21 +7408,21 @@ hide:
 <p>The tag "last-revised-YYYYMMDD" could be used on a page which also has "done" or "needs-improvement-later" so you can tell that information by looking at the tags page. As opposed to having to go look at the repository. The <a href="../wishlist/">wishlist</a> document mentions adding a plugin or extension which allows the last-revised date to be automatically generated and listed at the bottom of each page.</p>
 <p>Place lines like this at the very top of the document, before the document title, to add the tags mentioned. Tags are strings but I am hoping to avoid spaces or underscores. (Underscores suck b/c they require the shift key. And you can't always see them depenind on how text renders.)</p>
 <p>Code blocks can be numbered or not by default (given settings in mkdocs.yml). THEY ARE NOW OFF BY DEFAULT. See <a href="./#code-block-line-numbers-highlighting">this section</a> for instructions on <mark class="critic">adding titles</mark> to code blocks and <mark class="critic">enabling or disabling line numbering</mark>.</p>
-<div class="highlight"><pre><span></span><code>---
-tags:
-  - done
-  - needs-review
-  - in-progress
-  - needs-improvement-later
-  - contains-refs-to-old-site
-  - last-revised-20240210
-  - jeffrey
-  - mark
-  - jiong
-  - adi
-  - brian
----
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>---
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>tags:
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>  - done
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>  - needs-review
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>  - in-progress
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>  - needs-improvement-later
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>  - contains-refs-to-old-site
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>  - last-revised-20240210
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>  - jeffrey
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>  - mark
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>  - jiong
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>  - adi
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>  - brian
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>---
+</span></code></pre></div>
 <h2 id="toc-generating-table-of-content">TOC - Generating Table of Content<a class="headerlink" href="#toc-generating-table-of-content" title="Anchor link to this section for reference">&para;</a></h2>
 <p>Clarification: The site navigation bar on the left side is not dynamically generated -- one must edit <code>mkdocs.yml</code> to change that. Settings in that file control how deep TOCs go (<code>toc_depth</code>, currently <code>5</code>) and also, importantly, set <code>permalink: true</code>. This adds an anchor link to each section of a doc. </p>
 <p>This might be the <a href="https://squidfunk.github.io/mkdocs-material/setup/extensions/python-markdown/#table-of-contents">core TOC document.</a></p>
@@ -7436,26 +7436,26 @@ at any point "[TOC]".</p>
 <h2 id="open-urls-in-new-tabs">Open URLs in new tabs<a class="headerlink" href="#open-urls-in-new-tabs" title="Anchor link to this section for reference">&para;</a></h2>
 <p>(Adi has configured the server to always open URLs in new tabs.)</p>
 <p>JRT thinks there might be plugins which make this easier than what you have to do othwerwise, which is to use <abbr title="Hyper Text Markup Language">HTML</abbr> instead of the Markdown notation. In normal <abbr title="Hyper Text Markup Language">HTML</abbr> you add a space and a string to the end of the URL: <code>target="_blank"</code></p>
-<div class="highlight"><pre><span></span><code>&lt;a href="https://squidfunk.github.io/mkdocs-material/reference/admonitions/" target="_blank"&gt;About admonitions&lt;/a&gt;
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>&lt;a href="https://squidfunk.github.io/mkdocs-material/reference/admonitions/" target="_blank"&gt;About admonitions&lt;/a&gt;
+</span></code></pre></div>
 <h2 id="working-with-image-files">Working with image files<a class="headerlink" href="#working-with-image-files" title="Anchor link to this section for reference">&para;</a></h2>
 <p>Key information for doing things like aligning, adding captions, ...</p>
 <p><a href="https://squidfunk.github.io/mkdocs-material/reference/images/">https://squidfunk.github.io/mkdocs-material/reference/images/</a></p>
 <p>There is no center alignment. You can fake it by adding a caption to the image (see example in above page)</p>
-<p><div class="highlight"><span class="filename">Alight to the left or right like this</span><pre><span></span><code>![<span class="nt">Image title</span>](<span class="na">https://dummyimage.com/600x400/eee/aaa</span>){ align=left }
-</code></pre></div>
+<p><div class="language-markdown highlight"><span class="filename">Alight to the left or right like this</span><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>![<span class="nt">Image title</span>](<span class="na">https://dummyimage.com/600x400/eee/aaa</span>){ align=left }
+</span></code></pre></div>
 Hmmm, if Jeffrey tries to use that syntax then the rest of the text in this document is placed to the right of the image, even including the next section ("Keyboard meta keys"). How do you indicate a break between the text that you want wrapped on the right and the rest of the document?</p>
 <p>This first example places the image to the left (without any align option)</p>
-<p><div class="highlight"><pre><span></span><code>![Image title](../files/images/dir-stack-push-pop.png)
-</code></pre></div>
+<p><div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>![Image title](../files/images/dir-stack-push-pop.png)
+</span></code></pre></div>
 <img alt="Image title" src="../../files/images/dir-stack-push-pop.png" /></p>
 <p>This second example places the image to the left (without any align option), puts the text I want to the right of it (but no more text!!!)</p>
-<div class="highlight"><pre><span></span><code>![Image title](../files/images/dir-stack-push-pop.png) The text that you want to the right side of image.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>![Image title](../files/images/dir-stack-push-pop.png) The text that you want to the right side of image.
+</span></code></pre></div>
 <p><img alt="Image title" src="../../files/images/dir-stack-push-pop.png" /> The text that you want to the right side of image.</p>
 <p>This third example results in the whole rest of the document wrapped up to the right of the image. (So I didn't actually put the live code in the document).</p>
-<div class="highlight"><pre><span></span><code>![Image title](../files/images/dir-stack-push-pop.png){align=left} The text that you want to the right side of image.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>![Image title](../files/images/dir-stack-push-pop.png){align=left} The text that you want to the right side of image.
+</span></code></pre></div>
 <h2 id="symbols-for-keyboard-keys"><strong>Symbols for keyboard keys</strong><a class="headerlink" href="#symbols-for-keyboard-keys" title="Anchor link to this section for reference">&para;</a></h2>
 <p>(enabled by the <code>pymdownx.keys</code> extension)</p>
 <p>You can create images of keyboard keys, such as meta keys like <span class="keys"><kbd class="key-control">Ctrl</kbd></span> or <span class="keys"><kbd class="key-command">Cmd</kbd></span> by <mark class="critic">surrounding a keyword such as "ctrl" with two plus characters</mark></p>
@@ -7485,9 +7485,9 @@ Hmmm, if Jeffrey tries to use that syntax then the rest of the text in this docu
 <h2 id="abbreviations">Abbreviations<a class="headerlink" href="#abbreviations" title="Anchor link to this section for reference">&para;</a></h2>
 <p>Abbreviations can be defined by using a syntax similar to URLs and footnotes, starting with an asterisk immediately followed by the term to be associated in square brackets.</p>
 <p>This code creates the sentence that follows. You can hover over "<abbr title="Hyper Text Markup Language">HTML</abbr>" and see the definition appear.</p>
-<div class="highlight"><pre><span></span><code>The HTML specification is maintained by the W3C.
-*[HTML]: Hyper Text Markup Language
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>The HTML specification is maintained by the W3C.
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>*[HTML]: Hyper Text Markup Language
+</span></code></pre></div>
 <p>The <abbr title="Hyper Text Markup Language">HTML</abbr> specification is maintained by the W3C.</p>
 <h2 id="footnotes">Footnotes<a class="headerlink" href="#footnotes" title="Anchor link to this section for reference">&para;</a></h2>
 <p>This<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> is a reference to the feature's description.</p>
@@ -7508,9 +7508,9 @@ Hmmm, if Jeffrey tries to use that syntax then the rest of the text in this docu
 <h2 id="definition-list-indenting-blocks-of-text-for-a-topic">Definition List (Indenting blocks of text for a topic)<a class="headerlink" href="#definition-list-indenting-blocks-of-text-for-a-topic" title="Anchor link to this section for reference">&para;</a></h2>
 <p>You can create an indented block of text using a colon followed by FOUR space characters.</p>
 <p>Example code and result:
-<div class="highlight"><pre><span></span><code>`a sample term to define`
-:    The definition you are seeking. (But not the droids.)
-</code></pre></div></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>`a sample term to define`
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>:    The definition you are seeking. (But not the droids.)
+</span></code></pre></div></p>
 <dl>
 <dt><code>a sample term to define</code></dt>
 <dd>The definition you are seeking. (But not the droids.)</dd>
@@ -7543,71 +7543,73 @@ Hmmm, if Jeffrey tries to use that syntax then the rest of the text in this docu
 <p>Material for MkDocs Diagrams <a href="https://squidfunk.github.io/mkdocs-material/reference/diagrams/?h=mermaid#diagrams">documentation</a></p>
 <p><a href="http://mermaid.js.org/intro/syntax-reference.html">Diagram syntax</a> from the mermaid people</p>
 <p>A <a href="https://mermaid.live">live editor</a> at the mer-people site!!! You can copy the resulting code to your buffer or save the image as (png,svg).</p>
-<pre class="mermaid"><code>graph LR
-   A[Your computer] --&gt; B[Login nodes]
-   B[Login nodes] --&gt; C[(Compute nodes)]</code></pre>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>graph LR
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>   A[Your computer] --&gt; B[Login nodes]
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>   B[Login nodes] --&gt; C[(Compute nodes)]
+</span></code></pre></div>
 <p>A much more complex example, illustrating some of the sophistication you can achieve.</p>
-<pre class="mermaid"><code>graph TD                                                                        
-   %% Define main boxes
-   YOU[Your computer]
-   HNET[\Hopkins network&lt;br&gt;or VPN\]
-   SNET[\Secure JADE-dedicated&lt;br&gt;network\]
-   LN[Login node]
-   Cnodes@{ shape: procs, label: "Compute nodes" }
-   OOD[Open OnDemand]
-   SD[SAFE Desktop&lt;br&gt;- Citrix -]
-   SS[SLURM server]
-   %% access protocols
-   SSH(SSH / SFTP)
-   WEB(WEB)
-   %% User groupings
-   UMOST([CMS/misc/sysadmin Users])
-   UNIST([dbGaP/nist800171 Users])
-   UALL([ALL USERS]) 
-
-   %% Relationships
-   %% First step
-   YOU --&gt; HNET
-   HNET --&gt; SSH
-   HNET e4web@--&gt; WEB
-   %% ssh/sftp path
-   SSH --&gt; UMOST
-   UMOST --&gt; SNET
-   SSH --&gt; UNIST
-   UNIST --&gt; SD
-   %% web access path
-   WEB e2web@--&gt; UALL
-
-   %% Secure net sits in front of JADE
-   SD --&gt; SNET
-   UALL e1web@--&gt; SNET
-   SNET --&gt; LN
-   SNET e3web@--&gt; OOD
-   %% everyone goes through SLURM
-   OOD --&gt; SS
-   LN --&gt; SS
-   SS --&gt; Cnodes       
-
-   %% Styling      
-   %% orange = computer
-   %% blue = access protocol
-   %% green = user groups
-   classDef my_computer stroke:orange,stroke-width:2px
-   class YOU,LN,Cnodes,OOD,SD my_computer
-   classDef my_protocol stroke:blue,stroke-width:7px
-   class SSH,WEB my_protocol
-   classDef my_green stroke:green,stroke-width:5px
-   class UMOST,UNIST,UALL my_green
-   style SS stroke:purple
-   %% line styling
-   classDef web_path stroke:teal,stroke-width:5px
-   %% A mermaid bug caused only 1 instance of a color-focused
-   %% classDef to work. My workaround was defining multiple
-   %% copies &amp; only using each once.
-   class e1web web_path
-   class e2web web_path
-   class e3web web_path
-   class e4web web_path</code></pre>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>graph TD                                                                        
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>   %% Define main boxes
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>   YOU[Your computer]
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>   HNET[\Hopkins network&lt;br&gt;or VPN\]
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>   SNET[\Secure JADE-dedicated&lt;br&gt;network\]
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>   LN[Login node]
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>   Cnodes@{ shape: procs, label: "Compute nodes" }
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>   OOD[Open OnDemand]
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>   SD[SAFE Desktop&lt;br&gt;- Citrix -]
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>   SS[SLURM server]
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>   %% access protocols
+</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a>   SSH(SSH / SFTP)
+</span><span id="__span-17-13"><a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>   WEB(WEB)
+</span><span id="__span-17-14"><a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a>   %% User groupings
+</span><span id="__span-17-15"><a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a>   UMOST([CMS/misc/sysadmin Users])
+</span><span id="__span-17-16"><a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a>   UNIST([dbGaP/nist800171 Users])
+</span><span id="__span-17-17"><a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a>   UALL([ALL USERS]) 
+</span><span id="__span-17-18"><a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a>
+</span><span id="__span-17-19"><a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a>   %% Relationships
+</span><span id="__span-17-20"><a id="__codelineno-17-20" name="__codelineno-17-20" href="#__codelineno-17-20"></a>   %% First step
+</span><span id="__span-17-21"><a id="__codelineno-17-21" name="__codelineno-17-21" href="#__codelineno-17-21"></a>   YOU --&gt; HNET
+</span><span id="__span-17-22"><a id="__codelineno-17-22" name="__codelineno-17-22" href="#__codelineno-17-22"></a>   HNET --&gt; SSH
+</span><span id="__span-17-23"><a id="__codelineno-17-23" name="__codelineno-17-23" href="#__codelineno-17-23"></a>   HNET e4web@--&gt; WEB
+</span><span id="__span-17-24"><a id="__codelineno-17-24" name="__codelineno-17-24" href="#__codelineno-17-24"></a>   %% ssh/sftp path
+</span><span id="__span-17-25"><a id="__codelineno-17-25" name="__codelineno-17-25" href="#__codelineno-17-25"></a>   SSH --&gt; UMOST
+</span><span id="__span-17-26"><a id="__codelineno-17-26" name="__codelineno-17-26" href="#__codelineno-17-26"></a>   UMOST --&gt; SNET
+</span><span id="__span-17-27"><a id="__codelineno-17-27" name="__codelineno-17-27" href="#__codelineno-17-27"></a>   SSH --&gt; UNIST
+</span><span id="__span-17-28"><a id="__codelineno-17-28" name="__codelineno-17-28" href="#__codelineno-17-28"></a>   UNIST --&gt; SD
+</span><span id="__span-17-29"><a id="__codelineno-17-29" name="__codelineno-17-29" href="#__codelineno-17-29"></a>   %% web access path
+</span><span id="__span-17-30"><a id="__codelineno-17-30" name="__codelineno-17-30" href="#__codelineno-17-30"></a>   WEB e2web@--&gt; UALL
+</span><span id="__span-17-31"><a id="__codelineno-17-31" name="__codelineno-17-31" href="#__codelineno-17-31"></a>
+</span><span id="__span-17-32"><a id="__codelineno-17-32" name="__codelineno-17-32" href="#__codelineno-17-32"></a>   %% Secure net sits in front of JADE
+</span><span id="__span-17-33"><a id="__codelineno-17-33" name="__codelineno-17-33" href="#__codelineno-17-33"></a>   SD --&gt; SNET
+</span><span id="__span-17-34"><a id="__codelineno-17-34" name="__codelineno-17-34" href="#__codelineno-17-34"></a>   UALL e1web@--&gt; SNET
+</span><span id="__span-17-35"><a id="__codelineno-17-35" name="__codelineno-17-35" href="#__codelineno-17-35"></a>   SNET --&gt; LN
+</span><span id="__span-17-36"><a id="__codelineno-17-36" name="__codelineno-17-36" href="#__codelineno-17-36"></a>   SNET e3web@--&gt; OOD
+</span><span id="__span-17-37"><a id="__codelineno-17-37" name="__codelineno-17-37" href="#__codelineno-17-37"></a>   %% everyone goes through SLURM
+</span><span id="__span-17-38"><a id="__codelineno-17-38" name="__codelineno-17-38" href="#__codelineno-17-38"></a>   OOD --&gt; SS
+</span><span id="__span-17-39"><a id="__codelineno-17-39" name="__codelineno-17-39" href="#__codelineno-17-39"></a>   LN --&gt; SS
+</span><span id="__span-17-40"><a id="__codelineno-17-40" name="__codelineno-17-40" href="#__codelineno-17-40"></a>   SS --&gt; Cnodes       
+</span><span id="__span-17-41"><a id="__codelineno-17-41" name="__codelineno-17-41" href="#__codelineno-17-41"></a>
+</span><span id="__span-17-42"><a id="__codelineno-17-42" name="__codelineno-17-42" href="#__codelineno-17-42"></a>   %% Styling      
+</span><span id="__span-17-43"><a id="__codelineno-17-43" name="__codelineno-17-43" href="#__codelineno-17-43"></a>   %% orange = computer
+</span><span id="__span-17-44"><a id="__codelineno-17-44" name="__codelineno-17-44" href="#__codelineno-17-44"></a>   %% blue = access protocol
+</span><span id="__span-17-45"><a id="__codelineno-17-45" name="__codelineno-17-45" href="#__codelineno-17-45"></a>   %% green = user groups
+</span><span id="__span-17-46"><a id="__codelineno-17-46" name="__codelineno-17-46" href="#__codelineno-17-46"></a>   classDef my_computer stroke:orange,stroke-width:2px
+</span><span id="__span-17-47"><a id="__codelineno-17-47" name="__codelineno-17-47" href="#__codelineno-17-47"></a>   class YOU,LN,Cnodes,OOD,SD my_computer
+</span><span id="__span-17-48"><a id="__codelineno-17-48" name="__codelineno-17-48" href="#__codelineno-17-48"></a>   classDef my_protocol stroke:blue,stroke-width:7px
+</span><span id="__span-17-49"><a id="__codelineno-17-49" name="__codelineno-17-49" href="#__codelineno-17-49"></a>   class SSH,WEB my_protocol
+</span><span id="__span-17-50"><a id="__codelineno-17-50" name="__codelineno-17-50" href="#__codelineno-17-50"></a>   classDef my_green stroke:green,stroke-width:5px
+</span><span id="__span-17-51"><a id="__codelineno-17-51" name="__codelineno-17-51" href="#__codelineno-17-51"></a>   class UMOST,UNIST,UALL my_green
+</span><span id="__span-17-52"><a id="__codelineno-17-52" name="__codelineno-17-52" href="#__codelineno-17-52"></a>   style SS stroke:purple
+</span><span id="__span-17-53"><a id="__codelineno-17-53" name="__codelineno-17-53" href="#__codelineno-17-53"></a>   %% line styling
+</span><span id="__span-17-54"><a id="__codelineno-17-54" name="__codelineno-17-54" href="#__codelineno-17-54"></a>   classDef web_path stroke:teal,stroke-width:5px
+</span><span id="__span-17-55"><a id="__codelineno-17-55" name="__codelineno-17-55" href="#__codelineno-17-55"></a>   %% A mermaid bug caused only 1 instance of a color-focused
+</span><span id="__span-17-56"><a id="__codelineno-17-56" name="__codelineno-17-56" href="#__codelineno-17-56"></a>   %% classDef to work. My workaround was defining multiple
+</span><span id="__span-17-57"><a id="__codelineno-17-57" name="__codelineno-17-57" href="#__codelineno-17-57"></a>   %% copies &amp; only using each once.
+</span><span id="__span-17-58"><a id="__codelineno-17-58" name="__codelineno-17-58" href="#__codelineno-17-58"></a>   class e1web web_path
+</span><span id="__span-17-59"><a id="__codelineno-17-59" name="__codelineno-17-59" href="#__codelineno-17-59"></a>   class e2web web_path
+</span><span id="__span-17-60"><a id="__codelineno-17-60" name="__codelineno-17-60" href="#__codelineno-17-60"></a>   class e3web web_path
+</span><span id="__span-17-61"><a id="__codelineno-17-61" name="__codelineno-17-61" href="#__codelineno-17-61"></a>   class e4web web_path
+</span></code></pre></div>
 <p>Supported types: <a href="https://mermaid.js.org/syntax/flowchart.html">flowchart</a> (aka graph), <a href="https://mermaid.js.org/syntax/sequenceDiagram.html">sequenceDiagram</a>, <a href="https://mermaid.js.org/syntax/stateDiagram.html">stateDiagram-v2</a>,<a href="https://mermaid.js.org/syntax/classDiagram.html">classDiagram</a>, <a href="https://mermaid.js.org/syntax/entityRelationshipDiagram.html">erDiagram</a></p>
 <p>JRT finds these types interesting: <a href="https://mermaid.js.org/syntax/timeline.html">timeline</a>, user <a href="https://mermaid.js.org/syntax/userJourney.html">journey</a></p>
 <p>Numerous others, including <a href="https://mermaid.js.org/syntax/pie.html">pie</a>, bar and line charts (<a href="https://mermaid.js.org/syntax/xyChart.html">xychart-beta</a>)</p>
@@ -7640,11 +7642,11 @@ Hmmm, if Jeffrey tries to use that syntax then the rest of the text in this docu
 </tbody>
 </table>
 <p>They would not render until I added these three lines to mkdocs.yml:
-<div class="highlight"><pre><span></span><code>  - attr_list
-  - pymdownx.emoji:
-      emoji_index: !!python/name:material.extensions.emoji.twemoji
-      emoji_generator: !!python/name:material.extensions.emoji.to_svg
-</code></pre></div></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>  - attr_list
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>  - pymdownx.emoji:
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>      emoji_index: !!python/name:material.extensions.emoji.twemoji
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+</span></code></pre></div></p>
 <p>See this page for more information and links to the "icon sets" as well as other pages that display a bazillion emojis:
 <a href="https://squidfunk.github.io/mkdocs-material/reference/icons-emojis/">https://squidfunk.github.io/mkdocs-material/reference/icons-emojis/</a></p>
 <p><img alt="😄" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f604.svg" title=":smile:" /> works if you enter <code>:smile:</code></p>
@@ -7676,9 +7678,9 @@ Python syntax highlighter used by Material for MkDocs.</p>
 <p>There is a directory <a href="https://github.com/github-linguist/linguist/tree/master/samples">full of examples</a> you can simply click on.</p>
 <p>Useful keywords include Awk, checksums, DNS Zone, Jupyter Notebook, Python, R, Regular Expression, Rich Text Format, SAS, Shell, sed, SSH Config/filenames, stata, YAML</p>
 <p>A python example</p>
-<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">fn</span><span class="p">():</span>
-<span class="k">pass</span>
-</code></pre></div>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">fn</span><span class="p">():</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="k">pass</span>
+</span></code></pre></div>
 <h2 id="highlighting">Highlighting<a class="headerlink" href="#highlighting" title="Anchor link to this section for reference">&para;</a></h2>
 <h3 id="some-reference-resources">Some reference resources<a class="headerlink" href="#some-reference-resources" title="Anchor link to this section for reference">&para;</a></h3>
 <p><a href="https://squidfunk.github.io/mkdocs-material/reference/code-blocks/">code blocks</a> are a critical thing to understand in Materials for MkDocs. They are used for all kinds of formatting, not just highlighting a small number of words!!!!!!</p>
@@ -7713,18 +7715,18 @@ Python syntax highlighter used by Material for MkDocs.</p>
 <details class="note">
 <summary>Required to enable this feature</summary>
 <p>Added stanza to mkdocs.yml:
-<div class="highlight"><pre><span></span><code><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.snippets</span><span class="p">:</span><span class="w"> </span><span class="c1"># adds the ability to embed content from arbitrary files into a document</span>
-<span class="w">      </span><span class="nt">check_paths</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w"> </span><span class="c1"># if true, if snippets cannot be found, the site cannot be rebuilt!!!</span>
-<span class="w">      </span><span class="nt">base_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docs</span>
-</code></pre></div></p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.snippets</span><span class="p">:</span><span class="w"> </span><span class="c1"># adds the ability to embed content from arbitrary files into a document</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">      </span><span class="nt">check_paths</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w"> </span><span class="c1"># if true, if snippets cannot be found, the site cannot be rebuilt!!!</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">      </span><span class="nt">base_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docs</span>
+</span></code></pre></div></p>
 </details>
 <p>When Snippets is enabled, <abbr title="Hyper Text Markup Language">HTML</abbr> or Markdown content from other files (including source files) can be embedded by using the <code>--8&lt;--</code> (scissors) notation directly from within a code block to pull in a file via a relative path (starting inside of docs/, not relative to the document doing the including), in this case <code>ourtools/includes/sample-bashrc</code></p>
 <p>It can be extremely frustrating figuring out what path to use to make a snippet actually display. If you get it wrong in certain ways it will prevent the rebuilding of the whole site.</p>
-<p><div class="highlight"><span class="filename">sample bashrc</span><pre><span></span><code># System-wide .bashrc file for interactive bash(1) shells.
-if [ -z "$PS1" ]; then
-     return
-fi
-</code></pre></div>
+<p><div class="language-text highlight"><span class="filename">sample bashrc</span><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a># System-wide .bashrc file for interactive bash(1) shells.
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>if [ -z "$PS1" ]; then
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>     return
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>fi
+</span></code></pre></div>
 For more details about snippets, including ability to pull in only certain sections of other documents, or to append a file to every page in the web site, see <a href="https://facelessuser.github.io/pymdown-extensions/extensions/snippets/">https://facelessuser.github.io/pymdown-extensions/extensions/snippets/</a></p>
 <p>This warning says to not enable snippets for security reasons.
 I cannot discern the threat level to us in our usage.
@@ -7759,112 +7761,112 @@ themselves.</p>
 <p class="admonition-title">Warning</p>
 <p>You will errors &amp; warnings when using <code>mkdocs serve</code>. This happens for two general reasons: because your python set up doesn't include the required packages to handle some document content, or because of GitHub issues, such as being unable to find Git supporting files/directories.</p>
 </div>
-<div class="highlight"><pre><span></span><code>cd ~/Documents/GitHub/
-
-# Clone the repo
-# Depending on how you authenticate when pushing files to the repo
-
-git clone https://github.com/jhpce-jhu/jhpce_mkdocs
-# or you can use the ssh-key method:
-git clone git@github.com:jhpce-jhu/jhpce_mkdocs
-
-# If you want to use ssh keys, then before you can push you need to:
-# Generate a GitHub-specific key
-# Add that key to your GitHub account (https://github.com/settings/keys)
-# Have that key loaded in your ssh agent
-# Possibly, run this command to define origin correctly:
-# git remote set-url origin git@github.com:jhpce-jhu/jhpce_mkdocs.git
-
-cd jhpce_mkdocs/docs/
-
-# Edit in the docs/ subdirectory, not in sites/ (the latter is where
-# the web pages are built by an Action configured in the repo's
-# underlying configuration if your commit includes 'rebuild-site')
-
-cd docs/
-
-# These packages should be the same as what is found in the `ci.yml`
-# script found in the repo under "Actions". That file actually controls
-# how the site is built.
-
-pip3 install mkdocs-material
-pip3 install mkdocs-git-revision-date-localized-plugin
-pip3 install mkdocs-open-in-new-tab
-pip3 install mkdocs-mermaid2-plugin
-pip3 install mkdocs-git-authors-plugin
-pip3 install mkdocs-extract-listings-plugin
-pip3 install mkdocs_table_reader_plugin
-
-#
-# Build a directory full of processed files - and view them
-#
-
-mkdocs build  # Mainly useful to get a list of errors &amp; warnings
-
-mkdocs serve  # This will both build and serve
-
-# Review your changed document in browser at `http://127.0.0.1:8000/`
-
-# (Note this is not a "https" URL)
-
-# Several options are available for the 'serve' subcommand, such as:
-mkdocs serve --dirty
-mkdocs serve --dirty -w &lt;dir_to_watch&gt; [-w &lt;2nd_dir_to_watch&gt;]
-# --dirty means: Only re-build files that have changed
-# You can see the --serve options with: mkdocs serve --help
-
-# Modify the website, by for example, creating a new directory under docs
-mkdir newsection
-
-# create a MarkDown document bob.md inside newsection/
-vi newsection/bob.md # or use whatever editor you prefer
-
-2026 - it used to be that the running "mkdocs serve" process would wait until you
-wrote out changes from your editor to disk. Now, for Jeffrey at least using MacDown,
-the _slightest_ change to the file will lead to the serve process regenerating the
-entire tree. EVERY TIME you twitch a finger. To work around this, once he gets a
-gander at the existing or revised page in his web browser, he control-Z's
-"mkdocs serve" until he is done with a bunch of edits. Then he resumes to see the
-results. And so on. I checked -- it wasn't because I was using `--dirty`
-
-#
-# Add revised files and commit them
-#
-git add newsection/bob.md
-git -m "rebuild-site My_descriptive_text"
-
-git push
-
-# If you cannot push b/c someone else changed the repo since your last pull
-git pull --rebase
-git push
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>cd ~/Documents/GitHub/
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a># Clone the repo
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a># Depending on how you authenticate when pushing files to the repo
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>git clone https://github.com/jhpce-jhu/jhpce_mkdocs
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a># or you can use the ssh-key method:
+</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>git clone git@github.com:jhpce-jhu/jhpce_mkdocs
+</span><span id="__span-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>
+</span><span id="__span-22-10"><a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a># If you want to use ssh keys, then before you can push you need to:
+</span><span id="__span-22-11"><a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a># Generate a GitHub-specific key
+</span><span id="__span-22-12"><a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a># Add that key to your GitHub account (https://github.com/settings/keys)
+</span><span id="__span-22-13"><a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a># Have that key loaded in your ssh agent
+</span><span id="__span-22-14"><a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a># Possibly, run this command to define origin correctly:
+</span><span id="__span-22-15"><a id="__codelineno-22-15" name="__codelineno-22-15" href="#__codelineno-22-15"></a># git remote set-url origin git@github.com:jhpce-jhu/jhpce_mkdocs.git
+</span><span id="__span-22-16"><a id="__codelineno-22-16" name="__codelineno-22-16" href="#__codelineno-22-16"></a>
+</span><span id="__span-22-17"><a id="__codelineno-22-17" name="__codelineno-22-17" href="#__codelineno-22-17"></a>cd jhpce_mkdocs/docs/
+</span><span id="__span-22-18"><a id="__codelineno-22-18" name="__codelineno-22-18" href="#__codelineno-22-18"></a>
+</span><span id="__span-22-19"><a id="__codelineno-22-19" name="__codelineno-22-19" href="#__codelineno-22-19"></a># Edit in the docs/ subdirectory, not in sites/ (the latter is where
+</span><span id="__span-22-20"><a id="__codelineno-22-20" name="__codelineno-22-20" href="#__codelineno-22-20"></a># the web pages are built by an Action configured in the repo's
+</span><span id="__span-22-21"><a id="__codelineno-22-21" name="__codelineno-22-21" href="#__codelineno-22-21"></a># underlying configuration if your commit includes 'rebuild-site')
+</span><span id="__span-22-22"><a id="__codelineno-22-22" name="__codelineno-22-22" href="#__codelineno-22-22"></a>
+</span><span id="__span-22-23"><a id="__codelineno-22-23" name="__codelineno-22-23" href="#__codelineno-22-23"></a>cd docs/
+</span><span id="__span-22-24"><a id="__codelineno-22-24" name="__codelineno-22-24" href="#__codelineno-22-24"></a>
+</span><span id="__span-22-25"><a id="__codelineno-22-25" name="__codelineno-22-25" href="#__codelineno-22-25"></a># These packages should be the same as what is found in the `ci.yml`
+</span><span id="__span-22-26"><a id="__codelineno-22-26" name="__codelineno-22-26" href="#__codelineno-22-26"></a># script found in the repo under "Actions". That file actually controls
+</span><span id="__span-22-27"><a id="__codelineno-22-27" name="__codelineno-22-27" href="#__codelineno-22-27"></a># how the site is built.
+</span><span id="__span-22-28"><a id="__codelineno-22-28" name="__codelineno-22-28" href="#__codelineno-22-28"></a>
+</span><span id="__span-22-29"><a id="__codelineno-22-29" name="__codelineno-22-29" href="#__codelineno-22-29"></a>pip3 install mkdocs-material
+</span><span id="__span-22-30"><a id="__codelineno-22-30" name="__codelineno-22-30" href="#__codelineno-22-30"></a>pip3 install mkdocs-git-revision-date-localized-plugin
+</span><span id="__span-22-31"><a id="__codelineno-22-31" name="__codelineno-22-31" href="#__codelineno-22-31"></a>pip3 install mkdocs-open-in-new-tab
+</span><span id="__span-22-32"><a id="__codelineno-22-32" name="__codelineno-22-32" href="#__codelineno-22-32"></a>pip3 install mkdocs-mermaid2-plugin
+</span><span id="__span-22-33"><a id="__codelineno-22-33" name="__codelineno-22-33" href="#__codelineno-22-33"></a>pip3 install mkdocs-git-authors-plugin
+</span><span id="__span-22-34"><a id="__codelineno-22-34" name="__codelineno-22-34" href="#__codelineno-22-34"></a>pip3 install mkdocs-extract-listings-plugin
+</span><span id="__span-22-35"><a id="__codelineno-22-35" name="__codelineno-22-35" href="#__codelineno-22-35"></a>pip3 install mkdocs_table_reader_plugin
+</span><span id="__span-22-36"><a id="__codelineno-22-36" name="__codelineno-22-36" href="#__codelineno-22-36"></a>
+</span><span id="__span-22-37"><a id="__codelineno-22-37" name="__codelineno-22-37" href="#__codelineno-22-37"></a>#
+</span><span id="__span-22-38"><a id="__codelineno-22-38" name="__codelineno-22-38" href="#__codelineno-22-38"></a># Build a directory full of processed files - and view them
+</span><span id="__span-22-39"><a id="__codelineno-22-39" name="__codelineno-22-39" href="#__codelineno-22-39"></a>#
+</span><span id="__span-22-40"><a id="__codelineno-22-40" name="__codelineno-22-40" href="#__codelineno-22-40"></a>
+</span><span id="__span-22-41"><a id="__codelineno-22-41" name="__codelineno-22-41" href="#__codelineno-22-41"></a>mkdocs build  # Mainly useful to get a list of errors &amp; warnings
+</span><span id="__span-22-42"><a id="__codelineno-22-42" name="__codelineno-22-42" href="#__codelineno-22-42"></a>
+</span><span id="__span-22-43"><a id="__codelineno-22-43" name="__codelineno-22-43" href="#__codelineno-22-43"></a>mkdocs serve  # This will both build and serve
+</span><span id="__span-22-44"><a id="__codelineno-22-44" name="__codelineno-22-44" href="#__codelineno-22-44"></a>
+</span><span id="__span-22-45"><a id="__codelineno-22-45" name="__codelineno-22-45" href="#__codelineno-22-45"></a># Review your changed document in browser at `http://127.0.0.1:8000/`
+</span><span id="__span-22-46"><a id="__codelineno-22-46" name="__codelineno-22-46" href="#__codelineno-22-46"></a>
+</span><span id="__span-22-47"><a id="__codelineno-22-47" name="__codelineno-22-47" href="#__codelineno-22-47"></a># (Note this is not a "https" URL)
+</span><span id="__span-22-48"><a id="__codelineno-22-48" name="__codelineno-22-48" href="#__codelineno-22-48"></a>
+</span><span id="__span-22-49"><a id="__codelineno-22-49" name="__codelineno-22-49" href="#__codelineno-22-49"></a># Several options are available for the 'serve' subcommand, such as:
+</span><span id="__span-22-50"><a id="__codelineno-22-50" name="__codelineno-22-50" href="#__codelineno-22-50"></a>mkdocs serve --dirty
+</span><span id="__span-22-51"><a id="__codelineno-22-51" name="__codelineno-22-51" href="#__codelineno-22-51"></a>mkdocs serve --dirty -w &lt;dir_to_watch&gt; [-w &lt;2nd_dir_to_watch&gt;]
+</span><span id="__span-22-52"><a id="__codelineno-22-52" name="__codelineno-22-52" href="#__codelineno-22-52"></a># --dirty means: Only re-build files that have changed
+</span><span id="__span-22-53"><a id="__codelineno-22-53" name="__codelineno-22-53" href="#__codelineno-22-53"></a># You can see the --serve options with: mkdocs serve --help
+</span><span id="__span-22-54"><a id="__codelineno-22-54" name="__codelineno-22-54" href="#__codelineno-22-54"></a>
+</span><span id="__span-22-55"><a id="__codelineno-22-55" name="__codelineno-22-55" href="#__codelineno-22-55"></a># Modify the website, by for example, creating a new directory under docs
+</span><span id="__span-22-56"><a id="__codelineno-22-56" name="__codelineno-22-56" href="#__codelineno-22-56"></a>mkdir newsection
+</span><span id="__span-22-57"><a id="__codelineno-22-57" name="__codelineno-22-57" href="#__codelineno-22-57"></a>
+</span><span id="__span-22-58"><a id="__codelineno-22-58" name="__codelineno-22-58" href="#__codelineno-22-58"></a># create a MarkDown document bob.md inside newsection/
+</span><span id="__span-22-59"><a id="__codelineno-22-59" name="__codelineno-22-59" href="#__codelineno-22-59"></a>vi newsection/bob.md # or use whatever editor you prefer
+</span><span id="__span-22-60"><a id="__codelineno-22-60" name="__codelineno-22-60" href="#__codelineno-22-60"></a>
+</span><span id="__span-22-61"><a id="__codelineno-22-61" name="__codelineno-22-61" href="#__codelineno-22-61"></a>2026 - it used to be that the running "mkdocs serve" process would wait until you
+</span><span id="__span-22-62"><a id="__codelineno-22-62" name="__codelineno-22-62" href="#__codelineno-22-62"></a>wrote out changes from your editor to disk. Now, for Jeffrey at least using MacDown,
+</span><span id="__span-22-63"><a id="__codelineno-22-63" name="__codelineno-22-63" href="#__codelineno-22-63"></a>the _slightest_ change to the file will lead to the serve process regenerating the
+</span><span id="__span-22-64"><a id="__codelineno-22-64" name="__codelineno-22-64" href="#__codelineno-22-64"></a>entire tree. EVERY TIME you twitch a finger. To work around this, once he gets a
+</span><span id="__span-22-65"><a id="__codelineno-22-65" name="__codelineno-22-65" href="#__codelineno-22-65"></a>gander at the existing or revised page in his web browser, he control-Z's
+</span><span id="__span-22-66"><a id="__codelineno-22-66" name="__codelineno-22-66" href="#__codelineno-22-66"></a>"mkdocs serve" until he is done with a bunch of edits. Then he resumes to see the
+</span><span id="__span-22-67"><a id="__codelineno-22-67" name="__codelineno-22-67" href="#__codelineno-22-67"></a>results. And so on. I checked -- it wasn't because I was using `--dirty`
+</span><span id="__span-22-68"><a id="__codelineno-22-68" name="__codelineno-22-68" href="#__codelineno-22-68"></a>
+</span><span id="__span-22-69"><a id="__codelineno-22-69" name="__codelineno-22-69" href="#__codelineno-22-69"></a>#
+</span><span id="__span-22-70"><a id="__codelineno-22-70" name="__codelineno-22-70" href="#__codelineno-22-70"></a># Add revised files and commit them
+</span><span id="__span-22-71"><a id="__codelineno-22-71" name="__codelineno-22-71" href="#__codelineno-22-71"></a>#
+</span><span id="__span-22-72"><a id="__codelineno-22-72" name="__codelineno-22-72" href="#__codelineno-22-72"></a>git add newsection/bob.md
+</span><span id="__span-22-73"><a id="__codelineno-22-73" name="__codelineno-22-73" href="#__codelineno-22-73"></a>git -m "rebuild-site My_descriptive_text"
+</span><span id="__span-22-74"><a id="__codelineno-22-74" name="__codelineno-22-74" href="#__codelineno-22-74"></a>
+</span><span id="__span-22-75"><a id="__codelineno-22-75" name="__codelineno-22-75" href="#__codelineno-22-75"></a>git push
+</span><span id="__span-22-76"><a id="__codelineno-22-76" name="__codelineno-22-76" href="#__codelineno-22-76"></a>
+</span><span id="__span-22-77"><a id="__codelineno-22-77" name="__codelineno-22-77" href="#__codelineno-22-77"></a># If you cannot push b/c someone else changed the repo since your last pull
+</span><span id="__span-22-78"><a id="__codelineno-22-78" name="__codelineno-22-78" href="#__codelineno-22-78"></a>git pull --rebase
+</span><span id="__span-22-79"><a id="__codelineno-22-79" name="__codelineno-22-79" href="#__codelineno-22-79"></a>git push
+</span></code></pre></div>
 <h2 id="errors-you-might-run-into-running-mkdocs-locally">Errors You Might Run Into Running Mkdocs Locally<a class="headerlink" href="#errors-you-might-run-into-running-mkdocs-locally" title="Anchor link to this section for reference">&para;</a></h2>
 <p>2025-04-09 - MM found insalling and running "mkdocs serve" using instructions above on Mac gave constant stream of errors:
-<div class="highlight"><pre><span></span><code>INFO    -  DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since
-           version 4.0.0.
-             File
-           "/Users/mmill116/Library/Python/3.9/lib/python/site-packages/mkdocs_extract_listings_plugin/html_parser.py",
-           line 18, in parse_listings_from_html
-               for pre in soup.findAll('pre'):
-             File "/Users/mmill116/Library/Python/3.9/lib/python/site-packages/bs4/_deprecation.py", line 56,
-           in alias
-               warnings.warn(
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>INFO    -  DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>           version 4.0.0.
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>             File
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>           "/Users/mmill116/Library/Python/3.9/lib/python/site-packages/mkdocs_extract_listings_plugin/html_parser.py",
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>           line 18, in parse_listings_from_html
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>               for pre in soup.findAll('pre'):
+</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>             File "/Users/mmill116/Library/Python/3.9/lib/python/site-packages/bs4/_deprecation.py", line 56,
+</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a>           in alias
+</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a>               warnings.warn(
+</span></code></pre></div>
 The fix was to edit <code>..../Library/Python/3.9/lib/python/site-packages/mkdocs_extract_listings_plugin/html_parser.py</code> and change the single instance of "findAll" to "find_all".</p>
 <p>It can sometimes be useful to <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> the mkdocs serve program and restart it. Usually this involves significant changes to <code>mkdocs.yml</code> and those will stop over time. However when in doubt give it a try.</p>
 <p>JRT added some instructions to the mkdocs.yml file causing warnings to be issued. JRT has found them very useful.
-<div class="highlight"><pre><span></span><code><span class="c1"># https://www.mkdocs.org/user-guide/configuration/#validation</span>
-<span class="nt">validation</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">omitted_files</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">warn</span>
-<span class="w">  </span><span class="nt">absolute_links</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">warn</span>
-<span class="w">  </span><span class="nt">unrecognized_links</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">warn</span>
-</code></pre></div></p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="c1"># https://www.mkdocs.org/user-guide/configuration/#validation</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="nt">validation</span><span class="p">:</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">  </span><span class="nt">omitted_files</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">warn</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="w">  </span><span class="nt">absolute_links</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">warn</span>
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="w">  </span><span class="nt">unrecognized_links</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">warn</span>
+</span></code></pre></div></p>
 <p>The <code>mkdocs serve</code> program will spew out a number of warnings and error messages as you change files. Most of them are important but a few of them are going to recur and are harmless. For example warnings about files in the docs/ tree which are not mentioned in the nav bar. Such files are only going to grow in number. Perhaps there is a way to exclude known cases?</p>
-<div class="highlight"><span class="filename">This error means you have an error in frontmatter YML code somewhere</span><pre><span></span><code>TypeError:<span class="w"> </span><span class="s1">'&lt;'</span><span class="w"> </span>not<span class="w"> </span>supported<span class="w"> </span>between<span class="w"> </span>instances<span class="w"> </span>of<span class="w"> </span><span class="s1">'NoneType'</span><span class="w"> </span>and<span class="w"> </span><span class="s1">'str'</span>
-ERROR<span class="w">   </span>-<span class="w">  </span><span class="o">[</span><span class="m">14</span>:46:28<span class="o">]</span><span class="w"> </span>An<span class="w"> </span>error<span class="w"> </span>happened<span class="w"> </span>during<span class="w"> </span>the<span class="w"> </span>rebuild.<span class="w"> </span>The<span class="w"> </span>server<span class="w"> </span>will<span class="w"> </span>appear
-<span class="w">           </span>stuck<span class="w"> </span><span class="k">until</span><span class="w"> </span>build<span class="w"> </span>errors<span class="w"> </span>are<span class="w"> </span>resolved.
-</code></pre></div>
+<div class="language-Shell highlight"><span class="filename">This error means you have an error in frontmatter YML code somewhere</span><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>TypeError:<span class="w"> </span><span class="s1">'&lt;'</span><span class="w"> </span>not<span class="w"> </span>supported<span class="w"> </span>between<span class="w"> </span>instances<span class="w"> </span>of<span class="w"> </span><span class="s1">'NoneType'</span><span class="w"> </span>and<span class="w"> </span><span class="s1">'str'</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>ERROR<span class="w">   </span>-<span class="w">  </span><span class="o">[</span><span class="m">14</span>:46:28<span class="o">]</span><span class="w"> </span>An<span class="w"> </span>error<span class="w"> </span>happened<span class="w"> </span>during<span class="w"> </span>the<span class="w"> </span>rebuild.<span class="w"> </span>The<span class="w"> </span>server<span class="w"> </span>will<span class="w"> </span>appear
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">           </span>stuck<span class="w"> </span><span class="k">until</span><span class="w"> </span>build<span class="w"> </span>errors<span class="w"> </span>are<span class="w"> </span>resolved.
+</span></code></pre></div>
 <h2 id="macdown-wysiwyg-editor">MacDown WYSIWYG Editor<a class="headerlink" href="#macdown-wysiwyg-editor" title="Anchor link to this section for reference">&para;</a></h2>
 <p>Jeffrey has found that the free <a href="https://macdown.uranusjr.com">MacDown</a> editor is VERY HELPFUL in authoring. It is a MarkDown editor for the Macintosh which displays the source code in one pane and the rendered document in another pane opposite.</p>
 <p>It renders most of Material for MkDocs material correctly, but not all. This is another reason why it is useful to run "mkdocs serve" locally, so you can see in a web browser the results of your edits.</p>

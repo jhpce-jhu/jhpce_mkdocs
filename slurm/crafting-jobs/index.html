@@ -6930,12 +6930,12 @@
 <p>Some programs have specific variables you can set to indicate where files should be created.</p>
 <p>SAS has "WORK" -- is this set to something in the module load process?</p>
 <p>R has "TMPDIR" which defaults to /tmp. We may be changing the module load code to define this to /fastscratch where that is present (which should be everywhere except on C-SUB nodes).</p>
-<div class="highlight"><pre><span></span><code>You could use your 1TB of fastscratch space for this. So your SLURM script could use commands like:
-
-module load conda_R
-export TMPDIR=$MYSCRATCH
-R CMD BATCH myprog.R
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>You could use your 1TB of fastscratch space for this. So your SLURM script could use commands like:
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>module load conda_R
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>export TMPDIR=$MYSCRATCH
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>R CMD BATCH myprog.R
+</span></code></pre></div>
 <h2 id="job-success-or-failure">Job Success or Failure<a class="headerlink" href="#job-success-or-failure" title="Anchor link to this section for reference">&para;</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
@@ -7041,38 +7041,38 @@ R CMD BATCH myprog.R
 </div>
 <details class="tip">
 <summary>Example master sbatch script (click to open)</summary>
-<div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
-<span class="c1">#SBATCH --job-name=master_manager</span>
-<span class="c1">#SBATCH --partition=long           # Choose a partition that allows long runtimes</span>
-<span class="c1">#SBATCH --time=7-00:00:00          # Example: 7 days</span>
-<span class="c1">#SBATCH --nodes=1</span>
-<span class="c1">#SBATCH --ntasks=1</span>
-<span class="c1">#SBATCH --cpus-per-task=1          # Low resource usage as it mostly waits</span>
-<span class="c1">#SBATCH --mem=2G</span>
-<span class="c1">#SBATCH --output=master_%j.log</span>
-
-<span class="c1">## 1. Submit Stage 1</span>
-<span class="c1"># Capture the Job ID of the first step</span>
-<span class="nv">JOB_ID_1</span><span class="o">=</span><span class="k">$(</span>sbatch<span class="w"> </span>--parsable<span class="w"> </span>stage1.sh<span class="k">)</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s2">"Submitted Stage 1: Job ID </span><span class="nv">$JOB_ID_1</span><span class="s2">"</span>
-
-<span class="c1">## 2. Submit Stage 2 (Depends on Stage 1 completing successfully)</span>
-<span class="c1"># --dependency=afterok:JOBID ensures stage 2 only runs if stage 1 exits with code 0</span>
-<span class="nv">JOB_ID_2</span><span class="o">=</span><span class="k">$(</span>sbatch<span class="w"> </span>--parsable<span class="w"> </span>--dependency<span class="o">=</span>afterok:<span class="nv">$JOB_ID_1</span><span class="w"> </span>stage2.sh<span class="k">)</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s2">"Submitted Stage 2: Job ID </span><span class="nv">$JOB_ID_2</span><span class="s2">"</span>
-
-<span class="c1">## 3. Submit Stage 3 (Parallel Fan-out)</span>
-<span class="c1"># You can launch multiple jobs that all depend on the same previous step</span>
-<span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">{</span><span class="m">1</span>..5<span class="o">}</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<span class="w">    </span>sbatch<span class="w"> </span>--dependency<span class="o">=</span>afterok:<span class="nv">$JOB_ID_2</span><span class="w"> </span>parallel_task.sh<span class="w"> </span><span class="nv">$i</span>
-<span class="k">done</span>
-
-<span class="c1">## 4. Final Cleanup (Runs after Stage 2 finishes, regardless of success)</span>
-<span class="c1"># --dependency=afterany:JOBID runs after the job terminates (success or failure)</span>
-sbatch<span class="w"> </span>--dependency<span class="o">=</span>afterany:<span class="nv">$JOB_ID_2</span><span class="w"> </span>cleanup.sh
-
-<span class="nb">echo</span><span class="w"> </span><span class="s2">"All subordinate jobs have been submitted to the queue."</span>
-</code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="ch">#!/bin/bash</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1">#SBATCH --job-name=master_manager</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1">#SBATCH --partition=long           # Choose a partition that allows long runtimes</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1">#SBATCH --time=7-00:00:00          # Example: 7 days</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="c1">#SBATCH --nodes=1</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1">#SBATCH --ntasks=1</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1">#SBATCH --cpus-per-task=1          # Low resource usage as it mostly waits</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c1">#SBATCH --mem=2G</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="c1">#SBATCH --output=master_%j.log</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="c1">## 1. Submit Stage 1</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="c1"># Capture the Job ID of the first step</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="nv">JOB_ID_1</span><span class="o">=</span><span class="k">$(</span>sbatch<span class="w"> </span>--parsable<span class="w"> </span>stage1.sh<span class="k">)</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Submitted Stage 1: Job ID </span><span class="nv">$JOB_ID_1</span><span class="s2">"</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="c1">## 2. Submit Stage 2 (Depends on Stage 1 completing successfully)</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="c1"># --dependency=afterok:JOBID ensures stage 2 only runs if stage 1 exits with code 0</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="nv">JOB_ID_2</span><span class="o">=</span><span class="k">$(</span>sbatch<span class="w"> </span>--parsable<span class="w"> </span>--dependency<span class="o">=</span>afterok:<span class="nv">$JOB_ID_1</span><span class="w"> </span>stage2.sh<span class="k">)</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Submitted Stage 2: Job ID </span><span class="nv">$JOB_ID_2</span><span class="s2">"</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="c1">## 3. Submit Stage 3 (Parallel Fan-out)</span>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="c1"># You can launch multiple jobs that all depend on the same previous step</span>
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">{</span><span class="m">1</span>..5<span class="o">}</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="w">    </span>sbatch<span class="w"> </span>--dependency<span class="o">=</span>afterok:<span class="nv">$JOB_ID_2</span><span class="w"> </span>parallel_task.sh<span class="w"> </span><span class="nv">$i</span>
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="k">done</span>
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="c1">## 4. Final Cleanup (Runs after Stage 2 finishes, regardless of success)</span>
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="c1"># --dependency=afterany:JOBID runs after the job terminates (success or failure)</span>
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>sbatch<span class="w"> </span>--dependency<span class="o">=</span>afterany:<span class="nv">$JOB_ID_2</span><span class="w"> </span>cleanup.sh
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"All subordinate jobs have been submitted to the queue."</span>
+</span></code></pre></div>
 </details>
 <p>See <a href="https://slurm.schedmd.com/archive/slurm-22.05.9/sbatch.html#OPT_dependency">this part</a> of the sbatch manual page.</p>
 <p>Many clusters have sections describing this technique. <a href="https://docs.ycrc.yale.edu/clusters-at-yale/job-scheduling/dependency/">Yale</a>. CECI has a bunch of <a href="https://support.ceci-hpc.be/doc/_contents/SubmittingJobs/WorkflowManagement.html#introduction">info on workflows</a> including using additional software to manage job arrays and dependencies.</p>
@@ -7106,42 +7106,42 @@ sbatch<span class="w"> </span>--dependency<span class="o">=</span>afterany:<span
 <p>Here is a sample batch job. More information about this topic is accumulating <a href="../../files/copying-files/">here</a>.</p>
 <details class="note">
 <summary>Click to expand</summary>
-<div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
-
-<span class="c1">#SBATCH -p shared</span>
-<span class="c1">#SBATCH --mem=10G</span>
-<span class="c1">#SBATCH --job-name=cp-files</span>
-<span class="c1">#SBATCH --time=15-0</span>
-<span class="c1">#SBATCH --nodes=1</span>
-<span class="c1">#SBATCH --ntasks=1</span>
-<span class="c1">#SBATCH --cpus-per-task=1</span>
-<span class="c1">#SBATCH --output=cp-files-%j.out    # file to collect standard output</span>
-<span class="c1">#SBATCH --error=cp-files-%j.err # file to collect standard output</span>
-<span class="c1">#SBATCH --mail-user=my-email-address@jhu.edu</span>
-<span class="c1">#SBATCH --mail-type=BEGIN,FAIL,END</span>
-
-date
-<span class="nb">cd</span><span class="w"> </span>/dcs04/sample/path/
-
-<span class="nb">echo</span><span class="w"> </span><span class="s2">"I am running on compute node:"</span>
-hostname
-
-<span class="nb">echo</span><span class="w"> </span><span class="s2">"In directory:"</span>
-<span class="nb">pwd</span>
-
-<span class="nb">echo</span><span class="w"> </span><span class="s2">"The files found in this directory are:"</span>
-/bin/ls
-
-<span class="c1"># args are meant to try to prevent files from being deleted in destination</span>
-<span class="nv">rsyncargs</span><span class="o">=</span><span class="s2">"-h --progress --sparse --numeric-ids --one-file-system --stats --ignore-existing --max-delete=0"</span>
-
-<span class="nb">echo</span><span class="w"> </span><span class="s2">"about to try to rsync"</span>
-
-rsync<span class="w"> </span>-a<span class="w"> </span><span class="nv">$rsyncargs</span><span class="w"> </span>directory-to-be-copied<span class="w"> </span>/dcs05/destination/path/
-
-date
-<span class="nb">echo</span><span class="w"> </span><span class="s2">"done"</span>
-</code></pre></div>
+<div class="language-Shell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="ch">#!/bin/bash</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1">#SBATCH -p shared</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1">#SBATCH --mem=10G</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1">#SBATCH --job-name=cp-files</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="c1">#SBATCH --time=15-0</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1">#SBATCH --nodes=1</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="c1">#SBATCH --ntasks=1</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c1">#SBATCH --cpus-per-task=1</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c1">#SBATCH --output=cp-files-%j.out    # file to collect standard output</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="c1">#SBATCH --error=cp-files-%j.err # file to collect standard output</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="c1">#SBATCH --mail-user=my-email-address@jhu.edu</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="c1">#SBATCH --mail-type=BEGIN,FAIL,END</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>date
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="nb">cd</span><span class="w"> </span>/dcs04/sample/path/
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"I am running on compute node:"</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>hostname
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"In directory:"</span>
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="nb">pwd</span>
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>
+</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"The files found in this directory are:"</span>
+</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>/bin/ls
+</span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>
+</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="c1"># args are meant to try to prevent files from being deleted in destination</span>
+</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="nv">rsyncargs</span><span class="o">=</span><span class="s2">"-h --progress --sparse --numeric-ids --one-file-system --stats --ignore-existing --max-delete=0"</span>
+</span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>
+</span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"about to try to rsync"</span>
+</span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>
+</span><span id="__span-2-32"><a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>rsync<span class="w"> </span>-a<span class="w"> </span><span class="nv">$rsyncargs</span><span class="w"> </span>directory-to-be-copied<span class="w"> </span>/dcs05/destination/path/
+</span><span id="__span-2-33"><a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>
+</span><span id="__span-2-34"><a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>date
+</span><span id="__span-2-35"><a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"done"</span>
+</span></code></pre></div>
 </details>
 <h3 id="copying-data-intoout-of-cluster"><strong>Copying data into/out of cluster</strong><a class="headerlink" href="#copying-data-intoout-of-cluster" title="Anchor link to this section for reference">&para;</a></h3>
 <p>We have a transfer node which is a SLURM client. It has its own "transfer" partition. You can craft a batch job to move data using that partition by modifying the script in the data copying section above.</p>
@@ -7149,42 +7149,42 @@ date
 <p>This is put here as a tool for system administrators needing to do maintenance where a SLURM job is appropriate. Maybe the technique will be useful for someone for a more limited case.</p>
 <details class="note">
 <summary>Click to expand</summary>
-<div class="highlight"><pre><span></span><code>#!/bin/bash
-#
-# JPHCE - dispatch-to-everynode - Dispatch a job to each node which is responding
-#
-#       FAILS TO WORK IF YOU DON'T SPECIFY A BUNCH OF PARTITIONS
-#       BECAUSE SHARED IS USED. Following worked at this time
-#       #SBATCH --partition=shared,cee,transfer,sysadmin,sas,gpu,bstgpu,neuron
-#
-# You need to specify a batch file at the minimum
-# You can specify additional arguments
-# TODO: Nice to be able to specify a partition to sinfo if desired
-#--------------------------------------------------------------------------
-#--------------------------------------------------------------------------
-# Date          Modification                                       Initials
-#--------------------------------------------------------------------------
-# 20231222      Created, added standard comment section.                JRT
-#--------------------------------------------------------------------------
-
-usage()
-{
-echo "Usage: $0 [directives..] batchfile "
-echo "Usage:   Specify at least a job file"
-echo "Usage:   Good idea to include in your batch file --output=/dev/null"
-exit 1
-}
-
-if [ $# -lt 1 ]; then
-        usage
-else
-        for i in `sinfo -N -r | awk '{print $1}' | sort -u | grep -v NODELIST`
-        do
-                echo $i
-                sbatch --nodelist=${i} "$@"
-        done
-fi
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>#!/bin/bash
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>#
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a># JPHCE - dispatch-to-everynode - Dispatch a job to each node which is responding
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>#
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>#       FAILS TO WORK IF YOU DON'T SPECIFY A BUNCH OF PARTITIONS
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>#       BECAUSE SHARED IS USED. Following worked at this time
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>#       #SBATCH --partition=shared,cee,transfer,sysadmin,sas,gpu,bstgpu,neuron
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>#
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a># You need to specify a batch file at the minimum
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a># You can specify additional arguments
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a># TODO: Nice to be able to specify a partition to sinfo if desired
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>#--------------------------------------------------------------------------
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>#--------------------------------------------------------------------------
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a># Date          Modification                                       Initials
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>#--------------------------------------------------------------------------
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a># 20231222      Created, added standard comment section.                JRT
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>#--------------------------------------------------------------------------
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>usage()
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>{
+</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>echo "Usage: $0 [directives..] batchfile "
+</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>echo "Usage:   Specify at least a job file"
+</span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>echo "Usage:   Good idea to include in your batch file --output=/dev/null"
+</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>exit 1
+</span><span id="__span-3-25"><a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>}
+</span><span id="__span-3-26"><a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>
+</span><span id="__span-3-27"><a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>if [ $# -lt 1 ]; then
+</span><span id="__span-3-28"><a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>        usage
+</span><span id="__span-3-29"><a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>else
+</span><span id="__span-3-30"><a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a>        for i in `sinfo -N -r | awk '{print $1}' | sort -u | grep -v NODELIST`
+</span><span id="__span-3-31"><a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a>        do
+</span><span id="__span-3-32"><a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a>                echo $i
+</span><span id="__span-3-33"><a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a>                sbatch --nodelist=${i} "$@"
+</span><span id="__span-3-34"><a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a>        done
+</span><span id="__span-3-35"><a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a>fi
+</span></code></pre></div>
 </details>
 <h2 id="examples-from-elsewhere"><strong>Examples from Elsewhere</strong><a class="headerlink" href="#examples-from-elsewhere" title="Anchor link to this section for reference">&para;</a></h2>
 <h3 id="running-multiple-jobs-from-one-script"><strong>Running Multiple Jobs From One Script</strong><a class="headerlink" href="#running-multiple-jobs-from-one-script" title="Anchor link to this section for reference">&para;</a></h3>

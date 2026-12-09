@@ -6491,28 +6491,28 @@
 <details class="tip">
 <summary>Some sstat examples (click to open)</summary>
 <p>Jobs have multiple steps, as explained <a href="../about-jobs/#jobs-have-multiple-steps">here</a>. <code>sstat</code> typically requires you to specify the right "step" of the job to see the desired results. You indicate which step by appending "batch" or "extern" to the jobid. For batch job 1500, you would use <code>sstat -j 1500.batch</code>. For an array task 2300_17 you would use <code>sstat -j 2300_17.batch</code>
-<div class="highlight"><pre><span></span><code>jhpce01 ~% sstat -j 7928_1.batch -o MaxDiskRead,MaxDiskWrite
-MaxDiskRead MaxDiskWrite 
------------- ------------ 
-2323346        42820
-
-# MaxRSS is the peak amount of physical RAM used, which needs to stay below the `--mem=` value you specified
-jhpce01 ~% sstat -j 31037928_1.batch -o MaxVMSize,MaxRSS
-MaxVMSize     MaxRSS 
----------- ---------- 
-60316636K     96788K
-
-jhpce01 ~% sstat -j 31037928_1.batch -o TRESUsageInTot
-TRESUsageInTot 
--------------- 
-cpu=05:37:35,+
-
-# Adjust the field width, a common task for sacct &amp; sstat
-jhpce01 ~% sstat -j 31037928_1.batch -o TRESUsageInTot%80
-                                                              TRESUsageInTot 
--------------------------------------------------------------------------------- 
-cpu=05:37:55,energy=0,fs/disk=61134262687,mem=90568K,pages=401,vmem=59660328K 
-</code></pre></div></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>jhpce01 ~% sstat -j 7928_1.batch -o MaxDiskRead,MaxDiskWrite
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>MaxDiskRead MaxDiskWrite 
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>------------ ------------ 
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>2323346        42820
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a># MaxRSS is the peak amount of physical RAM used, which needs to stay below the `--mem=` value you specified
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>jhpce01 ~% sstat -j 31037928_1.batch -o MaxVMSize,MaxRSS
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>MaxVMSize     MaxRSS 
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>---------- ---------- 
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>60316636K     96788K
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>jhpce01 ~% sstat -j 31037928_1.batch -o TRESUsageInTot
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>TRESUsageInTot 
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>-------------- 
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>cpu=05:37:35,+
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a># Adjust the field width, a common task for sacct &amp; sstat
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>jhpce01 ~% sstat -j 31037928_1.batch -o TRESUsageInTot%80
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>                                                              TRESUsageInTot 
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>-------------------------------------------------------------------------------- 
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>cpu=05:37:55,energy=0,fs/disk=61134262687,mem=90568K,pages=401,vmem=59660328K 
+</span></code></pre></div></p>
 </details>
 <details class="caution">
 <summary>You can use <code>sstat</code> to <strong>profile the resource use</strong> of or <strong>instrument</strong> your jobs over their lifetimes.</summary>
@@ -6525,14 +6525,14 @@ cpu=05:37:55,energy=0,fs/disk=61134262687,mem=90568K,pages=401,vmem=59660328K
 </details>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
-<div class="highlight"><span class="filename">Show my failed jobs between noon and now</span><pre><span></span><code>sacct<span class="w"> </span>-s<span class="w"> </span>F<span class="w"> </span>-o<span class="w"> </span><span class="s2">"user,jobid,state,nodelist,start,end,exitcode"</span><span class="w"> </span>-S<span class="w"> </span>noon<span class="w"> </span>-E<span class="w"> </span>now
-
-User<span class="w"> </span>JobID<span class="w">             </span>State<span class="w">        </span>NodeList<span class="w">               </span>Start<span class="w">                 </span>End<span class="w"> </span>ExitCode<span class="w"> </span>
----------<span class="w"> </span>------------<span class="w"> </span>----------<span class="w"> </span>---------------<span class="w"> </span>-------------------<span class="w"> </span>-------------------<span class="w"> </span>--------<span class="w"> </span>
-tunison<span class="w"> </span><span class="m">14084984</span><span class="w">         </span>FAILED<span class="w">     </span>compute-112<span class="w"> </span><span class="m">2025</span>-02-19T14:30:46<span class="w"> </span><span class="m">2025</span>-02-19T15:35:09<span class="w">      </span><span class="m">0</span>:9<span class="w"> </span>
-<span class="w">        </span><span class="m">14084984</span>.ex+<span class="w">  </span>COMPLETED<span class="w">     </span>compute-112<span class="w"> </span><span class="m">2025</span>-02-19T14:30:46<span class="w"> </span><span class="m">2025</span>-02-19T15:35:09<span class="w">      </span><span class="m">0</span>:0<span class="w"> </span>
-<span class="w">        </span><span class="m">14084984</span>.0<span class="w">   </span>CANCELLED+<span class="w">     </span>compute-112<span class="w"> </span><span class="m">2025</span>-02-19T14:30:46<span class="w"> </span><span class="m">2025</span>-02-19T15:35:09<span class="w">      </span><span class="m">0</span>:9<span class="w"> </span>
-</code></pre></div>
+<div class="language-Shell highlight"><span class="filename">Show my failed jobs between noon and now</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sacct<span class="w"> </span>-s<span class="w"> </span>F<span class="w"> </span>-o<span class="w"> </span><span class="s2">"user,jobid,state,nodelist,start,end,exitcode"</span><span class="w"> </span>-S<span class="w"> </span>noon<span class="w"> </span>-E<span class="w"> </span>now
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>User<span class="w"> </span>JobID<span class="w">             </span>State<span class="w">        </span>NodeList<span class="w">               </span>Start<span class="w">                 </span>End<span class="w"> </span>ExitCode<span class="w"> </span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>---------<span class="w"> </span>------------<span class="w"> </span>----------<span class="w"> </span>---------------<span class="w"> </span>-------------------<span class="w"> </span>-------------------<span class="w"> </span>--------<span class="w"> </span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>tunison<span class="w"> </span><span class="m">14084984</span><span class="w">         </span>FAILED<span class="w">     </span>compute-112<span class="w"> </span><span class="m">2025</span>-02-19T14:30:46<span class="w"> </span><span class="m">2025</span>-02-19T15:35:09<span class="w">      </span><span class="m">0</span>:9<span class="w"> </span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">        </span><span class="m">14084984</span>.ex+<span class="w">  </span>COMPLETED<span class="w">     </span>compute-112<span class="w"> </span><span class="m">2025</span>-02-19T14:30:46<span class="w"> </span><span class="m">2025</span>-02-19T15:35:09<span class="w">      </span><span class="m">0</span>:0<span class="w"> </span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">        </span><span class="m">14084984</span>.0<span class="w">   </span>CANCELLED+<span class="w">     </span>compute-112<span class="w"> </span><span class="m">2025</span>-02-19T14:30:46<span class="w"> </span><span class="m">2025</span>-02-19T15:35:09<span class="w">      </span><span class="m">0</span>:9<span class="w"> </span>
+</span></code></pre></div>
 </div>
 <p>More examples can be found throughout this document, as well as <a href="#examples">at the end</a>.</p>
 <p>Examples below use angle brackets <span class="keys"><kbd class="key-less">&lt;</kbd></span> <span class="keys"><kbd class="key-greater">&gt;</kbd></span>  to indicate where you are supposed to replace argumements with your values.</p>
@@ -6573,10 +6573,10 @@ That database needs to be modified constantly as jobs start and complete, so we 
 <p><code>sacct</code> can output with other delimiters if you specify either <code>-p</code> or <code>-P</code> and <code>--delimiter=&lt;characters&gt;</code></p>
 <p><code>sacct</code> does not have a sort option. You need to sort its output by other methods. If you want to change the order of the information, specify the field names in the desired order. Remember that if you do not include the <code>-X</code> option to <code>sacct</code>, then the number of output fields might vary between the first of several lines per job and later lines. For example if you request an output format starting with "user", that field is only printed for the first line per job. (shake fist!)</p>
 <p>This is a prime example of where it is kindest to the SLURM master daemon if you run your query such that you store the results in a text file, then work with the text file contents, rather than running many variations of a command pipeline beginning with <code>sacct</code> when you already have all of the desired output option fields and are just trying to figure out the right text-processing logic to deal with the output using sort or awk or what have you. OR do your initial searching in order to produce the right kinds of output using limited date or other ranges.</p>
-<div class="highlight"><span class="filename">sort failed jobs by exitcode</span><pre><span></span><code>sacct<span class="w"> </span>-X<span class="w"> </span>-a<span class="w"> </span>-s<span class="w"> </span>F<span class="w"> </span>-o<span class="w"> </span><span class="s2">"user,jobid,state,nodelist,exitcode"</span><span class="w"> </span>-S<span class="w"> </span>noon<span class="w"> </span>-E<span class="w"> </span>now<span class="p">|</span>sort<span class="w"> </span>-k5<span class="p">|</span><span class="w"> </span>less
-</code></pre></div>
-<div class="highlight"><span class="filename">sort failed jobs by exitcode, then by nodelist</span><pre><span></span><code>sacct<span class="w"> </span>-X<span class="w"> </span>-a<span class="w"> </span>-s<span class="w"> </span>F<span class="w"> </span>-o<span class="w"> </span><span class="s2">"user,jobid,state,nodelist,exitcode"</span><span class="w"> </span>-S<span class="w"> </span>noon<span class="w"> </span>-E<span class="w"> </span>now<span class="p">|</span>sort<span class="w"> </span>-k5,5<span class="w"> </span>-k4,4<span class="p">|</span><span class="w"> </span>less
-</code></pre></div>
+<div class="language-shell highlight"><span class="filename">sort failed jobs by exitcode</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sacct<span class="w"> </span>-X<span class="w"> </span>-a<span class="w"> </span>-s<span class="w"> </span>F<span class="w"> </span>-o<span class="w"> </span><span class="s2">"user,jobid,state,nodelist,exitcode"</span><span class="w"> </span>-S<span class="w"> </span>noon<span class="w"> </span>-E<span class="w"> </span>now<span class="p">|</span>sort<span class="w"> </span>-k5<span class="p">|</span><span class="w"> </span>less
+</span></code></pre></div>
+<div class="language-shell highlight"><span class="filename">sort failed jobs by exitcode, then by nodelist</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sacct<span class="w"> </span>-X<span class="w"> </span>-a<span class="w"> </span>-s<span class="w"> </span>F<span class="w"> </span>-o<span class="w"> </span><span class="s2">"user,jobid,state,nodelist,exitcode"</span><span class="w"> </span>-S<span class="w"> </span>noon<span class="w"> </span>-E<span class="w"> </span>now<span class="p">|</span>sort<span class="w"> </span>-k5,5<span class="w"> </span>-k4,4<span class="p">|</span><span class="w"> </span>less
+</span></code></pre></div>
 <p>Useful sort options:</p>
 <ol>
 <li><code>-kKEYDEF</code> or <code>--key=KEYDEF</code> Given just a number as the KEYDEF, it sorts by column</li>
@@ -6596,7 +6596,7 @@ That database needs to be modified constantly as jobs start and complete, so we 
 <dd><code>now-2hours</code></dd>
 </dl>
 <p>Valid time formats are (spare brackets indicate optional elements):</p>
-<div class="highlight"><pre><span></span><code>               HH:MM[:SS][AM|PM]
+<div class="language-text highlight"><pre><span></span><code>               HH:MM[:SS][AM|PM]
                MMDD[YY][-HH:MM[:SS]]
                MM.DD[.YY][-HH:MM[:SS]]
                MM/DD[/YY][-HH:MM[:SS]]
@@ -6732,7 +6732,7 @@ That database needs to be modified constantly as jobs start and complete, so we 
 <h2 id="output-fields-of-interest"><strong>Output Fields of Interest</strong><a class="headerlink" href="#output-fields-of-interest" title="Anchor link to this section for reference">&para;</a></h2>
 <details class="note">
 <summary>All sacct fields (output of sacct -e)</summary>
-<div class="highlight"><pre><span></span><code>Account             AdminComment        AllocCPUS           AllocNodes         
+<div class="language-text highlight"><pre><span></span><code>Account             AdminComment        AllocCPUS           AllocNodes         
 AllocTRES           AssocID             AveCPU              AveCPUFreq         
 AveDiskRead         AveDiskWrite        AvePages            AveRSS             
 AveVMSize           BlockID             Cluster             Comment            
@@ -6761,10 +6761,10 @@ TRESUsageOutMinNode TRESUsageOutMinTask TRESUsageOutTot     UID
 User                UserCPU             WCKey               WCKeyID
 </code></pre></div>
 </details>
-<div class="highlight"><span class="filename">What output fields are available?</span><pre><span></span><code>sacct<span class="w"> </span>-e
-</code></pre></div>
-<div class="highlight"><span class="filename">See all fields for a job</span><pre><span></span><code>sacct<span class="w"> </span>-o<span class="w"> </span>ALL<span class="w"> </span>-j<span class="w"> </span>&lt;jobid&gt;
-</code></pre></div>
+<div class="language-Shell highlight"><span class="filename">What output fields are available?</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sacct<span class="w"> </span>-e
+</span></code></pre></div>
+<div class="language-Shell highlight"><span class="filename">See all fields for a job</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sacct<span class="w"> </span>-o<span class="w"> </span>ALL<span class="w"> </span>-j<span class="w"> </span>&lt;jobid&gt;
+</span></code></pre></div>
 <p>The following fields are probably the ones you'll want. See <a href="https://slurm.schedmd.com/archive/slurm-22.05.9/sacct.html#lbAF">this section</a> of the manual page for the list and their meaning. Capitalization does not matter; it is used for readability.</p>
 <ul>
 <li>TRES means Trackable RESources, such as RAM and CPUs.</li>
@@ -6841,11 +6841,11 @@ User                UserCPU             WCKey               WCKeyID
 <li>%M - minute as decimal, 00 to 59</li>
 <li>%T - time in 24-hour notation (%H:%M:%S)</li>
 </ul>
-<p><div class="highlight"><span class="filename">Day of week MM-DD HH:MM</span><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">SLURM_TIME_FORMAT</span><span class="o">=</span><span class="s2">"%a %m-%d %H:%M"</span><span class="w"> </span>
-</code></pre></div>
+<p><div class="language-Shell highlight"><span class="filename">Day of week MM-DD HH:MM</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">SLURM_TIME_FORMAT</span><span class="o">=</span><span class="s2">"%a %m-%d %H:%M"</span><span class="w"> </span>
+</span></code></pre></div>
 The start and end field widths show below are suitable for the time format shown above.</p>
-<div class="highlight"><span class="filename">Resources requested, used</span><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">SACCT_FORMAT</span><span class="o">=</span><span class="s2">"user,jobid,jobname,nodelist%12,start%-20,end%-20,state%20,reqtres%40,TRESUsageInTot%200"</span>
-</code></pre></div>
+<div class="language-Shell highlight"><span class="filename">Resources requested, used</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">SACCT_FORMAT</span><span class="o">=</span><span class="s2">"user,jobid,jobname,nodelist%12,start%-20,end%-20,state%20,reqtres%40,TRESUsageInTot%200"</span>
+</span></code></pre></div>
 <h2 id="exit-error-codes"><strong>Exit Error Codes</strong><a class="headerlink" href="#exit-error-codes" title="Anchor link to this section for reference">&para;</a></h2>
 <p>In addition to the job's "state", SLURM also records error codes, using the fields <code>ExitCode</code> &amp; <code>DerivedExitCode</code>. Unfortunately the vendor's <a href="https://slurm.schedmd.com/job_exit_code.html">Job Exit Codes</a> page doesn't provide a meaning for the numerical values.</p>
 <p><code>ExitCode</code> consists of two numbers separated by a colon</p>
@@ -6882,51 +6882,51 @@ The start and end field widths show below are suitable for the time format shown
 <summary>About UNIX Signals</summary>
 <p>Programs can send and receive signals while they are running. On RHEL 9 x86_64, the standard signals occupy numbers 1–31, and the 32 real-time signals occupy 34 (SIGRTMIN) through 64 (SIGRTMAX). Signal numbers can be found in 3 ways: <code>kill -l</code>, <code>man 7 signal</code>, and <code>less /usr/include/bits/signum.h</code>. SLURM uses its own scheme for which signals mean what, such as choosing value 53 (called SIGRTMAX−11 in the OS documentation) when process stdout and stderr cannot be written.</p>
 </details>
-<div class="highlight"><pre><span></span><code>ExitCode format: &lt;script_exit&gt;:&lt;signal&gt;
-
-Before the colon (script exit code):
-  0        → script exited cleanly
-  1–124    → application-specific error (check the software)
-  125      → (bash) command not found in restricted context
-  126      → (bash) command found but not executable
-  127      → (bash) command not found
-  128      → (bash) invalid argument to exit
-  129–192  → (bash) a child was killed by signal N; script exited with 128+N
-
-After the colon (signal sent by SLURM/kernel):
-  9        → SIGKILL (timeout, cancelled)
-  15       → SIGTERM (timeout, cancelled)
-  53       → SLURM internal: standard output or error file write failure
-  125      → SLURM internal: out of memory (real-time signal)
-  Other    → check `kill -l`; real-time signals (34–64) are
-             SLURM-internal and have no standard POSIX name
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>ExitCode format: &lt;script_exit&gt;:&lt;signal&gt;
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>Before the colon (script exit code):
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>  0        → script exited cleanly
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>  1–124    → application-specific error (check the software)
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>  125      → (bash) command not found in restricted context
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>  126      → (bash) command found but not executable
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>  127      → (bash) command not found
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>  128      → (bash) invalid argument to exit
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>  129–192  → (bash) a child was killed by signal N; script exited with 128+N
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>After the colon (signal sent by SLURM/kernel):
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>  9        → SIGKILL (timeout, cancelled)
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>  15       → SIGTERM (timeout, cancelled)
+</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>  53       → SLURM internal: standard output or error file write failure
+</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>  125      → SLURM internal: out of memory (real-time signal)
+</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>  Other    → check `kill -l`; real-time signals (34–64) are
+</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>             SLURM-internal and have no standard POSIX name
+</span></code></pre></div>
 <h2 id="diagnostic-arguments"><strong>Diagnostic Arguments</strong><a class="headerlink" href="#diagnostic-arguments" title="Anchor link to this section for reference">&para;</a></h2>
 <p>These can be useful to double-check what someone actually did.</p>
-<div class="highlight"><span class="filename">See the full command issued to submit the job</span><pre><span></span><code>sacct<span class="w"> </span>-o<span class="w"> </span>SubmitLine%250<span class="w"> </span>-j<span class="w"> </span>&lt;jobid&gt;<span class="w"> </span><span class="c1"># may need to increase field width</span>
-</code></pre></div>
-<div class="highlight"><span class="filename">See batch file used</span><pre><span></span><code>sacct<span class="w"> </span>-B<span class="w"> </span>-j<span class="w"> </span>&lt;jobid&gt;
-</code></pre></div>
-<div class="highlight"><span class="filename">Directory used by the job to execute commands</span><pre><span></span><code>sacct<span class="w"> </span>-o<span class="w"> </span>WorkDir<span class="w"> </span>-j<span class="w"> </span>&lt;jobid&gt;
-</code></pre></div>
-<div class="highlight"><span class="filename">See jobs given a time limit btwn 1min &amp; 1 day</span><pre><span></span><code>sacct<span class="w"> </span>-k<span class="w"> </span><span class="m">00</span>:01<span class="w"> </span>-K<span class="w"> </span><span class="m">1</span>-0
-</code></pre></div>
+<div class="language-Shell highlight"><span class="filename">See the full command issued to submit the job</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sacct<span class="w"> </span>-o<span class="w"> </span>SubmitLine%250<span class="w"> </span>-j<span class="w"> </span>&lt;jobid&gt;<span class="w"> </span><span class="c1"># may need to increase field width</span>
+</span></code></pre></div>
+<div class="language-Shell highlight"><span class="filename">See batch file used</span><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sacct<span class="w"> </span>-B<span class="w"> </span>-j<span class="w"> </span>&lt;jobid&gt;
+</span></code></pre></div>
+<div class="language-Shell highlight"><span class="filename">Directory used by the job to execute commands</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sacct<span class="w"> </span>-o<span class="w"> </span>WorkDir<span class="w"> </span>-j<span class="w"> </span>&lt;jobid&gt;
+</span></code></pre></div>
+<div class="language-Shell highlight"><span class="filename">See jobs given a time limit btwn 1min &amp; 1 day</span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>sacct<span class="w"> </span>-k<span class="w"> </span><span class="m">00</span>:01<span class="w"> </span>-K<span class="w"> </span><span class="m">1</span>-0
+</span></code></pre></div>
 <h2 id="examples"><strong>Examples</strong><a class="headerlink" href="#examples" title="Anchor link to this section for reference">&para;</a></h2>
 <p><strong>Please try to specify what you need so you don't tax the system and also have less output to inspect.</strong></p>
 <div class="admonition example">
 <p class="admonition-title">All jobs for username bob that (ran with a wall time of at least 2 days) and (were killed for running out of memory) in the past 3 months:</p>
-<div class="highlight"><pre><span></span><code>sacct --user bob --starttime $(date -d '3 months ago' +%D-%R) --state OUT_OF_MEMORY --timelimit-min 2-00:00:00 --format JobID,JobName,Elapsed,NCPUs,TotalCPU,CPUTime,ReqMem,MaxRSS,MaxDiskRead,MaxDiskWrite,State,ExitCode
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>sacct --user bob --starttime $(date -d '3 months ago' +%D-%R) --state OUT_OF_MEMORY --timelimit-min 2-00:00:00 --format JobID,JobName,Elapsed,NCPUs,TotalCPU,CPUTime,ReqMem,MaxRSS,MaxDiskRead,MaxDiskWrite,State,ExitCode
+</span></code></pre></div>
 </div>
 <div class="admonition example">
 <p class="admonition-title">HOW MANY JOBS FAILED WITH OUT-OF-MEMORY ERRORS IN THE LAST TWO WEEKS?"</p>
-<div class="highlight"><pre><span></span><code>sacct -n -S now-14days -E now -X -s OOM | wc -l
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>sacct -n -S now-14days -E now -X -s OOM | wc -l
+</span></code></pre></div>
 </div>
 <div class="admonition example">
 <p class="admonition-title">HOW MANY JOBS FAILED WITH OTHER KINDS OF ERRORS IN THE LAST TWO WEEKS?"</p>
-<div class="highlight"><pre><span></span><code>sacct -n -S now-14days -E now -X -s F | wc -l
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>sacct -n -S now-14days -E now -X -s F | wc -l
+</span></code></pre></div>
 <details class="caution">
 <summary>If you have a lot of questions about the last 2 weeks worth of jobs...</summary>
 <p>If you were wanting to look at the data for a lot of jobs, do SLURM users a favor and save the information to a text file. Then use normal UNIX commands like <code>grep</code> to work with the text file contents. Rather than keep asking the SLURM accounting database for variations of the information. Because doing that interrupts the master SLURM demon which manages <strong>everything</strong>.</p>
@@ -6934,52 +6934,52 @@ After the colon (signal sent by SLURM/kernel):
 </div>
 <div class="admonition example">
 <p class="admonition-title">CPU &amp; RAM expended by jobs dying from out-of-memory errors in last 2 hours</p>
-<div class="highlight"><pre><span></span><code>sacct -n -S now-2hours -E now -u jzhou1 -X -s OOM -o cputimeraw,reqmem --units=G |  awk '{timesum+=$1;ramsum+=$2} END{printf "%s (CPU hrs) \t%s (GB)\n",timesum/60, ramsum}'
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>sacct -n -S now-2hours -E now -u jzhou1 -X -s OOM -o cputimeraw,reqmem --units=G |  awk '{timesum+=$1;ramsum+=$2} END{printf "%s (CPU hrs) \t%s (GB)\n",timesum/60, ramsum}'
+</span></code></pre></div>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Some stats don't show up if you use the -X flag!!!!</p>
 <p>Here we look at jobs in the SAS partition for the last day for a specific user. The job summary line, which is all that you would see if you used the <code>-X</code> flag, does NOT include the memory information. (You also don't see that for the RUNNING job--you'd need to use the <code>sstat</code> command for that info.) And lastly we note that the state of each job step can differ.</p>
-<div class="highlight"><pre><span></span><code>sacct -ar sas -o user%18,jobid,state,nodelist,maxrss,maxvm,reqmem -S now-1days -E now -u c-egutie16-55548 --units=G
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>sacct -ar sas -o user%18,jobid,state,nodelist,maxrss,maxvm,reqmem -S now-1days -E now -u c-egutie16-55548 --units=G
+</span></code></pre></div>
 <details class="note">
 <summary>Click here to see output</summary>
-<div class="highlight"><pre><span></span><code>                 User JobID             State        NodeList     MaxRSS  MaxVMSize     ReqMem 
------------------- ------------ ---------- --------------- ---------- ---------- ---------- 
-  c-egutie16-55548 11546            FAILED     compute-132                               5G 
-               11546.extern  COMPLETED     compute-132          0          0            
-               11546.0          FAILED     compute-132      1.88G      5.64G            
-  c-egutie16-55548 11565            FAILED     compute-132                               5G 
-               11565.extern  COMPLETED     compute-132          0          0            
-               11565.0          FAILED     compute-132      1.86G      5.63G            
-  c-egutie16-55548 11569         COMPLETED     compute-132                               5G 
-               11569.extern  COMPLETED     compute-132          0          0            
-               11569.0       COMPLETED     compute-132      1.22G      4.98G            
-  c-egutie16-55548 11589        OUT_OF_ME+     compute-132                              15G 
-               11589.extern  COMPLETED     compute-132          0          0            
-               11589.0      OUT_OF_ME+     compute-132     16.49G     16.94G            
-  c-egutie16-55548 11600           RUNNING     compute-132                             400G 
-               11600.extern    RUNNING     compute-132                                  
-               11600.0         RUNNING     compute-132
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>                 User JobID             State        NodeList     MaxRSS  MaxVMSize     ReqMem 
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>------------------ ------------ ---------- --------------- ---------- ---------- ---------- 
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>  c-egutie16-55548 11546            FAILED     compute-132                               5G 
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>               11546.extern  COMPLETED     compute-132          0          0            
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>               11546.0          FAILED     compute-132      1.88G      5.64G            
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>  c-egutie16-55548 11565            FAILED     compute-132                               5G 
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>               11565.extern  COMPLETED     compute-132          0          0            
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>               11565.0          FAILED     compute-132      1.86G      5.63G            
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>  c-egutie16-55548 11569         COMPLETED     compute-132                               5G 
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>               11569.extern  COMPLETED     compute-132          0          0            
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>               11569.0       COMPLETED     compute-132      1.22G      4.98G            
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>  c-egutie16-55548 11589        OUT_OF_ME+     compute-132                              15G 
+</span><span id="__span-18-13"><a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>               11589.extern  COMPLETED     compute-132          0          0            
+</span><span id="__span-18-14"><a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>               11589.0      OUT_OF_ME+     compute-132     16.49G     16.94G            
+</span><span id="__span-18-15"><a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>  c-egutie16-55548 11600           RUNNING     compute-132                             400G 
+</span><span id="__span-18-16"><a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>               11600.extern    RUNNING     compute-132                                  
+</span><span id="__span-18-17"><a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a>               11600.0         RUNNING     compute-132
+</span></code></pre></div>
 </details>
 </div>
 <div class="admonition example">
 <p class="admonition-title">sstat</p>
 <p>Here we see the stats <strong>at this moment</strong> for a running job. You can embed multiple <code>sstat</code> commands in your batch job files to check on various values over the life of your job. Unfortunately <code>sstat</code> doesn't have a <code>--units</code> argument. So here we see memory in kilobytes and output writing in bytes.
-<div class="highlight"><pre><span></span><code>sstat -j 11600 -o maxrss,maxvmsize,maxdiskwrite
-MaxRSS  MaxVMSize MaxDiskWrite 
----------- ---------- ------------ 
-61259220K 203077796K  55875510365
-</code></pre></div></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>sstat -j 11600 -o maxrss,maxvmsize,maxdiskwrite
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>MaxRSS  MaxVMSize MaxDiskWrite 
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>---------- ---------- ------------ 
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>61259220K 203077796K  55875510365
+</span></code></pre></div></p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Using environment variables to control output format</p>
-<div class="highlight"><span class="filename">Day of week MM-DD HH:MM</span><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">SLURM_TIME_FORMAT</span><span class="o">=</span><span class="s2">"%a %m-%d %H:%M"</span><span class="w"> </span>
-</code></pre></div>
+<div class="language-Shell highlight"><span class="filename">Day of week MM-DD HH:MM</span><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">SLURM_TIME_FORMAT</span><span class="o">=</span><span class="s2">"%a %m-%d %H:%M"</span><span class="w"> </span>
+</span></code></pre></div>
 <p>The start and end field widths show below are suitable for the time format shown above.</p>
-<div class="highlight"><span class="filename">Resources requested, used</span><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">SACCT_FORMAT</span><span class="o">=</span><span class="s2">"user,jobid,jobname,nodelist%12,start%-20,end%-20,state%20,reqtres%40,TRESUsageInTot%200"</span>
-</code></pre></div>
+<div class="language-Shell highlight"><span class="filename">Resources requested, used</span><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">SACCT_FORMAT</span><span class="o">=</span><span class="s2">"user,jobid,jobname,nodelist%12,start%-20,end%-20,state%20,reqtres%40,TRESUsageInTot%200"</span>
+</span></code></pre></div>
 </div>
 <div class="footnote">
 <hr />

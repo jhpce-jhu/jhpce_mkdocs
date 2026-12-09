@@ -6290,11 +6290,11 @@
 <p>Umask is a concept and a command. Your umask setting at any one moment impacts the permissions of files and directories you create. You have a default umask (seen with the command <code>umask</code>), but can change it prior to making new objects. If you don't, you will need to, afterwards, use the <code>chmod</code> command to set the permissions the way they need to be. <a href="../../files/sharing-files/#important-concepts">More info about umasks</a>.</p>
 </div>
 <p>When creating an allocation the PI will tell us what group name to use and which users should be members.</p>
-<div class="highlight"><pre><span></span><code>jhpce01% ls -ld /dcs10/bob/data`
-drwxrws--- 3 bob bobgrp 3 Nov 10  2025 /dcs10/bob/data
-jhpce01% getent group bobgrp
-bobgrp:*:7161:bob,jane,frank
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>jhpce01% ls -ld /dcs10/bob/data`
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>drwxrws--- 3 bob bobgrp 3 Nov 10  2025 /dcs10/bob/data
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>jhpce01% getent group bobgrp
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>bobgrp:*:7161:bob,jane,frank
+</span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Meaning and consequence of these settings</p>
 <ul>
@@ -6308,13 +6308,13 @@ bobgrp:*:7161:bob,jane,frank
 </ul>
 </div>
 <p>This might be the contents after some actions by users bob, jane and frank. Note the variety of owners and permissions and what they mean for people working with these files.</p>
-<div class="highlight"><pre><span></span><code>jhpce01% ls -l /dcs10/bob/data`
-drwxrws--- 3 bob bobgrp 3 Nov 10  2025 /dcs10/bob/data
-drwxrws--- 3 bob bobgrp 3 Dec 15  2025 /dcs10/bob/data/dir1/
-drwx------ 3 bob users  3 Dec 15  2025 /dcs10/bob/data/mydir/
-drwxr-s--- 3 jane bobgrp 3 Nov 12  2025 /dcs10/bob/data/dir2/
--rwx--s--- 3 frank bobgrp 3 Dec 20  2025 /dcs10/bob/data/file10
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>jhpce01% ls -l /dcs10/bob/data`
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>drwxrws--- 3 bob bobgrp 3 Nov 10  2025 /dcs10/bob/data
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>drwxrws--- 3 bob bobgrp 3 Dec 15  2025 /dcs10/bob/data/dir1/
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>drwx------ 3 bob users  3 Dec 15  2025 /dcs10/bob/data/mydir/
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>drwxr-s--- 3 jane bobgrp 3 Nov 12  2025 /dcs10/bob/data/dir2/
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>-rwx--s--- 3 frank bobgrp 3 Dec 20  2025 /dcs10/bob/data/file10
+</span></code></pre></div>
 <h2 id="multiple-projects-sharing-an-allocation">Multiple projects sharing an allocation<a class="headerlink" href="#multiple-projects-sharing-an-allocation" title="Anchor link to this section for reference">&para;</a></h2>
 <h3 id="the-problem">The problem<a class="headerlink" href="#the-problem" title="Anchor link to this section for reference">&para;</a></h3>
 <p>In the default set up, there is a single group involved ("bobgrp"). Users must be "bobgrp" members to access <strong>anything</strong> in the allocation. If only a subset of bobgrp should be able to access an object the only option is to define Access Control Lists. We describe ACL's and their usage <a href="../../files/acl/">here</a>. ACL's can be tricky to manage.</p>
@@ -6327,16 +6327,16 @@ drwxr-s--- 3 jane bobgrp 3 Nov 12  2025 /dcs10/bob/data/dir2/
 <p>We can make a PI (or some list of people they designate) to be “group administrators” who can manage the membership of any particular group. Consult our <a href="../../sw/freeipa/">instructions for using freeipa</a> to add or remove group members.</p>
 <p>In this example there is only one group of users at this time, but the PI is prepared to work with other groups as they come along.</p>
 <p>The gateway group is "bobgrp" and at first there is only one subordinate group "bob_atoms". <strong>The same users are members of both groups</strong>, but the objects inside of <code>/dcs10/bob/data/</code> meant to be used by the current team <strong>are group-owned by "bob_atoms".</strong></p>
-<div class="highlight"><pre><span></span><code>jhpce01% ls -ld /dcs10/bob/data`
-drwxr-x--- 3 bob bobgrp 3 Nov 10  2025 /dcs10/bob/data
-
-jhpce01% ls -lR /dcs10/bob/data`
-drwx------ 3 bob users 2 Dec 15  2025 only-me-dir/
-drwxr-s--- 3 bob bobgrp 4 Dec 15  2025 tools/
-drwxrws--- 3 bob bob_atoms 5 Dec 18  2025 atoms/
-drwxr-s--- 3 jane bob_atoms 23 Nov 12  2025 atoms/dir2/
--rwx------ 3 frank users 3 Dec 20  2025 atoms/file10
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>jhpce01% ls -ld /dcs10/bob/data`
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>drwxr-x--- 3 bob bobgrp 3 Nov 10  2025 /dcs10/bob/data
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>jhpce01% ls -lR /dcs10/bob/data`
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>drwx------ 3 bob users 2 Dec 15  2025 only-me-dir/
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>drwxr-s--- 3 bob bobgrp 4 Dec 15  2025 tools/
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>drwxrws--- 3 bob bob_atoms 5 Dec 18  2025 atoms/
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>drwxr-s--- 3 jane bob_atoms 23 Nov 12  2025 atoms/dir2/
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>-rwx------ 3 frank users 3 Dec 20  2025 atoms/file10
+</span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Consequences of these settings</p>
 <ul>

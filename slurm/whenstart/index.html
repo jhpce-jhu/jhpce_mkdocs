@@ -6365,8 +6365,8 @@
 <p>Sometimes the scheduler has calculated an estimated start date for your job. If so, it will be shown in the output of</p>
 </li>
 </ul>
-<div class="highlight"><span class="filename">Start time estimate</span><pre><span></span><code>squeue<span class="w"> </span>--me<span class="w"> </span>--start
-</code></pre></div>
+<div class="language-Shell highlight"><span class="filename">Start time estimate</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>squeue<span class="w"> </span>--me<span class="w"> </span>--start
+</span></code></pre></div>
 <h2 id="overview-the-scheduling-problem">Overview - The Scheduling Problem<a class="headerlink" href="#overview-the-scheduling-problem" title="Anchor link to this section for reference">&para;</a></h2>
 <p>A job consists of at least three resources:<br></p>
 <ul>
@@ -6402,14 +6402,14 @@
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>You can see pending job's priority values and the contributors to the final value with the <code>sprio</code> command. This sorts jobs by total prio, partition, user.
-<div class="highlight"><span class="filename">Pending jobs sorted by priority</span><pre><span></span><code>sprio<span class="w"> </span>-S<span class="w"> </span>-y,p,u<span class="w"> </span><span class="p">|</span><span class="w"> </span>less
-</code></pre></div></p>
+<div class="language-Shell highlight"><span class="filename">Pending jobs sorted by priority</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sprio<span class="w"> </span>-S<span class="w"> </span>-y,p,u<span class="w"> </span><span class="p">|</span><span class="w"> </span>less
+</span></code></pre></div></p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>A better formatted of that command which prints only the factors we are currently using<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> is:</p>
-<div class="highlight"><span class="filename">Pending jobs sorted by priority, well-formatted</span><pre><span></span><code>sprio<span class="w"> </span>-o<span class="w"> </span><span class="s2">"%.15i %9r %.8u %.10Y %.10A %.10F %.10P"</span><span class="w"> </span>-S<span class="w"> </span>-y,p,u
-</code></pre></div>
+<div class="language-Shell highlight"><span class="filename">Pending jobs sorted by priority, well-formatted</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sprio<span class="w"> </span>-o<span class="w"> </span><span class="s2">"%.15i %9r %.8u %.10Y %.10A %.10F %.10P"</span><span class="w"> </span>-S<span class="w"> </span>-y,p,u
+</span></code></pre></div>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -6421,8 +6421,8 @@
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>You inspect fairshare values for ALL users with this command:</p>
-<div class="highlight"><span class="filename">Fairshare values</span><pre><span></span><code>sshare<span class="w"> </span>-a<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-k7nr<span class="w"> </span><span class="p">|</span><span class="w"> </span>less
-</code></pre></div>
+<div class="language-Shell highlight"><span class="filename">Fairshare values</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sshare<span class="w"> </span>-a<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-k7nr<span class="w"> </span><span class="p">|</span><span class="w"> </span>less
+</span></code></pre></div>
 </div>
 <p>You should focus on the values in the right-hand-most column. Heaviest users of the cluster in recent days have values closer to 0.0. People who haven't run any jobs lately will have values closer to 1.0. Jobs submitted by the latter will be given higher fairshare priority values.</p>
 <h3 id="age">Age<a class="headerlink" href="#age" title="Anchor link to this section for reference">&para;</a></h3>

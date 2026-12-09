@@ -6207,9 +6207,9 @@
 <h3 id="file-deletion-and-delayed-change-in-quota">File Deletion and Delayed Change in Quota<a class="headerlink" href="#file-deletion-and-delayed-change-in-quota" title="Anchor link to this section for reference">&para;</a></h3>
 <p>When you delete files you may not see an immediate change in your disk consumption as far as the disk quota system is concerned.</p>
 <p>You can see how much space you are using in your home directory with the commands</p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span>
-du<span class="w"> </span>-sh<span class="w"> </span>.
-</code></pre></div>
+<div class="language-Shell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>du<span class="w"> </span>-sh<span class="w"> </span>.
+</span></code></pre></div>
 <p>We use ZFS snapshots for home directories to make automated backups once an day<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>. These are kept for a period of time<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup> so users and systems administrators can perform restores. See <a href="../backups-restores/">this document</a> for instructions on performing your own restores!!!</p>
 <p>Snapshots work by making a record of your files at an instant in time.  They take zero space at first. As your files change, disk space is consumed to hold the changed material. Snapshot consumption is counted as part of your disk quota.</p>
 <p>Therefore it can take a number of days<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup> for files you have changed in the past but now deleted to stop being counted against your quota.</p>
@@ -6219,9 +6219,9 @@ du<span class="w"> </span>-sh<span class="w"> </span>.
 <p>The /fastscratch file system has a 1TB quota per user.</p>
 <p>We have defined in the standard environment a variable <code>$MYSCRATCH</code> for users to use to access their space. (The actual absolute path to your personal scratch space is <code>/fastscratch/myscratch/$USER</code>)</p>
 <p>There is no reporting system currently available to display fastscratch disk usage and your quota. You can use these commands to view your current usage:</p>
-<p><div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$MYSCRATCH</span>
-du<span class="w"> </span>-sh<span class="w"> </span>.
-</code></pre></div>
+<p><div class="language-Shell highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd</span><span class="w"> </span><span class="nv">$MYSCRATCH</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>du<span class="w"> </span>-sh<span class="w"> </span>.
+</span></code></pre></div>
 For more information on using fastscratch, please see <a href="../fastscratch/">This page</a></p>
 <div class="footnote">
 <hr />

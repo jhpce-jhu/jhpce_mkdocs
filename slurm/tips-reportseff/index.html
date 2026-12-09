@@ -6268,17 +6268,17 @@
 <p><code>seff</code> is a program which looks up accounting data using the <code>sacct</code> command to show some stats for a <strong><em>single</em></strong> <em>completed</em> job.</p>
 <details class="example">
 <summary>Example seff output</summary>
-<div class="highlight"><pre><span></span><code>Job ID: 9709
-Cluster: cms
-User/Group: ttotoj/users
-State: COMPLETED (exit code 0)
-Cores: 1
-CPU Utilized: 00:47:34
-CPU Efficiency: 97.74% of 00:48:40 core-walltime
-Job Wall-clock time: 00:48:40
-Memory Utilized: 67.40 GB
-Memory Efficiency: 22.47% of 300.00 GB
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Job ID: 9709
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Cluster: cms
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>User/Group: ttotoj/users
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>State: COMPLETED (exit code 0)
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Cores: 1
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>CPU Utilized: 00:47:34
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>CPU Efficiency: 97.74% of 00:48:40 core-walltime
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>Job Wall-clock time: 00:48:40
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>Memory Utilized: 67.40 GB
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>Memory Efficiency: 22.47% of 300.00 GB
+</span></code></pre></div>
 </details>
 <h2 id="reportseff-overview"><strong>Reportseff Overview</strong><a class="headerlink" href="#reportseff-overview" title="Anchor link to this section for reference">&para;</a></h2>
 <p><code>Reportseff</code> is a python script which makes displaying job efficiency possible (and easy!) when looking at many jobs, such as: "all of a user's jobs for a time period" or "all of the elements of an array job". The Princeton <a href="https://princetonuniversity.github.io/jobstats/tools/reportseff/">reportseff page</a> describes the big picture well.</p>
@@ -6287,71 +6287,71 @@ Memory Efficiency: 22.47% of 300.00 GB
 <p>Home page for more information: <a href="https://github.com/troycomi/reportseff">https://github.com/troycomi/reportseff</a></p>
 <div class="admonition example">
 <p class="admonition-title">Example reportseff output</p>
-<div class="highlight"><span class="filename">Show my COMPLETED jobs between noon and now, adding 2 fields</span><pre><span></span><code>module load reportseff
-export LESS="-R"
-
-reportseff  --since now-3days --until now -s CD --format +reqcpus,reqmem
-  JobID    State       Elapsed  TimeEff   CPUEff   MemEff   ReqCPUS   ReqMem 
-  12394  COMPLETED    00:44:58   0.2%     92.3%    113.0%     50      1600G
-  12403  COMPLETED    00:45:12   0.2%     91.2%    115.2%     50      1600G
-  12413  COMPLETED    00:00:04   0.0%      ---      0.0%      70      1800G
-  12415  COMPLETED    00:00:03   0.0%      ---      0.0%      70      1800G
-  12416  COMPLETED    00:00:03   0.0%      ---      0.0%      75      1800G
-  12418  COMPLETED    00:03:04   0.0%      1.8%     0.9%      50      1500G
-  12419  COMPLETED    00:03:24   0.0%      ---      0.0%      50      1500G
-  12435  COMPLETED    00:07:03   0.0%     49.1%    46.5%      20       500G
-  12455  COMPLETED    06:22:15   26.5%     9.6%    38.1%       1       50G
-  12464  COMPLETED    00:01:41   0.0%     16.6%     3.2%      15       350G
-  12468  COMPLETED    00:02:56   0.0%     48.1%    54.0%      10       250G
-  12469  COMPLETED    08:39:19   1.8%     96.3%    97.7%      10       400G
-  12503  COMPLETED    06:10:40   1.3%     91.7%    152.1%     10       380G
-  12531  COMPLETED    03:24:26   0.7%     86.8%    159.9%     10       350G
-  12539  COMPLETED    00:37:51   0.1%      5.1%    46.8%      20       100G
-</code></pre></div>
+<div class="language-text highlight"><span class="filename">Show my COMPLETED jobs between noon and now, adding 2 fields</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>module load reportseff
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>export LESS="-R"
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>reportseff  --since now-3days --until now -s CD --format +reqcpus,reqmem
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>  JobID    State       Elapsed  TimeEff   CPUEff   MemEff   ReqCPUS   ReqMem 
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>  12394  COMPLETED    00:44:58   0.2%     92.3%    113.0%     50      1600G
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>  12403  COMPLETED    00:45:12   0.2%     91.2%    115.2%     50      1600G
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>  12413  COMPLETED    00:00:04   0.0%      ---      0.0%      70      1800G
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>  12415  COMPLETED    00:00:03   0.0%      ---      0.0%      70      1800G
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>  12416  COMPLETED    00:00:03   0.0%      ---      0.0%      75      1800G
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>  12418  COMPLETED    00:03:04   0.0%      1.8%     0.9%      50      1500G
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>  12419  COMPLETED    00:03:24   0.0%      ---      0.0%      50      1500G
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>  12435  COMPLETED    00:07:03   0.0%     49.1%    46.5%      20       500G
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>  12455  COMPLETED    06:22:15   26.5%     9.6%    38.1%       1       50G
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>  12464  COMPLETED    00:01:41   0.0%     16.6%     3.2%      15       350G
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>  12468  COMPLETED    00:02:56   0.0%     48.1%    54.0%      10       250G
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>  12469  COMPLETED    08:39:19   1.8%     96.3%    97.7%      10       400G
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>  12503  COMPLETED    06:10:40   1.3%     91.7%    152.1%     10       380G
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>  12531  COMPLETED    03:24:26   0.7%     86.8%    159.9%     10       350G
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>  12539  COMPLETED    00:37:51   0.1%      5.1%    46.8%      20       100G
+</span></code></pre></div>
 </div>
 <details class="example">
 <summary>Second example reportseff output</summary>
-<div class="highlight"><span class="filename">Show my COMPLETED jobs between noon and now, adding a field</span><pre><span></span><code>module load reportseff
-export LESS="-R"
-
-reportseff --since noon --until now -s CD --format +user
-
-    JobID    State         Elapsed  TimeEff   CPUEff   MemEff     User   
-   5011394  COMPLETED      19:16:18   40.1%    99.5%    130.4%    mnagle
-   5013943  COMPLETED      14:27:08   30.1%    99.9%    127.9%    mnagle
-   5016834  COMPLETED      07:48:51   16.3%    98.4%    124.0%    mnagle
-   5024400  COMPLETED      05:54:33   24.6%     8.0%    60.3%    enorton
-   5025014  COMPLETED      04:28:52   18.7%     9.2%     3.4%    jzhang5
-   5025583  COMPLETED      03:57:29   16.5%    89.4%    26.1%      sli1
-   5025584  COMPLETED      04:11:32   17.5%    89.1%    26.9%      sli1
-   5025586  COMPLETED      03:55:38   16.4%    82.8%    26.4%      sli1
-</code></pre></div>
+<div class="language-text highlight"><span class="filename">Show my COMPLETED jobs between noon and now, adding a field</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>module load reportseff
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>export LESS="-R"
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>reportseff --since noon --until now -s CD --format +user
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    JobID    State         Elapsed  TimeEff   CPUEff   MemEff     User   
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>   5011394  COMPLETED      19:16:18   40.1%    99.5%    130.4%    mnagle
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>   5013943  COMPLETED      14:27:08   30.1%    99.9%    127.9%    mnagle
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>   5016834  COMPLETED      07:48:51   16.3%    98.4%    124.0%    mnagle
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>   5024400  COMPLETED      05:54:33   24.6%     8.0%    60.3%    enorton
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>   5025014  COMPLETED      04:28:52   18.7%     9.2%     3.4%    jzhang5
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>   5025583  COMPLETED      03:57:29   16.5%    89.4%    26.1%      sli1
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>   5025584  COMPLETED      04:11:32   17.5%    89.1%    26.9%      sli1
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>   5025586  COMPLETED      03:55:38   16.4%    82.8%    26.4%      sli1
+</span></code></pre></div>
 </details>
 <div class="admonition info">
 <p class="admonition-title">There are two ways to use reportseff:</p>
 <details class="note">
 <summary>As a module:</summary>
-<div class="highlight"><pre><span></span><code>module load reportseff
-export LESS="-R"  # to provide colorized output
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>module load reportseff
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>export LESS="-R"  # to provide colorized output
+</span></code></pre></div>
 </details>
 <details class="note">
 <summary>As a bash function:</summary>
-<div class="highlight"><pre><span></span><code>Define an alias on the command line or in your .bashrc
-
-rs() { export LESS="-R";export PYTHONPATH=/jhpce/shared/jhpce/core/reportseff/2.3.2/;export PATH=/jhpce/shared/jhpce/core/reportseff/2.3.2/bin:$PATH; reportseff "$@"; }
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Define an alias on the command line or in your .bashrc
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>rs() { export LESS="-R";export PYTHONPATH=/jhpce/shared/jhpce/core/reportseff/2.3.2/;export PATH=/jhpce/shared/jhpce/core/reportseff/2.3.2/bin:$PATH; reportseff "$@"; }
+</span></code></pre></div>
 </details>
 </div>
 <div class="admonition examples">
 <p class="admonition-title">Examples</p>
-<div class="highlight"><span class="filename">Show my COMPLETED jobs between noon and now</span><pre><span></span><code>module<span class="w"> </span>load<span class="w"> </span>reportseff
-<span class="nb">export</span><span class="w"> </span><span class="nv">LESS</span><span class="o">=</span><span class="s2">"-R"</span>
-reportseff<span class="w"> </span>--since<span class="w"> </span>noon<span class="w"> </span>--until<span class="w"> </span>now<span class="w"> </span>-s<span class="w"> </span>CD<span class="w"> </span>-u<span class="w"> </span><span class="nv">$USER</span>
-reportseff<span class="w"> </span>--since<span class="w"> </span>noon<span class="w"> </span>--until<span class="w"> </span>now<span class="w"> </span>-s<span class="w"> </span>CD<span class="w"> </span>-u<span class="w"> </span><span class="nv">$USER</span><span class="w"> </span>--format<span class="w"> </span><span class="s2">"user,jobid,state,nodelist,start,end,cpueff,memeff"</span>
-
-reportseff<span class="w"> </span>--since<span class="w"> </span>noon<span class="w"> </span>--until<span class="w"> </span>now<span class="w"> </span>-s<span class="w"> </span>CD<span class="w"> </span>-u<span class="w"> </span><span class="nv">$USER</span><span class="w"> </span>--format<span class="w"> </span><span class="s2">"+user,nodelist,start,end,cpueff,memeff"</span>
-</code></pre></div>
+<div class="language-Shell highlight"><span class="filename">Show my COMPLETED jobs between noon and now</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>module<span class="w"> </span>load<span class="w"> </span>reportseff
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">LESS</span><span class="o">=</span><span class="s2">"-R"</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>reportseff<span class="w"> </span>--since<span class="w"> </span>noon<span class="w"> </span>--until<span class="w"> </span>now<span class="w"> </span>-s<span class="w"> </span>CD<span class="w"> </span>-u<span class="w"> </span><span class="nv">$USER</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>reportseff<span class="w"> </span>--since<span class="w"> </span>noon<span class="w"> </span>--until<span class="w"> </span>now<span class="w"> </span>-s<span class="w"> </span>CD<span class="w"> </span>-u<span class="w"> </span><span class="nv">$USER</span><span class="w"> </span>--format<span class="w"> </span><span class="s2">"user,jobid,state,nodelist,start,end,cpueff,memeff"</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>reportseff<span class="w"> </span>--since<span class="w"> </span>noon<span class="w"> </span>--until<span class="w"> </span>now<span class="w"> </span>-s<span class="w"> </span>CD<span class="w"> </span>-u<span class="w"> </span><span class="nv">$USER</span><span class="w"> </span>--format<span class="w"> </span><span class="s2">"+user,nodelist,start,end,cpueff,memeff"</span>
+</span></code></pre></div>
 </div>
 <p>you can define environment variables as you do with sacct to change your formatting. See <a href="../tips-sacct/#using-environment-variables">here</a></p>
 <div class="admonition caution">
@@ -6360,73 +6360,73 @@ reportseff<span class="w"> </span>--since<span class="w"> </span>noon<span class
 </div>
 <details class="example">
 <summary>Reportseff arguments, click for complete list</summary>
-<div class="highlight"><pre><span></span><code>login31:~% reportseff --help
-Usage: reportseff [OPTIONS] [JOBS]...
-
-Main entry point for reportseff.
-
-Options:
-  --modified-sort                 If set, will sort outputs by modified time
-                              of files
-  --color / --no-color            Force color output. No color will use click
-                              defaults
-  --format TEXT                   Comma-separated list of columns to include.
-                              Options are any valid sacct input along with
-                              CPUEff, MemEff, Energy, and TimeEff.  In
-                              systems with jobstat caching, GPU usage can
-                              be added with GPUEff, GPUMem or GPU (for
-                              both). A width and alignment may optionally
-                              be provided after "%", e.g. JobID%&gt;15 aligns
-                              job id right with max width of 15
-                              characters. Generally
-                              NAME[[%:][ALIGNMENT][WIDTH[e$]?]]. When an
-                              `e` or `$` is present after a width
-                              argument, the output will be truncated to
-                              the right.Prefix with a + to add to the
-                              defaults. A single format token will
-                              suppress the header line. Wrap in quotes to
-                              pass a string literal, otherwise alignment
-                              may be misinterpreted.
-  --slurm-format TEXT             Filename pattern passed to sbatch.  By
-                              default, will handle patterns like
-                              slurm_%j.out, %x_%j, or slurm_%A_%a.  In
-                              particular, the jobid is expected to start
-                              with '_'.  Setting this to the same entry as
-                              used in sbatch will allow parsing slurm
-                              outputs like `1234.out`.  Array jobs must
-                              have %A_%a to properly interface with sacct.
-  --debug                         Print raw db query to stderr
-  -u, --user TEXT                 Ignore jobs, return all jobs in last week
-                              from user
-  --partition TEXT                Only include jobs with the specified
-                              partition
-  --extra-args TEXT               Extra arguments to forward to sacct
-  -s, --state TEXT                Only include jobs with the specified states
-  -S, --not-state TEXT            Include jobs without the specified states
-  --since TEXT                    Only include jobs after this time. Can be
-                              valid sacct or as a comma separated list of
-                              time deltas, e.g. d=2,h=1 means 2 days, 1
-                              hour before current time. Weeks, days,
-                              hours, and minutes can use case-insensitive
-                              abbreviations. Minutes is the minimum
-                              resolution, while weeks is the coarsest.
-  --until TEXT                    Only include jobs before this time. Can be
-                              valid sacct or as a comma separated list of
-                              time deltas, e.g. d=2,h=1 means 2 days, 1
-                              hour before current time. Weeks, days,
-                              hours, and minutes can use case-insensitive
-                              abbreviations. Minutes is the minimum
-                              resolution, while weeks is the coarsest.
-  -n, --node / -N, --no-node      Report node-level statistics. Adds `jobid`
-                              to format for proper display.
-  -g, --node-and-gpu / -G, --no-node-gpu
-                              Report each GPU for each node. Sets `node`
-                              and adds `GPU` to format automatically.
-  -p, --parsable                  Output will be '|' delmited without a '|' at
-                              the end.
-  --version                       Show the version and exit.
-  --help                          Show this message and exit.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>login31:~% reportseff --help
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>Usage: reportseff [OPTIONS] [JOBS]...
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>Main entry point for reportseff.
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>Options:
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>  --modified-sort                 If set, will sort outputs by modified time
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>                              of files
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>  --color / --no-color            Force color output. No color will use click
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>                              defaults
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>  --format TEXT                   Comma-separated list of columns to include.
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>                              Options are any valid sacct input along with
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>                              CPUEff, MemEff, Energy, and TimeEff.  In
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>                              systems with jobstat caching, GPU usage can
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>                              be added with GPUEff, GPUMem or GPU (for
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>                              both). A width and alignment may optionally
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>                              be provided after "%", e.g. JobID%&gt;15 aligns
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>                              job id right with max width of 15
+</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>                              characters. Generally
+</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>                              NAME[[%:][ALIGNMENT][WIDTH[e$]?]]. When an
+</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>                              `e` or `$` is present after a width
+</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>                              argument, the output will be truncated to
+</span><span id="__span-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>                              the right.Prefix with a + to add to the
+</span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>                              defaults. A single format token will
+</span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>                              suppress the header line. Wrap in quotes to
+</span><span id="__span-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>                              pass a string literal, otherwise alignment
+</span><span id="__span-6-27"><a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>                              may be misinterpreted.
+</span><span id="__span-6-28"><a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a>  --slurm-format TEXT             Filename pattern passed to sbatch.  By
+</span><span id="__span-6-29"><a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a>                              default, will handle patterns like
+</span><span id="__span-6-30"><a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a>                              slurm_%j.out, %x_%j, or slurm_%A_%a.  In
+</span><span id="__span-6-31"><a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a>                              particular, the jobid is expected to start
+</span><span id="__span-6-32"><a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a>                              with '_'.  Setting this to the same entry as
+</span><span id="__span-6-33"><a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a>                              used in sbatch will allow parsing slurm
+</span><span id="__span-6-34"><a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a>                              outputs like `1234.out`.  Array jobs must
+</span><span id="__span-6-35"><a id="__codelineno-6-35" name="__codelineno-6-35" href="#__codelineno-6-35"></a>                              have %A_%a to properly interface with sacct.
+</span><span id="__span-6-36"><a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a>  --debug                         Print raw db query to stderr
+</span><span id="__span-6-37"><a id="__codelineno-6-37" name="__codelineno-6-37" href="#__codelineno-6-37"></a>  -u, --user TEXT                 Ignore jobs, return all jobs in last week
+</span><span id="__span-6-38"><a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a>                              from user
+</span><span id="__span-6-39"><a id="__codelineno-6-39" name="__codelineno-6-39" href="#__codelineno-6-39"></a>  --partition TEXT                Only include jobs with the specified
+</span><span id="__span-6-40"><a id="__codelineno-6-40" name="__codelineno-6-40" href="#__codelineno-6-40"></a>                              partition
+</span><span id="__span-6-41"><a id="__codelineno-6-41" name="__codelineno-6-41" href="#__codelineno-6-41"></a>  --extra-args TEXT               Extra arguments to forward to sacct
+</span><span id="__span-6-42"><a id="__codelineno-6-42" name="__codelineno-6-42" href="#__codelineno-6-42"></a>  -s, --state TEXT                Only include jobs with the specified states
+</span><span id="__span-6-43"><a id="__codelineno-6-43" name="__codelineno-6-43" href="#__codelineno-6-43"></a>  -S, --not-state TEXT            Include jobs without the specified states
+</span><span id="__span-6-44"><a id="__codelineno-6-44" name="__codelineno-6-44" href="#__codelineno-6-44"></a>  --since TEXT                    Only include jobs after this time. Can be
+</span><span id="__span-6-45"><a id="__codelineno-6-45" name="__codelineno-6-45" href="#__codelineno-6-45"></a>                              valid sacct or as a comma separated list of
+</span><span id="__span-6-46"><a id="__codelineno-6-46" name="__codelineno-6-46" href="#__codelineno-6-46"></a>                              time deltas, e.g. d=2,h=1 means 2 days, 1
+</span><span id="__span-6-47"><a id="__codelineno-6-47" name="__codelineno-6-47" href="#__codelineno-6-47"></a>                              hour before current time. Weeks, days,
+</span><span id="__span-6-48"><a id="__codelineno-6-48" name="__codelineno-6-48" href="#__codelineno-6-48"></a>                              hours, and minutes can use case-insensitive
+</span><span id="__span-6-49"><a id="__codelineno-6-49" name="__codelineno-6-49" href="#__codelineno-6-49"></a>                              abbreviations. Minutes is the minimum
+</span><span id="__span-6-50"><a id="__codelineno-6-50" name="__codelineno-6-50" href="#__codelineno-6-50"></a>                              resolution, while weeks is the coarsest.
+</span><span id="__span-6-51"><a id="__codelineno-6-51" name="__codelineno-6-51" href="#__codelineno-6-51"></a>  --until TEXT                    Only include jobs before this time. Can be
+</span><span id="__span-6-52"><a id="__codelineno-6-52" name="__codelineno-6-52" href="#__codelineno-6-52"></a>                              valid sacct or as a comma separated list of
+</span><span id="__span-6-53"><a id="__codelineno-6-53" name="__codelineno-6-53" href="#__codelineno-6-53"></a>                              time deltas, e.g. d=2,h=1 means 2 days, 1
+</span><span id="__span-6-54"><a id="__codelineno-6-54" name="__codelineno-6-54" href="#__codelineno-6-54"></a>                              hour before current time. Weeks, days,
+</span><span id="__span-6-55"><a id="__codelineno-6-55" name="__codelineno-6-55" href="#__codelineno-6-55"></a>                              hours, and minutes can use case-insensitive
+</span><span id="__span-6-56"><a id="__codelineno-6-56" name="__codelineno-6-56" href="#__codelineno-6-56"></a>                              abbreviations. Minutes is the minimum
+</span><span id="__span-6-57"><a id="__codelineno-6-57" name="__codelineno-6-57" href="#__codelineno-6-57"></a>                              resolution, while weeks is the coarsest.
+</span><span id="__span-6-58"><a id="__codelineno-6-58" name="__codelineno-6-58" href="#__codelineno-6-58"></a>  -n, --node / -N, --no-node      Report node-level statistics. Adds `jobid`
+</span><span id="__span-6-59"><a id="__codelineno-6-59" name="__codelineno-6-59" href="#__codelineno-6-59"></a>                              to format for proper display.
+</span><span id="__span-6-60"><a id="__codelineno-6-60" name="__codelineno-6-60" href="#__codelineno-6-60"></a>  -g, --node-and-gpu / -G, --no-node-gpu
+</span><span id="__span-6-61"><a id="__codelineno-6-61" name="__codelineno-6-61" href="#__codelineno-6-61"></a>                              Report each GPU for each node. Sets `node`
+</span><span id="__span-6-62"><a id="__codelineno-6-62" name="__codelineno-6-62" href="#__codelineno-6-62"></a>                              and adds `GPU` to format automatically.
+</span><span id="__span-6-63"><a id="__codelineno-6-63" name="__codelineno-6-63" href="#__codelineno-6-63"></a>  -p, --parsable                  Output will be '|' delmited without a '|' at
+</span><span id="__span-6-64"><a id="__codelineno-6-64" name="__codelineno-6-64" href="#__codelineno-6-64"></a>                              the end.
+</span><span id="__span-6-65"><a id="__codelineno-6-65" name="__codelineno-6-65" href="#__codelineno-6-65"></a>  --version                       Show the version and exit.
+</span><span id="__span-6-66"><a id="__codelineno-6-66" name="__codelineno-6-66" href="#__codelineno-6-66"></a>  --help                          Show this message and exit.
+</span></code></pre></div>
 </details>
 <p><a href="https://slurm.schedmd.com/archive/slurm-22.05.9/sacct.html">sacct</a> is a command used to display information about jobs. It has a number of subtleties, such as the time window reported on and the formatting of output. We hope that this page will help you get the information you need.</p>
 <p><code>sacct</code> can be used to investigate jobs' resource usage, nodes used, and exit codes. It can point to important information, such as jobs dying on a particular node but working on other nodes<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>.</p>

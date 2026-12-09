@@ -6067,48 +6067,48 @@ helpfulness can overreach boundaries and affect other users.</p>
 <li>Once you have a key, you can enter it when prompted after you first run "codex", or add it into the file ~/.codex/auth.json</li>
 <li>To running codex, you will need to srun into a compute node, load the "node" module, and run the "codex" command.
 .
-<div class="highlight"><pre><span></span><code><span class="gp">[user1@jhpce01 ~]$ </span>srun<span class="w"> </span>--pty<span class="w"> </span>--x11<span class="w"> </span>bash
-<span class="gp">[user1@compute-120 ~]$ </span>module<span class="w"> </span>load<span class="w"> </span>node
-<span class="gp">[user1@compute-120 ~]$ </span>codex
-<span class="go">╭─────────────────────────────────────────────────╮</span>
-<span class="go">│ &gt;_ OpenAI Codex (v0.63.0)                       │</span>
-<span class="go">│                                                 │</span>
-<span class="go">│ model:     gpt-5.1-codex low   /model to change │</span>
-<span class="go">│ directory: ~                                    │</span>
-<span class="go">╰─────────────────────────────────────────────────╯</span>
-
-<span class="go">  To get started, describe a task or try one of these commands:</span>
-
-<span class="go">  /init - create an AGENTS.md file with instructions for Codex</span>
-<span class="go">  /status - show current session configuration</span>
-<span class="go">  /approvals - choose what Codex can do without approval</span>
-<span class="go">  /model - choose what model and reasoning effort to use</span>
-<span class="go">  /review - review any changes and find issues</span>
-
-
-<span class="go">› </span>
-</code></pre></div></li>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">[user1@jhpce01 ~]$ </span>srun<span class="w"> </span>--pty<span class="w"> </span>--x11<span class="w"> </span>bash
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">[user1@compute-120 ~]$ </span>module<span class="w"> </span>load<span class="w"> </span>node
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">[user1@compute-120 ~]$ </span>codex
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="go">╭─────────────────────────────────────────────────╮</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="go">│ &gt;_ OpenAI Codex (v0.63.0)                       │</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="go">│                                                 │</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="go">│ model:     gpt-5.1-codex low   /model to change │</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="go">│ directory: ~                                    │</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="go">╰─────────────────────────────────────────────────╯</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="go">  To get started, describe a task or try one of these commands:</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="go">  /init - create an AGENTS.md file with instructions for Codex</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="go">  /status - show current session configuration</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="go">  /approvals - choose what Codex can do without approval</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="go">  /model - choose what model and reasoning effort to use</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="go">  /review - review any changes and find issues</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="go">› </span>
+</span></code></pre></div></li>
 </ul>
 <p>Below is an example of using codex to create a program and submit it as a job on the JHPCE cluster.</p>
 <h2 id="1-create-the-python-program">1. Create the Python Program<a class="headerlink" href="#1-create-the-python-program" title="Anchor link to this section for reference">&para;</a></h2>
 <p><strong>User Prompt:</strong> “please write a python program called count.py that will print the numbers from 1 to 10.”<br />
 <strong>Codex Response:</strong> Generated <code>count.py</code> containing:</p>
-<div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">number</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">number</span><span class="p">)</span>
-</code></pre></div>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">for</span> <span class="n">number</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">number</span><span class="p">)</span>
+</span></code></pre></div>
 <p><em>Explanation:</em> Codex wrote a simple loop that prints integers 1 through 10 and stored it at <code>/users/user1/count.py</code>.</p>
 <h2 id="2-submit-the-program-as-a-slurm-job">2. Submit the Program as a Slurm Job<a class="headerlink" href="#2-submit-the-program-as-a-slurm-job" title="Anchor link to this section for reference">&para;</a></h2>
 <p><strong>User Prompt:</strong> “please run count.py as a slurm job on the cluster.”<br />
 <strong>Codex Response:</strong> After confirming permission to run <code>sbatch</code>, Codex submitted:</p>
-<div class="highlight"><pre><span></span><code>sbatch<span class="w"> </span>--wrap<span class="w"> </span><span class="s2">"python /users/user1/count.py"</span>
-</code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sbatch<span class="w"> </span>--wrap<span class="w"> </span><span class="s2">"python /users/user1/count.py"</span>
+</span></code></pre></div>
 <p><em>Output:</em> <code>Submitted batch job 29465151</code><br />
 <em>Explanation:</em> The <code>--wrap</code> flag lets us wrap a short command line without writing a separate Slurm script.</p>
 <h2 id="3-monitor-the-job">3. Monitor the Job<a class="headerlink" href="#3-monitor-the-job" title="Anchor link to this section for reference">&para;</a></h2>
 <p><strong>User Prompt:</strong> “please monitor this jobs.”<br />
 <strong>Codex Commands:</strong></p>
-<div class="highlight"><pre><span></span><code>squeue<span class="w"> </span>-j<span class="w"> </span><span class="m">29465151</span>
-</code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>squeue<span class="w"> </span>-j<span class="w"> </span><span class="m">29465151</span>
+</span></code></pre></div>
 <ul>
 <li>First check: job pending (<code>PD</code>) in the shared partition.  </li>
 <li>Second check: job completed (<code>CG</code>) on node <code>compute-119</code>.</li>
@@ -6117,20 +6117,20 @@ helpfulness can overreach boundaries and affect other users.</p>
 <h2 id="4-retrieve-the-output">4. Retrieve the Output<a class="headerlink" href="#4-retrieve-the-output" title="Anchor link to this section for reference">&para;</a></h2>
 <p><strong>User Prompt:</strong> “please show the results from running this job.”<br />
 <strong>Codex Command:</strong></p>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>slurm-29465151.out
-</code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>cat<span class="w"> </span>slurm-29465151.out
+</span></code></pre></div>
 <p><em>Output:</em>
-<div class="highlight"><pre><span></span><code>1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-</code></pre></div></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>1
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>2
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>3
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>4
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>5
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>6
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>7
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>8
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>9
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>10
+</span></code></pre></div></p>
 <p><em>Explanation:</em> Slurm wrote the Python program’s stdout to the default <code>slurm-29465151.out</code> file, confirming the script executed correctly.</p>
 
 

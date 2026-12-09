@@ -6402,24 +6402,24 @@ man pages will discuss how they treat symlinks.)</p>
 <p>You create a symlink like this:</p>
 <p><code>ln –s realfile newname</code></p>
 <p>The resulting files when listed with <code>ls –l</code>:</p>
-<div class="highlight"><pre><span></span><code>lrwxr-xr-x<span class="w">  </span><span class="m">1</span><span class="w"> </span>tunison<span class="w">  </span>wheel<span class="w">  </span><span class="m">8</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">11</span><span class="w"> </span><span class="m">10</span>:12<span class="w"> </span>newname@<span class="w"> </span>-&gt;<span class="w"> </span>realfile
--rw-r--r--<span class="w">  </span><span class="m">1</span><span class="w"> </span>tunison<span class="w">  </span>wheel<span class="w">  </span><span class="m">1386</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">11</span><span class="w"> </span><span class="m">10</span>:11<span class="w"> </span>realfile
-</code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>lrwxr-xr-x<span class="w">  </span><span class="m">1</span><span class="w"> </span>tunison<span class="w">  </span>wheel<span class="w">  </span><span class="m">8</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">11</span><span class="w"> </span><span class="m">10</span>:12<span class="w"> </span>newname@<span class="w"> </span>-&gt;<span class="w"> </span>realfile
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>-rw-r--r--<span class="w">  </span><span class="m">1</span><span class="w"> </span>tunison<span class="w">  </span>wheel<span class="w">  </span><span class="m">1386</span><span class="w"> </span>Jan<span class="w"> </span><span class="m">11</span><span class="w"> </span><span class="m">10</span>:11<span class="w"> </span>realfile
+</span></code></pre></div>
 <p>So a way to make use of symlinks is to create a directory of them, and refer to
 those when doing things like changing directories. I use the following scheme
 myself. You can name your directory whatever you want, such as "redir" or “redirect”
 instead of the shorter ”r” shown here.</p>
-<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>~/r
-<span class="nb">cd</span><span class="w"> </span>~/r
-ln<span class="w"> </span>–s<span class="w"> </span>/cms01/data/puf-free/VERICRED/2019<span class="w"> </span>v2019
-ln<span class="w"> </span>–s<span class="w"> </span>/transfer/in/c-myjhed-98765<span class="w"> </span>incoming
-ln<span class="w"> </span>–s<span class="w"> </span>~/mycode/thatlanguage/src/analyze-cancer<span class="w"> </span>mynobelprize
-ln<span class="w"> </span>–s<span class="w"> </span>~/notes/2026/fall-semester/september-worklog.txt<span class="w"> </span>worklog.txt
-</code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mkdir<span class="w"> </span>~/r
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">cd</span><span class="w"> </span>~/r
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ln<span class="w"> </span>–s<span class="w"> </span>/cms01/data/puf-free/VERICRED/2019<span class="w"> </span>v2019
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>ln<span class="w"> </span>–s<span class="w"> </span>/transfer/in/c-myjhed-98765<span class="w"> </span>incoming
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>ln<span class="w"> </span>–s<span class="w"> </span>~/mycode/thatlanguage/src/analyze-cancer<span class="w"> </span>mynobelprize
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>ln<span class="w"> </span>–s<span class="w"> </span>~/notes/2026/fall-semester/september-worklog.txt<span class="w"> </span>worklog.txt
+</span></code></pre></div>
 <p>Now you can use these names in your commands instead of the longer real directory names:
-<div class="highlight"><pre><span></span><code>cd ~/r/v2019
-vi ~/r/worklog.txt
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>cd ~/r/v2019
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>vi ~/r/worklog.txt
+</span></code></pre></div>
 And, when October 2026 rolls around, you can delete the symlink
 <code>~/r/worklog.txt</code> and point it at the new file (because in this example you're trying to keep
 your lab notes in single month increments).</p>
@@ -6440,37 +6440,37 @@ your lab notes in single month increments).</p>
 <details class="tip">
 <summary>Create aliases for an even sweeter experience</summary>
 <p>The <code>-v</code> option to dirs is so handy for figuring out what number to use with <code>pushd</code> that you may want to make that the default by adding an alias to your <code>$HOME/.bashrc file</code>. The author uses these aliases to make using these commands even better:</p>
-<div class="highlight"><pre><span></span><code>alias dirs='dirs -v'
-alias pu='pushd'
-alias po='popd'
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>alias dirs='dirs -v'
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>alias pu='pushd'
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>alias po='popd'
+</span></code></pre></div>
 </details>
 <h3 id="create-a-default-directory-stack">Create a default directory stack<a class="headerlink" href="#create-a-default-directory-stack" title="Anchor link to this section for reference">&para;</a></h3>
 <p>You can create a stack ahead of time using the –n option to pushd. That option adds the directory to the stack but does not change to it.</p>
 <p>So if you used the nano text editor to add this to your .bashrc file, it would create a set of directories you can pushd between every time you log in!!!</p>
 <p>Set up directory stack. <strong>Note that they appear in stack in reverse order than listed here!!!</strong></p>
 <p><code>dirs -v</code> will show their order (and index number)</p>
-<div class="highlight"><pre><span></span><code>for i in /cms01/data /cms01/outgoing /users/55548 /cms01/incoming; do pushd -n $i 1&gt;/dev/null;done
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>for i in /cms01/data /cms01/outgoing /users/55548 /cms01/incoming; do pushd -n $i 1&gt;/dev/null;done
+</span></code></pre></div>
 <p>Here we use that technique after adding it to our .bashrc file:</p>
-<div class="highlight"><pre><span></span><code><span class="o">[</span>~<span class="o">]</span>$<span class="w"> </span><span class="nb">source</span><span class="w"> </span>.bashrc
-
-<span class="o">[</span>~<span class="o">]</span>$<span class="w"> </span><span class="nb">dirs</span>
-~<span class="w"> </span>/cms01/incoming<span class="w"> </span>/users/55548<span class="w"> </span>/cms01/outgoing<span class="w"> </span>/cms01/data
-
-<span class="o">[</span>~<span class="o">]</span>$<span class="w"> </span><span class="nb">pushd</span><span class="w"> </span>+2
-/users/55548<span class="w"> </span>/cms01/outgoing<span class="w"> </span>/cms01/data<span class="w"> </span>~<span class="w"> </span>/cms01/incoming
-
-<span class="o">[</span><span class="m">55548</span><span class="o">]</span>$<span class="w"> </span><span class="nb">pwd</span>
-/users/55548
-
-<span class="o">[</span><span class="m">55548</span><span class="o">]</span>$<span class="w"> </span><span class="nb">dirs</span><span class="w"> </span>-v
-<span class="w"> </span><span class="m">0</span><span class="w">  </span>/users/55548
-<span class="w"> </span><span class="m">1</span><span class="w">  </span>/cms01/outgoing
-<span class="w"> </span><span class="m">2</span><span class="w">  </span>/cms01/data
-<span class="w"> </span><span class="m">3</span><span class="w">  </span>~
-<span class="w"> </span><span class="m">4</span><span class="w">  </span>/cms01/incoming
-</code></pre></div>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="o">[</span>~<span class="o">]</span>$<span class="w"> </span><span class="nb">source</span><span class="w"> </span>.bashrc
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="o">[</span>~<span class="o">]</span>$<span class="w"> </span><span class="nb">dirs</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>~<span class="w"> </span>/cms01/incoming<span class="w"> </span>/users/55548<span class="w"> </span>/cms01/outgoing<span class="w"> </span>/cms01/data
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="o">[</span>~<span class="o">]</span>$<span class="w"> </span><span class="nb">pushd</span><span class="w"> </span>+2
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>/users/55548<span class="w"> </span>/cms01/outgoing<span class="w"> </span>/cms01/data<span class="w"> </span>~<span class="w"> </span>/cms01/incoming
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="o">[</span><span class="m">55548</span><span class="o">]</span>$<span class="w"> </span><span class="nb">pwd</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>/users/55548
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="o">[</span><span class="m">55548</span><span class="o">]</span>$<span class="w"> </span><span class="nb">dirs</span><span class="w"> </span>-v
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w"> </span><span class="m">0</span><span class="w">  </span>/users/55548
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w"> </span><span class="m">1</span><span class="w">  </span>/cms01/outgoing
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w"> </span><span class="m">2</span><span class="w">  </span>/cms01/data
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w"> </span><span class="m">3</span><span class="w">  </span>~
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w"> </span><span class="m">4</span><span class="w">  </span>/cms01/incoming
+</span></code></pre></div>
 
 
 

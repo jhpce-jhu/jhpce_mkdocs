@@ -6076,99 +6076,99 @@
 <li><a href="../rsync/">Main rsync page</a></li>
 <li>A visual <a href="../rsync-itemize-table/">key to itemized output</a></li>
 </ol>
-<div class="highlight"><pre><span></span><code>The  "%i"  escape  has a cryptic output that is 11 letters long.
-The general format is like the string YXcstpoguax,  where  Y  is
-replaced  by the type of update being done, X is replaced by the
-file-type, and the other letters represent attributes  that  may
-be output if they are being modified.
-
-The update types that replace the Y are as follows:
-
-o      A  &lt; means that a file is being transferred to the remote
-       host (sent).
-
-o      A &gt; means that a file is being transferred to  the  local
-       host (received).
-
-o      A  c  means that a local change/creation is occurring for
-       the item (such as the creation  of  a  directory  or  the
-       changing of a symlink, etc.).
-
-o      A  h  means  that the item is a hard link to another item
-       (requires --hard-links).
-
-o      A . means that the item is not being updated  (though  it
-       might have attributes that are being modified).
-
-o      A  * means that the rest of the itemized-output area con‐
-       tains a message (e.g. "deleting").
-
-The file-types that replace the X are: f for a file, a d  for  a
-directory,  an  L for a symlink, a D for a device, and a S for a
-special file (e.g. named sockets and fifos).
-
-The other letters in the string indicate if some  attributes  of
-the file have changed, as follows:
-
-o      "." - the attribute is unchanged.
-
-o      "+" - the file is newly created.
-
-o      " "  - all the attributes are unchanged (all dots turn to
-       spaces).
-
-o      "?" - the change is unknown (when  the  remote  rsync  is
-       old).
-
-o      A letter indicates an attribute is being updated.
-
-The attribute that is associated with each letter is as follows:
-
-o      A  c  means  either  that  a regular file has a different
-       checksum (requires --checksum) or that a symlink, device,
-       or  special  file  has a changed value.  Note that if you
-       are sending files to an rsync prior to 3.0.1, this change
-       flag  will be present only for checksum-differing regular
-       files.
-
-o      A s means the size of a regular  file  is  different  and
-       will be updated by the file transfer.
-
-o      A t means the modification time is different and is being
-       updated to the sender's value (requires --times).  An al‐
-       ternate  value of T means that the modification time will
-       be set  to  the  transfer  time,  which  happens  when  a
-       file/symlink/device is updated without --times and when a
-       symlink is changed and the receiver can't set  its  time.
-       (Note:  when  using  an rsync 3.0.0 client, you might see
-       the s flag combined with t instead of the proper  T  flag
-       for this time-setting failure.)
-
-o      A p means the permissions are different and are being up‐
-       dated to the sender's value (requires --perms).
-
-o      An o means the owner is different and is being updated to
-       the sender's value (requires --owner and super-user priv‐
-       ileges).
-
-o      A g means the group is different and is being updated  to
-       the sender's value (requires --group and the authority to
-       set the group).
-
-o      A u|n|b indicates the following information: u  means the
-       access  (use)  time  is different and is being updated to
-       the sender's value (requires --atimes); n means the  cre‐
-       ate  time  (newness) is different and is being updated to
-       the sender's value (requires  --crtimes);  b  means  that
-       both the access and create times are being updated.
-
-o      The a means that the ACL information is being changed.
-
-o      The  x  means  that the extended attribute information is
-       being changed.
-
-One other output is possible: when deleting files, the "%i" will output  the  string  "*deleting" for each item that is being removed (assuming that you are talking to a  recent  enough  rsync that  it  logs deletions instead of outputting them as a verbose message).
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>The  "%i"  escape  has a cryptic output that is 11 letters long.
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>The general format is like the string YXcstpoguax,  where  Y  is
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>replaced  by the type of update being done, X is replaced by the
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>file-type, and the other letters represent attributes  that  may
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>be output if they are being modified.
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>The update types that replace the Y are as follows:
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>o      A  &lt; means that a file is being transferred to the remote
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>       host (sent).
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>o      A &gt; means that a file is being transferred to  the  local
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>       host (received).
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>o      A  c  means that a local change/creation is occurring for
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>       the item (such as the creation  of  a  directory  or  the
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>       changing of a symlink, etc.).
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>o      A  h  means  that the item is a hard link to another item
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>       (requires --hard-links).
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>o      A . means that the item is not being updated  (though  it
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>       might have attributes that are being modified).
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>o      A  * means that the rest of the itemized-output area con‐
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>       tains a message (e.g. "deleting").
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>The file-types that replace the X are: f for a file, a d  for  a
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>directory,  an  L for a symlink, a D for a device, and a S for a
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>special file (e.g. named sockets and fifos).
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>The other letters in the string indicate if some  attributes  of
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>the file have changed, as follows:
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>o      "." - the attribute is unchanged.
+</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>
+</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>o      "+" - the file is newly created.
+</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>
+</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>o      " "  - all the attributes are unchanged (all dots turn to
+</span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>       spaces).
+</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>
+</span><span id="__span-0-42"><a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>o      "?" - the change is unknown (when  the  remote  rsync  is
+</span><span id="__span-0-43"><a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>       old).
+</span><span id="__span-0-44"><a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>
+</span><span id="__span-0-45"><a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>o      A letter indicates an attribute is being updated.
+</span><span id="__span-0-46"><a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>
+</span><span id="__span-0-47"><a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>The attribute that is associated with each letter is as follows:
+</span><span id="__span-0-48"><a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>
+</span><span id="__span-0-49"><a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>o      A  c  means  either  that  a regular file has a different
+</span><span id="__span-0-50"><a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a>       checksum (requires --checksum) or that a symlink, device,
+</span><span id="__span-0-51"><a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a>       or  special  file  has a changed value.  Note that if you
+</span><span id="__span-0-52"><a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a>       are sending files to an rsync prior to 3.0.1, this change
+</span><span id="__span-0-53"><a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a>       flag  will be present only for checksum-differing regular
+</span><span id="__span-0-54"><a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a>       files.
+</span><span id="__span-0-55"><a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a>
+</span><span id="__span-0-56"><a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a>o      A s means the size of a regular  file  is  different  and
+</span><span id="__span-0-57"><a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a>       will be updated by the file transfer.
+</span><span id="__span-0-58"><a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a>
+</span><span id="__span-0-59"><a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a>o      A t means the modification time is different and is being
+</span><span id="__span-0-60"><a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a>       updated to the sender's value (requires --times).  An al‐
+</span><span id="__span-0-61"><a id="__codelineno-0-61" name="__codelineno-0-61" href="#__codelineno-0-61"></a>       ternate  value of T means that the modification time will
+</span><span id="__span-0-62"><a id="__codelineno-0-62" name="__codelineno-0-62" href="#__codelineno-0-62"></a>       be set  to  the  transfer  time,  which  happens  when  a
+</span><span id="__span-0-63"><a id="__codelineno-0-63" name="__codelineno-0-63" href="#__codelineno-0-63"></a>       file/symlink/device is updated without --times and when a
+</span><span id="__span-0-64"><a id="__codelineno-0-64" name="__codelineno-0-64" href="#__codelineno-0-64"></a>       symlink is changed and the receiver can't set  its  time.
+</span><span id="__span-0-65"><a id="__codelineno-0-65" name="__codelineno-0-65" href="#__codelineno-0-65"></a>       (Note:  when  using  an rsync 3.0.0 client, you might see
+</span><span id="__span-0-66"><a id="__codelineno-0-66" name="__codelineno-0-66" href="#__codelineno-0-66"></a>       the s flag combined with t instead of the proper  T  flag
+</span><span id="__span-0-67"><a id="__codelineno-0-67" name="__codelineno-0-67" href="#__codelineno-0-67"></a>       for this time-setting failure.)
+</span><span id="__span-0-68"><a id="__codelineno-0-68" name="__codelineno-0-68" href="#__codelineno-0-68"></a>
+</span><span id="__span-0-69"><a id="__codelineno-0-69" name="__codelineno-0-69" href="#__codelineno-0-69"></a>o      A p means the permissions are different and are being up‐
+</span><span id="__span-0-70"><a id="__codelineno-0-70" name="__codelineno-0-70" href="#__codelineno-0-70"></a>       dated to the sender's value (requires --perms).
+</span><span id="__span-0-71"><a id="__codelineno-0-71" name="__codelineno-0-71" href="#__codelineno-0-71"></a>
+</span><span id="__span-0-72"><a id="__codelineno-0-72" name="__codelineno-0-72" href="#__codelineno-0-72"></a>o      An o means the owner is different and is being updated to
+</span><span id="__span-0-73"><a id="__codelineno-0-73" name="__codelineno-0-73" href="#__codelineno-0-73"></a>       the sender's value (requires --owner and super-user priv‐
+</span><span id="__span-0-74"><a id="__codelineno-0-74" name="__codelineno-0-74" href="#__codelineno-0-74"></a>       ileges).
+</span><span id="__span-0-75"><a id="__codelineno-0-75" name="__codelineno-0-75" href="#__codelineno-0-75"></a>
+</span><span id="__span-0-76"><a id="__codelineno-0-76" name="__codelineno-0-76" href="#__codelineno-0-76"></a>o      A g means the group is different and is being updated  to
+</span><span id="__span-0-77"><a id="__codelineno-0-77" name="__codelineno-0-77" href="#__codelineno-0-77"></a>       the sender's value (requires --group and the authority to
+</span><span id="__span-0-78"><a id="__codelineno-0-78" name="__codelineno-0-78" href="#__codelineno-0-78"></a>       set the group).
+</span><span id="__span-0-79"><a id="__codelineno-0-79" name="__codelineno-0-79" href="#__codelineno-0-79"></a>
+</span><span id="__span-0-80"><a id="__codelineno-0-80" name="__codelineno-0-80" href="#__codelineno-0-80"></a>o      A u|n|b indicates the following information: u  means the
+</span><span id="__span-0-81"><a id="__codelineno-0-81" name="__codelineno-0-81" href="#__codelineno-0-81"></a>       access  (use)  time  is different and is being updated to
+</span><span id="__span-0-82"><a id="__codelineno-0-82" name="__codelineno-0-82" href="#__codelineno-0-82"></a>       the sender's value (requires --atimes); n means the  cre‐
+</span><span id="__span-0-83"><a id="__codelineno-0-83" name="__codelineno-0-83" href="#__codelineno-0-83"></a>       ate  time  (newness) is different and is being updated to
+</span><span id="__span-0-84"><a id="__codelineno-0-84" name="__codelineno-0-84" href="#__codelineno-0-84"></a>       the sender's value (requires  --crtimes);  b  means  that
+</span><span id="__span-0-85"><a id="__codelineno-0-85" name="__codelineno-0-85" href="#__codelineno-0-85"></a>       both the access and create times are being updated.
+</span><span id="__span-0-86"><a id="__codelineno-0-86" name="__codelineno-0-86" href="#__codelineno-0-86"></a>
+</span><span id="__span-0-87"><a id="__codelineno-0-87" name="__codelineno-0-87" href="#__codelineno-0-87"></a>o      The a means that the ACL information is being changed.
+</span><span id="__span-0-88"><a id="__codelineno-0-88" name="__codelineno-0-88" href="#__codelineno-0-88"></a>
+</span><span id="__span-0-89"><a id="__codelineno-0-89" name="__codelineno-0-89" href="#__codelineno-0-89"></a>o      The  x  means  that the extended attribute information is
+</span><span id="__span-0-90"><a id="__codelineno-0-90" name="__codelineno-0-90" href="#__codelineno-0-90"></a>       being changed.
+</span><span id="__span-0-91"><a id="__codelineno-0-91" name="__codelineno-0-91" href="#__codelineno-0-91"></a>
+</span><span id="__span-0-92"><a id="__codelineno-0-92" name="__codelineno-0-92" href="#__codelineno-0-92"></a>One other output is possible: when deleting files, the "%i" will output  the  string  "*deleting" for each item that is being removed (assuming that you are talking to a  recent  enough  rsync that  it  logs deletions instead of outputting them as a verbose message).
+</span></code></pre></div>
 
 
 

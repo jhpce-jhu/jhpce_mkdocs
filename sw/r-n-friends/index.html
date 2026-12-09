@@ -6658,88 +6658,88 @@ For that rsync command to work correctly, there needs to be a trailing slash on 
 <h3 id="using-the-text-based-version-of-r">Using the text-based version of R<a class="headerlink" href="#using-the-text-based-version-of-r" title="Anchor link to this section for reference">&para;</a></h3>
 <p>There are 2 ways to make use of the text-based version of R on the cluster.  You can either run R interactively, and enter your R code at the R prompt, or you can submit an non-interactive batch program that uses R.</p>
 <h4 id="running-r-interactively">Running R Interactively<a class="headerlink" href="#running-r-interactively" title="Anchor link to this section for reference">&para;</a></h4>
-<div class="highlight"><pre><span></span><code>[test@login31 ~]$ srun --pty bash
-srun: job 3176550 queued and waiting for resources
-srun: job 3176550 has been allocated resources
-[test@compute-152 ~]$ module load conda_R
-Loading conda_R/4.3.x
-(4.3.x)[test@compute-152 ~]$ module list
-
-Currently Loaded Modules:
-  1) JHPCE_ROCKY9_DEFAULT_ENV   2) JHPCE_tools/3.0   3) conda/3-23.3.1   4) conda_R/4.3.x
-
-(4.3.x)[test@compute-152 ~]$ R
-
-R version 4.3.2 Patched (2024-02-08 r85876) -- "Eye Holes"
-Copyright (C) 2024 The R Foundation for Statistical Computing
-Platform: x86_64-conda-linux-gnu (64-bit)
-...
-Type 'demo()' for some demos, 'help()' for on-line help, or
-'help.start()' for an HTML browser interface to help.
-Type 'q()' to quit R.
-...
-&gt; 
-</code></pre></div>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">[test@login31 ~]$ </span>srun<span class="w"> </span>--pty<span class="w"> </span>bash
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">srun: job 3176550 queued and waiting for resources</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="go">srun: job 3176550 has been allocated resources</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">[test@compute-152 ~]$ </span>module<span class="w"> </span>load<span class="w"> </span>conda_R
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="go">Loading conda_R/4.3.x</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="gp gp-VirtualEnv">(4.3.x)</span><span class="gp">[test@compute-152 ~]$ </span>module<span class="w"> </span>list
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="go">Currently Loaded Modules:</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="go">  1) JHPCE_ROCKY9_DEFAULT_ENV   2) JHPCE_tools/3.0   3) conda/3-23.3.1   4) conda_R/4.3.x</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="gp gp-VirtualEnv">(4.3.x)</span><span class="gp">[test@compute-152 ~]$ </span>R
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="go">R version 4.3.2 Patched (2024-02-08 r85876) -- "Eye Holes"</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="go">Copyright (C) 2024 The R Foundation for Statistical Computing</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="go">Platform: x86_64-conda-linux-gnu (64-bit)</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="go">...</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="go">Type 'demo()' for some demos, 'help()' for on-line help, or</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="go">'help.start()' for an HTML browser interface to help.</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="go">Type 'q()' to quit R.</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="go">...</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="go">&gt; </span>
+</span></code></pre></div>
 <h4 id="running-r-in-batch-mode">Running R in batch mode<a class="headerlink" href="#running-r-in-batch-mode" title="Anchor link to this section for reference">&para;</a></h4>
 <p>During new user orientation, participants are shown a number of example files stored in a <code>$HOME/class-scripts</code> directory copied into new account home directories.</p>
 <p>In <code>$HOME/class-scripts/R-demo</code> there is an example of submitting an R job on the cluster.  Please note that there are two required files here: a SLURM batch job script and an R program file. Here is an example of creating &amp; running a simple R batch job.</p>
 <ol>
 <li>Write your R source in a file with .r extension (e.g. plot1.r). Here is what the example file looks like:</li>
 </ol>
-<div class="highlight"><pre><span></span><code>[test@login31 R-demo]$ cat plot1.r
-# Set output file name
-pdf("plot1-R-results.pdf")
-
-# Define 2 vectors
-cars &lt;- c(1, 3, 6, 4, 9)
-trucks &lt;- c(2, 5, 4, 5, 12)
-
-# Graph cars using a y axis that ranges from 0 to 12
-plot(cars, type="o", col="blue", ylim=c(0,12))
-
-# Graph trucks with red dashed line and square points
-lines(trucks, type="o", pch=22, lty=2, col="red")
-
-# Create a title with a red, bold/italic font
-title(main="Autos", col.main="red", font.main=4)
-</code></pre></div>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="gp">[test@login31 R-demo]$ </span>cat<span class="w"> </span>plot1.r
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="gp"># </span>Set<span class="w"> </span>output<span class="w"> </span>file<span class="w"> </span>name
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="go">pdf("plot1-R-results.pdf")</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="gp"># </span>Define<span class="w"> </span><span class="m">2</span><span class="w"> </span>vectors
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="go">cars &lt;- c(1, 3, 6, 4, 9)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="go">trucks &lt;- c(2, 5, 4, 5, 12)</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="gp"># </span>Graph<span class="w"> </span>cars<span class="w"> </span>using<span class="w"> </span>a<span class="w"> </span>y<span class="w"> </span>axis<span class="w"> </span>that<span class="w"> </span>ranges<span class="w"> </span>from<span class="w"> </span><span class="m">0</span><span class="w"> </span>to<span class="w"> </span><span class="m">12</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="go">plot(cars, type="o", col="blue", ylim=c(0,12))</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="gp"># </span>Graph<span class="w"> </span>trucks<span class="w"> </span>with<span class="w"> </span>red<span class="w"> </span>dashed<span class="w"> </span>line<span class="w"> </span>and<span class="w"> </span>square<span class="w"> </span>points
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="go">lines(trucks, type="o", pch=22, lty=2, col="red")</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="gp"># </span>Create<span class="w"> </span>a<span class="w"> </span>title<span class="w"> </span>with<span class="w"> </span>a<span class="w"> </span>red,<span class="w"> </span>bold/italic<span class="w"> </span>font
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="go">title(main="Autos", col.main="red", font.main=4)</span>
+</span></code></pre></div>
 <ol>
 <li>Write a batch job script (e.g. <code>plot1.sh</code>)</li>
 </ol>
-<div class="highlight"><pre><span></span><code>[test@login31 R-demo]$ cat plot1.sh 
-#!/bin/bash
-
-#SBATCH --mem=2G
-#SBATCH --time=2:00
-
-module load conda_R
-R CMD BATCH plot1.r
-</code></pre></div>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gp">[test@login31 R-demo]$ </span>cat<span class="w"> </span>plot1.sh<span class="w"> </span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="gp">#</span>!/bin/bash
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="gp">#</span>SBATCH<span class="w"> </span>--mem<span class="o">=</span>2G
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="gp">#</span>SBATCH<span class="w"> </span>--time<span class="o">=</span><span class="m">2</span>:00
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="go">module load conda_R</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="go">R CMD BATCH plot1.r</span>
+</span></code></pre></div>
 <ol>
 <li>
 <p>Submit your R job
-<div class="highlight"><pre><span></span><code>[test@login31 ~]$ sbatch plot1.sh 
-Submitted batch job 3177833
-</code></pre></div></p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="gp">[test@login31 ~]$ </span>sbatch<span class="w"> </span>plot1.sh<span class="w"> </span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="go">Submitted batch job 3177833</span>
+</span></code></pre></div></p>
 </li>
 <li>
 <p>Monitor the job status
-<div class="highlight"><pre><span></span><code>[test@login31 ~]$ squeue --me
-             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
-           3177833    shared plot1.sh    test  R       0:03      1 compute-095
-</code></pre></div></p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="gp">[test@login31 ~]$ </span>squeue<span class="w"> </span>--me
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="go">             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="go">           3177833    shared plot1.sh    test  R       0:03      1 compute-095</span>
+</span></code></pre></div></p>
 </li>
 <li>
 <p>When the job is finished, the output files are (by default, unless you have used a SLURm directive like <code>--output</code>) created in same directory as you were located when you submitted the batch job. In this example, that is your home directory.
-<div class="highlight"><pre><span></span><code>-rw-r--r--    1 test test        22 Mar 13 16:29  slurm-3177833.out
--rw-r--r--    1 test test      4988 Mar 13 16:29  plot1-R-results.pdf
-</code></pre></div></p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="go">-rw-r--r--    1 test test        22 Mar 13 16:29  slurm-3177833.out</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="go">-rw-r--r--    1 test test      4988 Mar 13 16:29  plot1-R-results.pdf</span>
+</span></code></pre></div></p>
 </li>
 <li>
 <p>Look at the result file, <code>plot1-R-results.pdf</code>; you can use <code>xpdf</code> to view it if you have set X11 forwarding when logging in (see below).
    Otherwise, you need download the file to your local machine to view it.
-<div class="highlight"><pre><span></span><code>[test@login31 ~]$ xpdf plot1-R-results.pdf
-</code></pre></div></p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="gp">[test@login31 ~]$ </span>xpdf<span class="w"> </span>plot1-R-results.pdf
+</span></code></pre></div></p>
 </li>
 </ol>
 <h3 id="running-the-x11-version-of-rstudio">Running the X11 version of RStudio<a class="headerlink" href="#running-the-x11-version-of-rstudio" title="Anchor link to this section for reference">&para;</a></h3>
@@ -6748,42 +6748,42 @@ Submitted batch job 3177833
 <p>In order to run the X11 version of Rstudio, you need to have X11 support configured on your computer.
 - For Windows, MobaXterm has an X server built into it and SSH Sessions by default enable X11.
 - For Mac, you need to have the <code>XQuartz</code> program installed (which requires a reboot, so plan accordingly), and you need to add the "-X" option to ssh on the <code>Terminal.app</code> command line:<br />
-<div class="highlight"><pre><span></span><code>ssh -X yourusername@jhpce01.jhsph.edu
-</code></pre></div>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="go">ssh -X yourusername@jhpce01.jhsph.edu</span>
+</span></code></pre></div>
 - See more detailed info on X11 <a href="../../access/x11/">here</a></p>
 </div>
 <p>If you prefer the graphical version of R, you can the X11 version of Rstudio. Here is an example of running the X11 version of Rstudio:
-<div class="highlight"><pre><span></span><code>[test@login31 ~]$ srun --mem 10G --x11 --pty bash
-srun: job 3244190 queued and waiting for resources
-srun: job 3244190 has been allocated resources
-[test@compute-097 ~]$ module load R
-Loading R/4.3
-(4.3)[test@compute-097 ~]$ module load rstudio
-(4.3)[test@compute-097 ~]$ rstudio
-</code></pre></div></p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="gp">[test@login31 ~]$ </span>srun<span class="w"> </span>--mem<span class="w"> </span>10G<span class="w"> </span>--x11<span class="w"> </span>--pty<span class="w"> </span>bash
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="go">srun: job 3244190 queued and waiting for resources</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="go">srun: job 3244190 has been allocated resources</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="gp">[test@compute-097 ~]$ </span>module<span class="w"> </span>load<span class="w"> </span>R
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="go">Loading R/4.3</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="gp gp-VirtualEnv">(4.3)</span><span class="gp">[test@compute-097 ~]$ </span>module<span class="w"> </span>load<span class="w"> </span>rstudio
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="gp gp-VirtualEnv">(4.3)</span><span class="gp">[test@compute-097 ~]$ </span>rstudio
+</span></code></pre></div></p>
 <p>When you run rstudio, you should see the familiar graphical Rstudio interface come up.</p>
 <h4 id="resetting-the-rstudio-environment">Resetting the Rstudio environment<a class="headerlink" href="#resetting-the-rstudio-environment" title="Anchor link to this section for reference">&para;</a></h4>
 <p>We have occasionally seen cases where Rstudio will fail to launch.  This can occur when the Rstudio environment either gets to large for your session to handle, or the environment becomes inconsistent in some way. There are 2 approaches to resolving this.</p>
 <p>1.) You can request more RAM for your session.  We recommend 10G to start with, but the size of your data files will determine how much you actually need. SLURM interactive and batch jobs will die if you use more memory than you specified.
-<div class="highlight"><pre><span></span><code>[test@login31 ~]$ srun --mem 20G --x11 --pty bash
-srun: job 3244191 queued and waiting for resources
-srun: job 3244191 has been allocated resources
-[test@compute-143 ~]$ module load R
-Loading R/4.3
-(4.3)[test@compute-143 ~]$ module load rstudio
-(4.3)[test@compute-143 ~]$ rstudio
-</code></pre></div>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="gp">[test@login31 ~]$ </span>srun<span class="w"> </span>--mem<span class="w"> </span>20G<span class="w"> </span>--x11<span class="w"> </span>--pty<span class="w"> </span>bash
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="go">srun: job 3244191 queued and waiting for resources</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="go">srun: job 3244191 has been allocated resources</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="gp">[test@compute-143 ~]$ </span>module<span class="w"> </span>load<span class="w"> </span>R
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="go">Loading R/4.3</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="gp gp-VirtualEnv">(4.3)</span><span class="gp">[test@compute-143 ~]$ </span>module<span class="w"> </span>load<span class="w"> </span>rstudio
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="gp gp-VirtualEnv">(4.3)</span><span class="gp">[test@compute-143 ~]$ </span>rstudio
+</span></code></pre></div>
 2.) You may need to remove, or rename, the Rstudio environment and cache directories, because their files are corrupted or too large, or something else.  That will cause Rstudio to start running with a clean slate. Consider renaming if you want to preserve accumulated settings and session info. This example uses the conservative approach of preserving your files:</p>
-<div class="highlight"><pre><span></span><code>[test@login31 ~]$ srun --mem 20G --x11 --pty bash
-srun: job 3244192 queued and waiting for resources
-srun: job 3244192 has been allocated resources
-[test@compute-065 ~]$ module load R
-Loading R/4.3
-(4.3)[test@compute-065 ~]$ module load rstudio
-(4.3)[test@compute-065 ~]$ mv ~/.local/share/rstudio ~/.local/share/rstudio-backup
-(4.3)[test@compute-065 ~]$ mv ~/.config/rstudio ~/.config/rstudio-backup
-(4.3)[test@compute-065 ~]$ rstudio
-</code></pre></div>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="gp">[test@login31 ~]$ </span>srun<span class="w"> </span>--mem<span class="w"> </span>20G<span class="w"> </span>--x11<span class="w"> </span>--pty<span class="w"> </span>bash
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="go">srun: job 3244192 queued and waiting for resources</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="go">srun: job 3244192 has been allocated resources</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="gp">[test@compute-065 ~]$ </span>module<span class="w"> </span>load<span class="w"> </span>R
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="go">Loading R/4.3</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="gp gp-VirtualEnv">(4.3)</span><span class="gp">[test@compute-065 ~]$ </span>module<span class="w"> </span>load<span class="w"> </span>rstudio
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="gp gp-VirtualEnv">(4.3)</span><span class="gp">[test@compute-065 ~]$ </span>mv<span class="w"> </span>~/.local/share/rstudio<span class="w"> </span>~/.local/share/rstudio-backup
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="gp gp-VirtualEnv">(4.3)</span><span class="gp">[test@compute-065 ~]$ </span>mv<span class="w"> </span>~/.config/rstudio<span class="w"> </span>~/.config/rstudio-backup
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="gp gp-VirtualEnv">(4.3)</span><span class="gp">[test@compute-065 ~]$ </span>rstudio
+</span></code></pre></div>
 <p>If this resolves the issue, you can remove the ~/.local/share/rstudio-backup and ~/.config/rstudio-backup directories.</p>
 <h3 id="running-rstudio-server-via-web-portal-jhpce-cluster">Running RStudio Server via web portal - JHPCE cluster<a class="headerlink" href="#running-rstudio-server-via-web-portal-jhpce-cluster" title="Anchor link to this section for reference">&para;</a></h3>
 <p>You can run <code>RStudio Server</code> via the <a href="https://jhpce-app02.jhsph.edu/">JHPCE Application Portal</a> by logging in with your JHED ID and JHED password (<mark class="critic">not your JHPCE account credentials</mark>). You must have a valid JHED account and connect from a Hopkins network (which includes the VPN).
@@ -6863,43 +6863,43 @@ Depending on which cluster you are using, run one of the following two scripts a
 <h4 id="shutting-down-the-rstudio-server">Shutting down the RStudio Server<a class="headerlink" href="#shutting-down-the-rstudio-server" title="Anchor link to this section for reference">&para;</a></h4>
 <hr />
 <p>When you have finished using Rstudio Server, you should close the browser tab or window that you are using to run RStudio Server, and then return to the ssh session where you ran the “jhpce-rstudio-server” command.  To stop the RStudio Server, type “^C”.  You will then be given a few additional steps to run to deactivate the port forward. As with the establishment of the tunnel, these steps are for MacOS and Linux based desktops/laptops.  You will again be prompted to type “~C”, and then enter “-KL XXXXX” at the “ssh&gt;” prompt to stop the forwarding (NOTE: you’ll need to hit <enter> once before typing “~C”).  The session should look similar to:</p>
-<div class="highlight"><pre><span></span><code><span class="gp">[login31 /users/jdoe1] $ </span>srun<span class="w"> </span>--pty<span class="w"> </span>--x11<span class="w"> </span>--mem<span class="o">=</span>10G<span class="w"> </span>bash
-<span class="go">Last login: Wed May 1 17:02:29 2019 from login31.cm.cluster</span>
-<span class="go">Loading conda_R/3.5.x</span>
-<span class="gp">[compute-012 /users/jdoe1] $ </span>jhpce-rstudio-server
-<span class="go">------------</span>
-<span class="go">1) Establish your SSH tunnel.</span>
-<span class="go">* Windows users see: https://jhpce.jhu.edu/sw/rstudio-server/</span>
-<span class="go">* Mac or Linux Desktop users, please type:</span>
-<span class="go">~C</span>
-<span class="go">-L 12345:compute-012:12345</span>
-
-<span class="go">2) From the browser running on your local system or SAFE desktop, go to:</span>
-
-<span class="go">  http://localhost:12345</span>
-
-<span class="go">3) When prompted for Username, enter your JHPCE ID:  jdoe1</span>
-<span class="go">4) When prompted for Password, enter your JHPCE password.</span>
-
-<span class="go">When you are finished using RStudio Server, type &lt;CTRL&gt;-C</span>
-
-<span class="go">~C</span>
-<span class="go">ssh&gt; -L 12345:compute-012:12345</span>
-<span class="go">Forwarding port.</span>
-
-<span class="go">****Cleaning up...</span>
-<span class="go">------------</span>
-<span class="go">Now type:</span>
-<span class="go">~C</span>
-<span class="go">-KL 41354</span>
-
-<span class="gp">[compute-012 /users/jdoe1] $</span>
-<span class="gp">[compute-012 /users/jdoe1] $</span>**~C**
-<span class="go">ssh&gt; **-KL 12345**</span>
-<span class="go">Canceled forwarding.</span>
-<span class="gp">[compute-012 /users/jdoe1] $ </span><span class="nb">exit</span>
-<span class="gp">[login31 /users/jdoe1] $ </span><span class="nb">exit</span>
-</code></pre></div>
+<div class="language-console highlight"><span class="filename">Rstudio Server Example</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="gp">$ </span>srun<span class="w"> </span>--pty<span class="w"> </span>--x11<span class="w"> </span>--mem<span class="o">=</span>10G<span class="w"> </span>bash
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="go">Last login: Wed May 1 17:02:29 2019 from login31.cm.cluster</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="go">Loading conda_R/3.5.x</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="gp">[compute-012 /users/jdoe1] $ </span>jhpce-rstudio-server
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="go">------------</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="go">1) Establish your SSH tunnel.</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="go">* Windows users see: https://jhpce.jhu.edu/sw/rstudio-server/</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="go">* Mac or Linux Desktop users, please type:</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="go">~C</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="go">-L 12345:compute-012:12345</span>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="go">2) From the browser running on your local system or SAFE desktop, go to:</span>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="go">  http://localhost:12345</span>
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>
+</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="go">3) When prompted for Username, enter your JHPCE ID:  jdoe1</span>
+</span><span id="__span-11-17"><a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a><span class="go">4) When prompted for Password, enter your JHPCE password.</span>
+</span><span id="__span-11-18"><a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>
+</span><span id="__span-11-19"><a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a><span class="go">When you are finished using RStudio Server, type &lt;CTRL&gt;-C</span>
+</span><span id="__span-11-20"><a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a>
+</span><span id="__span-11-21"><a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a><span class="go">~C</span>
+</span><span id="__span-11-22"><a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a><span class="go">ssh&gt; -L 12345:compute-012:12345</span>
+</span><span id="__span-11-23"><a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a><span class="go">Forwarding port.</span>
+</span><span id="__span-11-24"><a id="__codelineno-11-24" name="__codelineno-11-24" href="#__codelineno-11-24"></a>
+</span><span id="__span-11-25"><a id="__codelineno-11-25" name="__codelineno-11-25" href="#__codelineno-11-25"></a><span class="go">****Cleaning up...</span>
+</span><span id="__span-11-26"><a id="__codelineno-11-26" name="__codelineno-11-26" href="#__codelineno-11-26"></a><span class="go">------------</span>
+</span><span id="__span-11-27"><a id="__codelineno-11-27" name="__codelineno-11-27" href="#__codelineno-11-27"></a><span class="go">Now type:</span>
+</span><span id="__span-11-28"><a id="__codelineno-11-28" name="__codelineno-11-28" href="#__codelineno-11-28"></a><span class="go">~C</span>
+</span><span id="__span-11-29"><a id="__codelineno-11-29" name="__codelineno-11-29" href="#__codelineno-11-29"></a><span class="go">-KL 41354</span>
+</span><span id="__span-11-30"><a id="__codelineno-11-30" name="__codelineno-11-30" href="#__codelineno-11-30"></a>
+</span><span id="__span-11-31"><a id="__codelineno-11-31" name="__codelineno-11-31" href="#__codelineno-11-31"></a><span class="gp">[compute-012 /users/jdoe1] $</span>
+</span><span id="__span-11-32"><a id="__codelineno-11-32" name="__codelineno-11-32" href="#__codelineno-11-32"></a><span class="gp">[compute-012 /users/jdoe1] $</span>**~C**
+</span><span id="__span-11-33"><a id="__codelineno-11-33" name="__codelineno-11-33" href="#__codelineno-11-33"></a><span class="go">ssh&gt; **-KL 12345**</span>
+</span><span id="__span-11-34"><a id="__codelineno-11-34" name="__codelineno-11-34" href="#__codelineno-11-34"></a><span class="go">Canceled forwarding.</span>
+</span><span id="__span-11-35"><a id="__codelineno-11-35" name="__codelineno-11-35" href="#__codelineno-11-35"></a><span class="gp">[compute-012 /users/jdoe1] $ </span><span class="nb">exit</span>
+</span><span id="__span-11-36"><a id="__codelineno-11-36" name="__codelineno-11-36" href="#__codelineno-11-36"></a><span class="gp">[login31 /users/jdoe1] $ </span><span class="nb">exit</span>
+</span></code></pre></div>
 <h2 id="r-on-jhpce-common-considerations">R on JHPCE - Common Considerations<a class="headerlink" href="#r-on-jhpce-common-considerations" title="Anchor link to this section for reference">&para;</a></h2>
 <h3 id="installing-r-packages">Installing R Packages<a class="headerlink" href="#installing-r-packages" title="Anchor link to this section for reference">&para;</a></h3>
 <p>In all cases, there are a number of R packages preinstalled in each of the R environments.</p>
@@ -6908,30 +6908,30 @@ one of the R modules. This module is named conda_R and is managed by Dr. Kasper 
 Biostatistics department in the BSPH.  Dr. Hansen preloads a </p>
 <p>You can see the various version of the conda_R packages that are available (as of April 2025)
 with the "module avail conda_R" command. </p>
-<div class="highlight"><pre><span></span><code>[mmill116@compute-112 ~]$ module avail conda_R
-
---------------------- /jhpce/shared/community/modulefiles ----------------------
-   conda_R/devel    conda_R/4.3.x    conda_R/4.4.x
-   conda_R/test     conda_R/4.3      conda_R/4.4   (D)
-</code></pre></div>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="gp">[mmill116@compute-112 ~]$ </span>module<span class="w"> </span>avail<span class="w"> </span>conda_R
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="go">--------------------- /jhpce/shared/community/modulefiles ----------------------</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="go">   conda_R/devel    conda_R/4.3.x    conda_R/4.4.x</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="go">   conda_R/test     conda_R/4.3      conda_R/4.4   (D)</span>
+</span></code></pre></div>
 <p>Dr. Hansen preinstals a ton of R packages in these R modules.  If you find that you need to
 install your own modules, you can also install your own R packages to your home directory.  By
 deafult, these packages will be installed in the the R directory in your home directory</p>
-<p><div class="highlight"><pre><span></span><code><span class="p">[</span><span class="n">mmill116</span><span class="o">@</span><span class="n">jhpce01</span><span class="w"> </span><span class="o">~</span><span class="p">]</span><span class="o">$</span><span class="w"> </span><span class="n">srun</span><span class="w"> </span><span class="o">--</span><span class="n">pty</span><span class="w"> </span><span class="o">--</span><span class="n">X11</span><span class="w"> </span><span class="n">bash</span>
-<span class="p">[</span><span class="n">mmill116</span><span class="o">@</span><span class="n">compute</span><span class="m">-112</span><span class="w"> </span><span class="o">~</span><span class="p">]</span><span class="o">$</span><span class="w"> </span><span class="n">module</span><span class="w"> </span><span class="n">load</span><span class="w"> </span><span class="nf">conda_R</span>
-<span class="p">(</span><span class="o">/</span><span class="n">jhpce</span><span class="o">/</span><span class="n">shared</span><span class="o">/</span><span class="n">community</span><span class="o">/</span><span class="n">core</span><span class="o">/</span><span class="n">conda_R</span><span class="o">/</span><span class="m">4.4</span><span class="p">)</span><span class="w"> </span><span class="p">[</span><span class="n">mmill116</span><span class="o">@</span><span class="n">compute</span><span class="m">-112</span><span class="w"> </span><span class="o">~</span><span class="p">]</span><span class="o">$</span><span class="w"> </span><span class="n">R</span>
-<span class="n">R</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="m">4.4</span><span class="n">.</span><span class="m">0</span><span class="w"> </span><span class="nf">Patched </span><span class="p">(</span><span class="m">2024-05-22</span><span class="w"> </span><span class="n">r86590</span><span class="p">)</span><span class="w"> </span><span class="o">--</span><span class="w"> </span><span class="s">"Puppy Cup"</span>
-<span class="nf">Copyright </span><span class="p">(</span><span class="n">C</span><span class="p">)</span><span class="w"> </span><span class="m">2024</span><span class="w"> </span><span class="n">The</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="n">Foundation</span><span class="w"> </span><span class="kr">for</span><span class="w"> </span><span class="n">Statistical</span><span class="w"> </span><span class="n">Computing</span>
-<span class="n">.</span><span class="w"> </span><span class="n">.</span><span class="w"> </span><span class="n">.</span>
-<span class="o">&gt;</span><span class="w"> </span><span class="nf">install.packages</span><span class="p">(</span><span class="s">"sf"</span><span class="p">)</span>
-<span class="o">&gt;</span><span class="w"> </span><span class="nf">library</span><span class="p">(</span><span class="s">'sf'</span><span class="p">)</span>
-<span class="o">&gt;</span><span class="w"> </span><span class="nf">q</span><span class="p">()</span>
-<span class="p">(</span><span class="o">/</span><span class="n">jhpce</span><span class="o">/</span><span class="n">shared</span><span class="o">/</span><span class="n">community</span><span class="o">/</span><span class="n">core</span><span class="o">/</span><span class="n">conda_R</span><span class="o">/</span><span class="m">4.4</span><span class="p">)</span><span class="w"> </span><span class="p">[</span><span class="n">mmill116</span><span class="o">@</span><span class="n">compute</span><span class="m">-112</span><span class="w"> </span><span class="o">~</span><span class="p">]</span><span class="o">$</span><span class="w"> </span><span class="n">ls</span><span class="w"> </span><span class="o">-</span><span class="n">la</span><span class="w"> </span><span class="n">R</span><span class="o">/</span><span class="m">4.4</span>
-<span class="n">total</span><span class="w"> </span><span class="m">61</span>
-<span class="n">drwxr</span><span class="o">-</span><span class="n">xr</span><span class="o">-</span><span class="n">x</span><span class="w">  </span><span class="m">4</span><span class="w"> </span><span class="n">mmill116</span><span class="w"> </span><span class="n">mmi</span><span class="w">  </span><span class="m">4</span><span class="w"> </span><span class="n">Apr</span><span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="m">10</span><span class="o">:</span><span class="m">58</span><span class="w"> </span><span class="n">.</span>
-<span class="n">drwxr</span><span class="o">-</span><span class="n">xr</span><span class="o">-</span><span class="n">x</span><span class="w"> </span><span class="m">19</span><span class="w"> </span><span class="n">mmill116</span><span class="w"> </span><span class="n">mmi</span><span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="n">May</span><span class="w"> </span><span class="m">15</span><span class="w">  </span><span class="m">2024</span><span class="w"> </span><span class="n">..</span>
-<span class="n">drwxr</span><span class="o">-</span><span class="n">xr</span><span class="o">-</span><span class="n">x</span><span class="w"> </span><span class="m">19</span><span class="w"> </span><span class="n">mmill116</span><span class="w"> </span><span class="n">mmi</span><span class="w"> </span><span class="m">25</span><span class="w"> </span><span class="n">Apr</span><span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="m">10</span><span class="o">:</span><span class="m">58</span><span class="w"> </span><span class="n">sf</span>
-</code></pre></div>
+<p><div class="language-R highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="p">[</span><span class="n">mmill116</span><span class="o">@</span><span class="n">jhpce01</span><span class="w"> </span><span class="o">~</span><span class="p">]</span><span class="o">$</span><span class="w"> </span><span class="n">srun</span><span class="w"> </span><span class="o">--</span><span class="n">pty</span><span class="w"> </span><span class="o">--</span><span class="n">X11</span><span class="w"> </span><span class="n">bash</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="p">[</span><span class="n">mmill116</span><span class="o">@</span><span class="n">compute</span><span class="m">-112</span><span class="w"> </span><span class="o">~</span><span class="p">]</span><span class="o">$</span><span class="w"> </span><span class="n">module</span><span class="w"> </span><span class="n">load</span><span class="w"> </span><span class="nf">conda_R</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">(</span><span class="o">/</span><span class="n">jhpce</span><span class="o">/</span><span class="n">shared</span><span class="o">/</span><span class="n">community</span><span class="o">/</span><span class="n">core</span><span class="o">/</span><span class="n">conda_R</span><span class="o">/</span><span class="m">4.4</span><span class="p">)</span><span class="w"> </span><span class="p">[</span><span class="n">mmill116</span><span class="o">@</span><span class="n">compute</span><span class="m">-112</span><span class="w"> </span><span class="o">~</span><span class="p">]</span><span class="o">$</span><span class="w"> </span><span class="n">R</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="n">R</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="m">4.4</span><span class="n">.</span><span class="m">0</span><span class="w"> </span><span class="nf">Patched </span><span class="p">(</span><span class="m">2024-05-22</span><span class="w"> </span><span class="n">r86590</span><span class="p">)</span><span class="w"> </span><span class="o">--</span><span class="w"> </span><span class="s">"Puppy Cup"</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="nf">Copyright </span><span class="p">(</span><span class="n">C</span><span class="p">)</span><span class="w"> </span><span class="m">2024</span><span class="w"> </span><span class="n">The</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="n">Foundation</span><span class="w"> </span><span class="kr">for</span><span class="w"> </span><span class="n">Statistical</span><span class="w"> </span><span class="n">Computing</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="n">.</span><span class="w"> </span><span class="n">.</span><span class="w"> </span><span class="n">.</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="o">&gt;</span><span class="w"> </span><span class="nf">install.packages</span><span class="p">(</span><span class="s">"sf"</span><span class="p">)</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="o">&gt;</span><span class="w"> </span><span class="nf">library</span><span class="p">(</span><span class="s">'sf'</span><span class="p">)</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="o">&gt;</span><span class="w"> </span><span class="nf">q</span><span class="p">()</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="p">(</span><span class="o">/</span><span class="n">jhpce</span><span class="o">/</span><span class="n">shared</span><span class="o">/</span><span class="n">community</span><span class="o">/</span><span class="n">core</span><span class="o">/</span><span class="n">conda_R</span><span class="o">/</span><span class="m">4.4</span><span class="p">)</span><span class="w"> </span><span class="p">[</span><span class="n">mmill116</span><span class="o">@</span><span class="n">compute</span><span class="m">-112</span><span class="w"> </span><span class="o">~</span><span class="p">]</span><span class="o">$</span><span class="w"> </span><span class="n">ls</span><span class="w"> </span><span class="o">-</span><span class="n">la</span><span class="w"> </span><span class="n">R</span><span class="o">/</span><span class="m">4.4</span>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="n">total</span><span class="w"> </span><span class="m">61</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="n">drwxr</span><span class="o">-</span><span class="n">xr</span><span class="o">-</span><span class="n">x</span><span class="w">  </span><span class="m">4</span><span class="w"> </span><span class="n">mmill116</span><span class="w"> </span><span class="n">mmi</span><span class="w">  </span><span class="m">4</span><span class="w"> </span><span class="n">Apr</span><span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="m">10</span><span class="o">:</span><span class="m">58</span><span class="w"> </span><span class="n">.</span>
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="n">drwxr</span><span class="o">-</span><span class="n">xr</span><span class="o">-</span><span class="n">x</span><span class="w"> </span><span class="m">19</span><span class="w"> </span><span class="n">mmill116</span><span class="w"> </span><span class="n">mmi</span><span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="n">May</span><span class="w"> </span><span class="m">15</span><span class="w">  </span><span class="m">2024</span><span class="w"> </span><span class="n">..</span>
+</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="n">drwxr</span><span class="o">-</span><span class="n">xr</span><span class="o">-</span><span class="n">x</span><span class="w"> </span><span class="m">19</span><span class="w"> </span><span class="n">mmill116</span><span class="w"> </span><span class="n">mmi</span><span class="w"> </span><span class="m">25</span><span class="w"> </span><span class="n">Apr</span><span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="m">10</span><span class="o">:</span><span class="m">58</span><span class="w"> </span><span class="n">sf</span>
+</span></code></pre></div>
 The same directory is used for both the text-based version of R and the X11 version of Rstuido, since they rely on the same "conda_R" packages.</p>
 <p>However for the RStudio Server options mentioned above the R version will be contained in the
 singularity used to run RStudio Server.  So, any R packages that were installed under the
@@ -6940,8 +6940,8 @@ install will be installed in the directory $HOME/R/packages/singularity-R$VERSIO
 <p>In all of the above cases, when you change the version of R that you are using, you will need
 to reinstall any R packages.</p>
 <p>When installing R packages from source with compiled programs, you can add custom compiler flags in ~/.R/Makevars. Adding optimization flags may provide a boost in performance for some packages. 
-<div class="highlight"><pre><span></span><code>STDFLAGS = -O2 -pipe -Wall 
-</code></pre></div>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="go">STDFLAGS = -O2 -pipe -Wall </span>
+</span></code></pre></div>
 We have a wide variety of CPU architecture across the cluster, so you probably don't want to add to STDFLAGS <code>-march=</code> and <code>-mtune=</code> arguments.</p>
 <h3 id="positron-from-lieber">Positron - From Lieber<a class="headerlink" href="#positron-from-lieber" title="Anchor link to this section for reference">&para;</a></h3>
 <p>If you would like to use Positron on the JHPCE cluster, please refer to the
@@ -6994,7 +6994,7 @@ Here is one example from the <a href="https://iowabiostat.github.io/hpc/12.html"
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 16:14:58 UTC">December 9, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 20:32:25 UTC">December 9, 2026</span>
   </span>
 
     

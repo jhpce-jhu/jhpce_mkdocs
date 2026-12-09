@@ -6380,67 +6380,68 @@
 <li>parallelograms == particularly important networks</li>
 <li>dark green arrows == the path web users take (as opposed to SSH/SFTP)</li>
 </ul>
-<pre class="mermaid"><code>graph TD                                                                        
-   %% Define main boxes
-   YOU[Your computer]
-   HNET[\Hopkins network&lt;br&gt;or VPN\]
-   SNET[\Secure JADE-dedicated&lt;br&gt;network\]
-   LN[Login node]
-   Cnodes@{ shape: procs, label: "Compute nodes" }
-   OOD[Open OnDemand]
-   SD[SAFE Desktop&lt;br&gt;- Citrix -]
-   SS[SLURM server]
-   %% access protocols
-   SSH(SSH / SFTP)
-   WEB(WEB)
-   %% User groupings
-   UMOST([CMS/misc/sysadmin Users])
-   UNIST([dbGaP/nist800171 Users])
-   UALL([ALL USERS]) 
-
-   %% Relationships
-   %% First step
-   YOU --&gt; HNET
-   HNET --&gt; SSH
-   HNET e4web@--&gt; WEB
-   %% ssh/sftp path
-   SSH --&gt; UMOST
-   UMOST --&gt; SNET
-   SSH --&gt; UNIST
-   UNIST --&gt; SD
-   %% web access path
-   WEB e2web@--&gt; UALL
-
-   %% Secure net sits in front of JADE
-   SD --&gt; SNET
-   UALL e1web@--&gt; SNET
-   SNET --&gt; LN
-   SNET e3web@--&gt; OOD
-   %% everyone goes through SLURM
-   OOD --&gt; SS
-   LN --&gt; SS
-   SS --&gt; Cnodes       
-
-   %% Styling      
-   %% orange = computer
-   %% blue = access protocol
-   %% green = user groups
-   classDef my_computer stroke:orange,stroke-width:2px
-   class YOU,LN,Cnodes,OOD,SD my_computer
-   classDef my_protocol stroke:blue,stroke-width:7px
-   class SSH,WEB my_protocol
-   classDef my_green stroke:green,stroke-width:5px
-   class UMOST,UNIST,UALL my_green
-   style SS stroke:purple
-   %% line styling
-   classDef web_path stroke:teal,stroke-width:5px
-   %% A mermaid bug caused only 1 instance of a color-focused
-   %% classDef to work. My workaround was defining multiple
-   %% copies &amp; only using each once.
-   class e1web web_path
-   class e2web web_path
-   class e3web web_path
-   class e4web web_path</code></pre>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>graph TD                                                                        
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>   %% Define main boxes
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>   YOU[Your computer]
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>   HNET[\Hopkins network&lt;br&gt;or VPN\]
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>   SNET[\Secure JADE-dedicated&lt;br&gt;network\]
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>   LN[Login node]
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>   Cnodes@{ shape: procs, label: "Compute nodes" }
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>   OOD[Open OnDemand]
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>   SD[SAFE Desktop&lt;br&gt;- Citrix -]
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>   SS[SLURM server]
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>   %% access protocols
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>   SSH(SSH / SFTP)
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>   WEB(WEB)
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>   %% User groupings
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>   UMOST([CMS/misc/sysadmin Users])
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>   UNIST([dbGaP/nist800171 Users])
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>   UALL([ALL USERS]) 
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>   %% Relationships
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>   %% First step
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>   YOU --&gt; HNET
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>   HNET --&gt; SSH
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>   HNET e4web@--&gt; WEB
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>   %% ssh/sftp path
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>   SSH --&gt; UMOST
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>   UMOST --&gt; SNET
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>   SSH --&gt; UNIST
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>   UNIST --&gt; SD
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>   %% web access path
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>   WEB e2web@--&gt; UALL
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>   %% Secure net sits in front of JADE
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>   SD --&gt; SNET
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>   UALL e1web@--&gt; SNET
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>   SNET --&gt; LN
+</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>   SNET e3web@--&gt; OOD
+</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>   %% everyone goes through SLURM
+</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>   OOD --&gt; SS
+</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>   LN --&gt; SS
+</span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>   SS --&gt; Cnodes       
+</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>
+</span><span id="__span-0-42"><a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>   %% Styling      
+</span><span id="__span-0-43"><a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>   %% orange = computer
+</span><span id="__span-0-44"><a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>   %% blue = access protocol
+</span><span id="__span-0-45"><a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>   %% green = user groups
+</span><span id="__span-0-46"><a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>   classDef my_computer stroke:orange,stroke-width:2px
+</span><span id="__span-0-47"><a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>   class YOU,LN,Cnodes,OOD,SD my_computer
+</span><span id="__span-0-48"><a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>   classDef my_protocol stroke:blue,stroke-width:7px
+</span><span id="__span-0-49"><a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>   class SSH,WEB my_protocol
+</span><span id="__span-0-50"><a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a>   classDef my_green stroke:green,stroke-width:5px
+</span><span id="__span-0-51"><a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a>   class UMOST,UNIST,UALL my_green
+</span><span id="__span-0-52"><a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a>   style SS stroke:purple
+</span><span id="__span-0-53"><a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a>   %% line styling
+</span><span id="__span-0-54"><a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a>   classDef web_path stroke:teal,stroke-width:5px
+</span><span id="__span-0-55"><a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a>   %% A mermaid bug caused only 1 instance of a color-focused
+</span><span id="__span-0-56"><a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a>   %% classDef to work. My workaround was defining multiple
+</span><span id="__span-0-57"><a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a>   %% copies &amp; only using each once.
+</span><span id="__span-0-58"><a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a>   class e1web web_path
+</span><span id="__span-0-59"><a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a>   class e2web web_path
+</span><span id="__span-0-60"><a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a>   class e3web web_path
+</span><span id="__span-0-61"><a id="__codelineno-0-61" name="__codelineno-0-61" href="#__codelineno-0-61"></a>   class e4web web_path
+</span></code></pre></div>
 <h2 id="multi-factor-authentication-mfa">Multi-factor authentication (MFA)<a class="headerlink" href="#multi-factor-authentication-mfa" title="Anchor link to this section for reference">&para;</a></h2>
 <p>There are two basic "factors" required to log into a computer, whether your
 laptop or a remote UNIX cluster login node -- your username and a password.

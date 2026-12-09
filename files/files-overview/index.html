@@ -6375,9 +6375,9 @@
 <p>It is best to use the plain Latin alphabet. Accented characters or those which require Unicode to portray might be stored in the file system, but they may not be handled correctly by programs that try to manipulate them. If those failures are silent, then you may not understand what is happening or what failed to happen. For example, a file may not be added to an archive file, or if it is, might be hard to extract.</p>
 <p>There are limits to the length of file names (255 characters in most <em>file systems</em>) and <em>program</em> limits to the length of file paths (e.g. 4096 in Linux, 1024 in macOS). Again, exceeding these limits might work in some situations but not others. For example, creating the files might succeed but trying to specify one using a long absolute path might fail. Working with them in one operating system and then transferring them to another might fail.</p>
 <p>You can look up some limits using the getconf command. Note again that these limits are not guarantees that all of the software you are using will work correctly with things that approach or exceed them.</p>
-<div class="highlight"><pre><span></span><code>getconf NAME_MAX /
-getconf PATH_MAX /
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>getconf NAME_MAX /
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>getconf PATH_MAX /
+</span></code></pre></div>
 <p><mark class="critic">It is HIGHLY RECOMMENDED that you simply DO NOT create files with such names, and that you rename ones you might already have. It will save you a lot of grief over the long run.</mark></p>
 <h2 id="sharing-files-with-other-users">Sharing files with other users<a class="headerlink" href="#sharing-files-with-other-users" title="Anchor link to this section for reference">&para;</a></h2>
 <p>Collaborating with others is a daily activity on the cluster. There are better -- and worse -- ways to do that.</p>

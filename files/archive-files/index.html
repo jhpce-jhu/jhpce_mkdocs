@@ -6448,45 +6448,45 @@
 <p>There are plenty of tutorials online for working with archives. Our goal with this document is to mention things to consider and some specific example commands.</p>
 <h3 id="archiving-commands"><strong>Archiving commands</strong><a class="headerlink" href="#archiving-commands" title="Anchor link to this section for reference">&para;</a></h3>
 <p>Create archive from two directories and a file. The archive file is being created in a different file system, because you knew that the directories contain several terabytes of information (and want to store the archive there).  /dcs05 and /dcs07 come from two different file servers, so reading from one while writing to the other can be faster.</p>
-<div class="highlight"><pre><span></span><code>cd /dcs05/mygroup/data/trial5/experiment8/
-tar -cf /dcs07/mygroup/my-tar-file.tar some-directory other-dir2 file9
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>cd /dcs05/mygroup/data/trial5/experiment8/
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>tar -cf /dcs07/mygroup/my-tar-file.tar some-directory other-dir2 file9
+</span></code></pre></div>
 <p>Create a compressed archive of a directory tree using multiple CPU threads. (Four in this example.) (You need to request four CPU from SLURM to be able to have them to use on the compute node.) By default <code>pigz</code> deletes files after compressing them, so be sure to use the <code>-k</code> "keep" argument.</p>
-<div class="highlight"><pre><span></span><code>cd /dcs05/mygroup/data/trial5/experiment8/
-tar -cf /dcs07/mygroup/my-tar-file.tar --use-compress-program="pigz -k -p4" some-large-directory
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>cd /dcs05/mygroup/data/trial5/experiment8/
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>tar -cf /dcs07/mygroup/my-tar-file.tar --use-compress-program="pigz -k -p4" some-large-directory
+</span></code></pre></div>
 <p>Extract everything from an archive. It is always a good idea to look at the contents of the archive to see what file structure will be created during extraction. You do not want to overwrite other files. There are options like <code>--keep-old-files</code> and <code>--keep-newer-files</code> (and others) which affect extraction behavior. Better safe than sorry!</p>
-<div class="highlight"><pre><span></span><code>tar -tzf compressed-archive.tgz | less
-tar -xvzf compressed-archive.tgz
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>tar -tzf compressed-archive.tgz | less
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>tar -xvzf compressed-archive.tgz
+</span></code></pre></div>
 <p>Extract multiple files from an archive. You need to first examine the contents of the archive and look for occurences of the names you want to extract -- there may be multiple items which match. You may need to provide partial paths to indicate which copy of the file you want.</p>
-<div class="highlight"><pre><span></span><code>tar -tf somearchive.tar &gt; mylisting.txt
-less mylisting.txt
-tar -xvf somearchive.tar "file1" "file2"
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>tar -tf somearchive.tar &gt; mylisting.txt
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>less mylisting.txt
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>tar -xvf somearchive.tar "file1" "file2"
+</span></code></pre></div>
 <p>Extract files matching a wildcard pattern
-<div class="highlight"><pre><span></span><code>tar -xvf somearchive.tar --wildcards '*.php'
-</code></pre></div></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>tar -xvf somearchive.tar --wildcards '*.php'
+</span></code></pre></div></p>
 <h3 id="find-command"><strong>Find command</strong><a class="headerlink" href="#find-command" title="Anchor link to this section for reference">&para;</a></h3>
 <p>The find command is a very useful tool. If you want to modify files or directories found with find, it is recommended to use xargs.</p>
 <p>Note that file or directory names containing spaces or other such characters cause a world of problems in UNIX. It is extremely highly recommended to strictly avoid creating or retaining such names.</p>
 <p>Here is an example that finds Perl scripts
-<div class="highlight"><pre><span></span><code>find /usr/bin/ -exec file {} \; | grep Perl
-</code></pre></div></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>find /usr/bin/ -exec file {} \; | grep Perl
+</span></code></pre></div></p>
 <p>Find the size of cache directories inside of "mydir" to help you decide whether to delete or exclude them. Store the results in a text file. Inspect it with the less command (press q to quit out of it). The find option -print0 and the xargs option -0 allow searches to deal with PATH NAMES CONTAINING SPACES.
-<div class="highlight"><pre><span></span><code>find mydir -type d -name .cache -print0 | xargs -0 du -sh &gt; /tmp/cache-list.txt
-less /tmp/cache-list.txt
-</code></pre></div></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>find mydir -type d -name .cache -print0 | xargs -0 du -sh &gt; /tmp/cache-list.txt
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>less /tmp/cache-list.txt
+</span></code></pre></div></p>
 <p>Find files ending in ".o" (but not directories) and rename them to ".o.DELETEME" The asterisk needs to be escaped by the backwards slash to prevent the shell from expanding the wildcard in the current directory before starting the find program.
-<div class="highlight"><pre><span></span><code>find mydir -type f -name \*.o -print0 | xargs --null -I{} mv {} {}.DELETEME
-</code></pre></div></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>find mydir -type f -name \*.o -print0 | xargs --null -I{} mv {} {}.DELETEME
+</span></code></pre></div></p>
 <p>Find files or directories modified after a certain date and time (09/11/2019 noon)</p>
-<div class="highlight"><pre><span></span><code>touch -t 201909111200 911-noon
-find somedirofmine -newer 911-noon -print0
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>touch -t 201909111200 911-noon
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>find somedirofmine -newer 911-noon -print0
+</span></code></pre></div>
 <p>This more complex example ignores directories named Library and .dropbox, limits how deep to search
-<div class="highlight"><pre><span></span><code>find . \( \( -type d -name Library -prune \) -o \( -type d -name .dropbox -prune \) \) -o -newer 911 -depth 4 -print0 
-</code></pre></div></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>find . \( \( -type d -name Library -prune \) -o \( -type d -name .dropbox -prune \) \) -o -newer 911 -depth 4 -print0 
+</span></code></pre></div></p>
 
 
 

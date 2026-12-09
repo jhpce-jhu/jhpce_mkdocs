@@ -6511,9 +6511,9 @@ slurm/slurm-faq/#x11-related-errors</p>
 </li>
 <li>If you do not have a DISPLAY variable defined, then you won't be able to run any X11 commands. You need to figure out why this variable is not being set.<ol>
 <li>One common issue is that an Xauthority lock file can get left on the cluster.  If these files exist, they can be deleted.
-   <div class="highlight"><pre><span></span><code>$ rm .Xauthority-l
-$ rm .Xauthority-c
-</code></pre></div></li>
+   <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$ rm .Xauthority-l
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>$ rm .Xauthority-c
+</span></code></pre></div></li>
 </ol>
 </li>
 <li>If do you have a DISPLAY variable defined, then:<ol>

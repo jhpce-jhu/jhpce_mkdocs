@@ -6614,13 +6614,13 @@ In MobaXterm, when configuring an SFTP session, you need to check the "2-steps a
 <p>We have a document about transferring data into or out of the cluster <a href="../../access/file-transfer/">here</a>.
 We have a document with advice about copying data around within the cluster <a href="../../files/copying-files/">here</a>. (This also includes good tips for using the rsync program for any data copying.)</p>
 <p>As an example, to copy a directory tree from /users/bob/src to /dcs08/bob/dst, first, create a cluster script, let's call it "copy-job", that contains the line
-<div class="highlight"><pre><span></span><code>#!/bin/bash
-
-rsync -avzh /users/bob/src /dcs08/bob/dst
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>#!/bin/bash
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>rsync -avzh /users/bob/src /dcs08/bob/dst
+</span></code></pre></div>
 Next, submit a batch job to the cluster
-<div class="highlight"><pre><span></span><code>sbatch --mail-type=FAIL,END --mail-user=bob@jhu.edu copy-job
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sbatch --mail-type=FAIL,END --mail-user=bob@jhu.edu copy-job
+</span></code></pre></div>
 This will submit the "copy-id" script to the cluster, which will run the job on one of the computer nodes, and send an email when it finishes.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
@@ -6683,13 +6683,13 @@ We have a <a href="../../access/fail2ban/">fail2ban</a> document with more detai
 <details>
 <summary>Click to expand answer</summary>
 <p>If you receive a message like</p>
-<div class="highlight"><pre><span></span><code>bash:<span class="w"> </span>module:<span class="w"> </span><span class="nb">command</span><span class="w"> </span>not<span class="w"> </span>found
-</code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>bash:<span class="w"> </span>module:<span class="w"> </span><span class="nb">command</span><span class="w"> </span>not<span class="w"> </span>found
+</span></code></pre></div>
 <p>The module is a shell function that is declared in <code>/etc/bashrc</code>. It is always a good idea for <code>/etc/bashrc</code> to be sourced immediately in you <code>~/.bashrc</code>.  Edit your <code>.bashrc</code> file so that the first thing it does is o execute the system bashrc file, i.e. your <code>.bashrc</code> file should start with the following lines:</p>
-<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span>/etc/bashrc<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-.<span class="w"> </span>/etc/bashrc
-<span class="k">fi</span>
-</code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span>/etc/bashrc<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>.<span class="w"> </span>/etc/bashrc
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">fi</span>
+</span></code></pre></div>
 </details>
 <ul>
 <li>My app is complaining that it can’t find a shared library, e.g. libgfortran.so.1</li>
@@ -6742,15 +6742,15 @@ If the problem persists after the reinstallation, then please contact us and we 
 <p>These can be ignored because the web browser wants to run on a local system with a graphics card, and the our compute nodes don't have such cards or the software to support them.</p>
 <p>See our <a href="../../sw/sas/#with-browser-support">SAS usage document</a> about redirecting output to resolve this issue.</p>
 <p>Without redirecting standard output and standard error you will see messages similar to ones below:
-<div class="highlight"><pre><span></span><code>[2970887:2970887:1024/152818.092311:ERROR:chrome_browser_cloud_management_controller.cc(163)] Cloud management controller initialization aborted as CBCM is not enabled.
-    [2970887:2971086:1024/152818.161869:ERROR:login_database.cc(922)] Password store database is too new, kCurrentVersionNumber=35, GetCompatibleVersionNumber=39
-    [2970887:2971087:1024/152818.164247:ERROR:login_database.cc(922)] Password store database is too new, kCurrentVersionNumber=35, GetCompatibleVersionNumber=39
-    [2970887:2971086:1024/152818.167534:ERROR:login_database_async_helper.cc(59)] Could not create/open login database.
-    [2970887:2971087:1024/152818.170351:ERROR:login_database_async_helper.cc(59)] Could not create/open login database.
-    [2970887:2970887:1024/152818.626429:ERROR:object_proxy.cc(590)] Failed to call method: org.freedesktop.portal.Settings.Read: object_path= /org/freedesktop/portal/desktop: org.freedesktop.portal.Error.NotFound: Requested setting not found
-libGL error: No matching fbConfigs or visuals found
-libGL error: failed to load driver: swrast
-</code></pre></div></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>[2970887:2970887:1024/152818.092311:ERROR:chrome_browser_cloud_management_controller.cc(163)] Cloud management controller initialization aborted as CBCM is not enabled.
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    [2970887:2971086:1024/152818.161869:ERROR:login_database.cc(922)] Password store database is too new, kCurrentVersionNumber=35, GetCompatibleVersionNumber=39
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    [2970887:2971087:1024/152818.164247:ERROR:login_database.cc(922)] Password store database is too new, kCurrentVersionNumber=35, GetCompatibleVersionNumber=39
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    [2970887:2971086:1024/152818.167534:ERROR:login_database_async_helper.cc(59)] Could not create/open login database.
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    [2970887:2971087:1024/152818.170351:ERROR:login_database_async_helper.cc(59)] Could not create/open login database.
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    [2970887:2970887:1024/152818.626429:ERROR:object_proxy.cc(590)] Failed to call method: org.freedesktop.portal.Settings.Read: object_path= /org/freedesktop/portal/desktop: org.freedesktop.portal.Error.NotFound: Requested setting not found
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>libGL error: No matching fbConfigs or visuals found
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>libGL error: failed to load driver: swrast
+</span></code></pre></div></p>
 </details>
 <h2 id="ssh">SSH<a class="headerlink" href="#ssh" title="Anchor link to this section for reference">&para;</a></h2>
 <ul>
@@ -6764,8 +6764,8 @@ libGL error: failed to load driver: swrast
 <details>
 <summary>Click to expand answer</summary>
 <p>New versions of MacOS have disabled the ability to send an SSH Escape with <code>~C</code> (<span class="keys"><kbd class="key-tilde">~</kbd></span> <span class="keys"><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-c">C</kbd></span>). To reenable this, on you Mac, you need to set the <code>EnableEscapeCommandline</code> option. You can do this by either running <code>ssh -o EnableEscapeCommandline=yes . . .</code> or by editing your <code>~/.ssh/config</code> file, and at the top of that file add the line:
-<div class="highlight"><pre><span></span><code>EnableEscapeCommandline=yes
-</code></pre></div></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>EnableEscapeCommandline=yes
+</span></code></pre></div></p>
 </details>
 <ul>
 <li>SSH "Bad owner or permissions"</li>
@@ -6801,12 +6801,12 @@ libGL error: failed to load driver: swrast
 <details>
 <summary>Click to expand answer</summary>
 <p>This error comes from the <code>ForwardX11Timeout</code> variable, which is set by default to 20 minutes on some versions of MacOS.  To avoid this issue, you can specify a value of 0 which completely disables the timeout. Or you can set a larger timeout to, say, 336 hours (2 weeks). This value can be supplied by changing your SSH configuration (see our <a href="../../access/ssh/">SSH document</a>) or for each connection on the command line like this:</p>
-<p><div class="highlight"><pre><span></span><code>$ ssh -X username@jhpce01.jhsph.edu -o ForwardX11Timeout=336h
-</code></pre></div>
+<p><div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>$ ssh -X username@jhpce01.jhsph.edu -o ForwardX11Timeout=336h
+</span></code></pre></div>
 Alternatively, you can add the line ForwardX11Timeout=0 to your ~/.ssh/config file
-<div class="highlight"><pre><span></span><code>$ head -1 .ssh/config
-ForwardX11Timeout=0
-</code></pre></div></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$ head -1 .ssh/config
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>ForwardX11Timeout=0
+</span></code></pre></div></p>
 </details>
 <ul>
 <li>Xauth error messages from MacOS Sierra when using X11 forwarding in SSH</li>

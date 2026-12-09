@@ -6205,12 +6205,12 @@ and a single character equivalent. You will see both appear in cluster
 configuration, such as the first letter of a username (<code>c-jhedid-dua</code>), 
 in paths to files (<code>/transfer/in/cms/</code>) and in names of SLURM partitions
 (<code>c-shared</code>, <code>c-sas</code>).</p>
-<div class="highlight"><pre><span></span><code>Character<span class="w">       </span>Name
-----------<span class="w">      </span>----------<span class="w"> </span>
-c<span class="w">               </span>cms
-d<span class="w">               </span>dbgap
-s<span class="w">               </span>sysadmin
-</code></pre></div>
+<div class="language-Shell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Character<span class="w">       </span>Name
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>----------<span class="w">      </span>----------<span class="w"> </span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>c<span class="w">               </span>cms
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>d<span class="w">               </span>dbgap
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>s<span class="w">               </span>sysadmin
+</span></code></pre></div>
 </details>
 <!-- ------------------------------------------------------------------------->
 <details class="info">
@@ -6400,11 +6400,11 @@ Data coming <strong>out of</strong> the cluster: <strong>22027</strong></p>
 <p>JADE uses different paths to store this kind of data. 
 We cannot create symbolic links to hide this change.</p>
 <p>C-SUB</p>
-<div class="highlight"><pre><span></span><code>Incoming   /cms01/incoming/&lt;username&gt;
+<div class="language-text highlight"><pre><span></span><code>Incoming   /cms01/incoming/&lt;username&gt;
 Outgoing   /cms01/outgoing/&lt;username&gt;
 </code></pre></div>
 <p>JADE</p>
-<div class="highlight"><pre><span></span><code>Incoming   /users/cms/&lt;cdua&gt;/&lt;username&gt; (your home directory)
+<div class="language-text highlight"><pre><span></span><code>Incoming   /users/cms/&lt;cdua&gt;/&lt;username&gt; (your home directory)
 Outgoing   /transfer/out/cms/&lt;cdua&gt;/&lt;username&gt;
 
 Example:
@@ -6434,7 +6434,7 @@ having to issue any cd commands every time.</p>
 </div>
 </div>
 <p>as the file manager <code>thunar</code>.</p>
-<div class="highlight"><pre><span></span><code><mark class="critic">On the C-SUB, you used `/cms01/incoming/&lt;username&gt;`&lt;br&gt;
+<div class="language-text highlight"><pre><span></span><code><mark class="critic">On the C-SUB, you used `/cms01/incoming/&lt;username&gt;`&lt;br&gt;
 On JADE, you use any directory where you had write ability. </mark>
 </code></pre></div>
 </details>

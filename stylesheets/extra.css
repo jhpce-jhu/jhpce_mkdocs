@@ -191,13 +191,57 @@ THAT MAY NOW BE MORE LIKELY TO HAPPEN because I undid the prev settings.
 
 /* MM - 2026-12-09 - Adding default forground and background colors for 
                      dark and light options to meet Color contrast does not meet enhanced requirement  */
+/* INcrease code color contrast to resolve "Color contrast does not meet enhanced requirement" */
+/* Darker code block & inline code colors for Light Mode (WCAG AA compliant against #f5f5f5) */
 
 [data-md-color-scheme="default"] {
   --md-default-bg-color: #ffffff;
   --md-default-fg-color: #000000;           /* Primary body text (~15.8:1 contrast) */
   --md-default-fg-color--light: #424a53;    /* Secondary text / headings (~8.9:1 contrast) */
   --md-typeset-a-color: #1f2328;            /* Link text (~5.1:1 contrast) */
+  /* Pygments syntax tokens commonly seen in console/bash blocks */
+  --md-code-bg-color: #2f2f2f;
+  --md-code-fg-color: #89bef0;           /* Primary body text (~15.8:1 contrast) */
+  --md-code-hl-comment-color: #525252;    /* Comments & dimmed output (~7.1:1) */
+  --md-code-hl-fg-color: #101010;    /* Comments & dimmed output (~7.1:1) */
+  --md-code-hl-punctuation-color: #262626;/* Prompts like $ or # (~13.8:1) */
+  --md-code-hl-generic-color: #262626;    /* Generic console output (~13.8:1) */
+  --md-code-hl-string-color: #0b5394;     /* Strings & paths (~7.3:1) */
+  --md-code-hl-keyword-color: #741b47;    /* Commands & keywords (~9.8:1) */
+  --md-code-hl-number-color: #134f5c;     /* Numbers & flags (~8.3:1) */
+  --md-code-hl-variable-color: #351c75;   /* Environment variables (~11.4:1) */
 }
+
+/* Prompt symbol ($ or #) */
+.highlight .gp {
+  color: #c8aaf9; /* Purple prompt */
+  font-weight: bold;
+}
+/* Command output text */
+.highlight .go {
+  color: #dedede; /* Custom gray/muted color for output */
+}
+.highlight .nv {
+  color: #ffa657; /* Orange for environment/shell variables */
+}
+.highlight .nb {
+  color: #58a6ff; /* Blue for commands like echo, export, cd */
+  font-weight: 600;
+}
+
+/* Single backticks inline code */
+.md-typeset :not(pre) > code {
+  color: #000000;
+  background-color: #ffffff;
+  font-weight: 600;
+}
+/* Single-backtick inline code in Dark Theme */
+[data-md-color-scheme="slate"] .md-typeset :not(pre) > code {
+  color: #ffa657;            /* Text color */
+  background-color: #2b2118; /* Background color */
+}
+
+
 
 /* Dark Mode Overrides */
 [data-md-color-scheme="slate"] {
@@ -205,25 +249,6 @@ THAT MAY NOW BE MORE LIKELY TO HAPPEN because I undid the prev settings.
   --md-default-fg-color: #e6edf3;           /* Primary body text (~15.2:1 contrast) */
   --md-default-fg-color--light: #adbac7;    /* Secondary text / headings (~9.4:1 contrast) */
   --md-typeset-a-color: #7299e1;            /* Desaturated link blue (~6.8:1 contrast) */
-}
-
-/* INcrease code color contrast to resolve "Color contrast does not meet enhanced requirement" */
-/* Darker code block & inline code colors for Light Mode (WCAG AA compliant against #f5f5f5) */
-[data-md-color-scheme="default"] {
-  /* Base foreground text for plain/console blocks (Contrast ~14.7:1 on #f5f5f5) */
-  --md-code-fg-color: #080808;
-  --md-code-bg-color: #f5f5f5;
-
-  /* Pygments syntax tokens commonly seen in console/bash blocks */
-  --md-code-hl-comment-color: #525252;    /* Comments & dimmed output (~7.1:1) */
-  --md-code-hl-punctuation-color: #262626;/* Prompts like $ or # (~13.8:1) */
-  --md-code-hl-generic-color: #262626;    /* Generic console output (~13.8:1) */
-  --md-code-hl-string-color: #0b5394;     /* Strings & paths (~7.3:1) */
-  --md-code-hl-keyword-color: #741b47;    /* Commands & keywords (~9.8:1) */
-  --md-code-hl-number-color: #134f5c;     /* Numbers & flags (~8.3:1) */
-  --md-code-hl-variable-color: #351c75;   /* Environment variables (~11.4:1) */
-  --md-code-hl-name-color: var(--md-code-fg-color);
-  --md-code-hl-variable-color: var(--md-code-fg-color);
 }
 
 /* Below lines were an attemt to address the "Interactive element does not meet enhanced size"  Regardless of what was done, it still failed the SiteImprove metric */
@@ -296,3 +321,4 @@ html {
 .md-sidebar--primary .md-nav__item {
   font-size: 0.95rem;  /* default is about 0.7rem */
 }
+

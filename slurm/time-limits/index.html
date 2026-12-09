@@ -6321,8 +6321,8 @@
 
 
 <h1 id="time-limits">Time Limits<a class="headerlink" href="#time-limits" title="Anchor link to this section for reference">&para;</a></h1>
-<div class="highlight"><pre><span></span><code>Note: The following was largely written using ChatGPT.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Note: The following was largely written using ChatGPT.
+</span></code></pre></div>
 <h2 id="setting-a-time-limit-for-your-slurm-job-on-jhpce">Setting a time limit for your SLURM job on JHPCE<a class="headerlink" href="#setting-a-time-limit-for-your-slurm-job-on-jhpce" title="Anchor link to this section for reference">&para;</a></h2>
 <p>One crucial aspect of job management in SLURM is setting time limits for job execution. Time limits help ensure fair resource allocation, prevent jobs from monopolizing system resources, and facilitate efficient utilization of computing resources.</p>
 <h2 id="importance-of-time-limits">Importance of Time Limits:<a class="headerlink" href="#importance-of-time-limits" title="Anchor link to this section for reference">&para;</a></h2>
@@ -6337,9 +6337,9 @@
 <p><code>srun --pty --x11 -t 4:00:00 bash</code></p>
 <p>Note that the “-t” option should be followed by a space and the <code>–-time</code> option should be followed by an “=” and a time, with no spaces.</p>
 <p>You can specify a default time in your ~/.slurm/defaults file. As documented in <a href="../crafting-jobs/#slurm-directive-order-of-precendence">this page</a> you can override such defaults with directives in your batch file or via the command line options.</p>
-<div class="highlight"><span class="filename">Examples of 5 and 10 days for interactive &amp; batch jobs</span><pre><span></span><code>srun:*:time=5-00
-sbatch:*:time=10-00
-</code></pre></div>
+<div class="language-text highlight"><span class="filename">Examples of 5 and 10 days for interactive &amp; batch jobs</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>srun:*:time=5-00
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sbatch:*:time=10-00
+</span></code></pre></div>
 <h2 id="jhpce-cluster-time-limit-policies">JHPCE Cluster Time Limit Policies:<a class="headerlink" href="#jhpce-cluster-time-limit-policies" title="Anchor link to this section for reference">&para;</a></h2>
 <p>On the JHPCE cluster, specific time limit policies are in place to balance the needs of diverse users. The default time limit for job execution on the <a href="../partitions/">public partitions</a> (shared, interactive and gpu partitions) is set to 1 day, ensuring that shorter tasks do not face unnecessary delays. </p>
 <p>Additionally, users have the flexibility to request a maximum time limit of up to 90 days for longer-running jobs. This range accommodates a variety of computational workloads, offering users the freedom to tailor time limits according to the requirements of their specific tasks. Please note that by default these limits are only set on the <a href="../partitions/">public partitions</a> (shared, interactive and gpu partitions).</p>
@@ -6347,10 +6347,10 @@ sbatch:*:time=10-00
 <h3 id="receive-email-notifications">Receive Email Notifications<a class="headerlink" href="#receive-email-notifications" title="Anchor link to this section for reference">&para;</a></h3>
 <p>The directives <code>--mail-user</code> and <code>--mail-type</code> are used to tell SLURM that you want to receive email updates for certain events. One set of events is related to an approaching time limit: TIME_LIMIT_50, TIME_LIMIT_80, TIME_LIMIT_90 and TIME_LIMIT.</p>
 <p>If you did not use these directives when submitting your job, you can define or modify them on both pending and running jobs using <code>scontrol</code></p>
-<p><div class="highlight"><span class="filename">Be notified at 80% of job duration</span><pre><span></span><code>scontrol<span class="w"> </span>update<span class="w"> </span><span class="nv">jobid</span><span class="o">=</span>&lt;jobid&gt;<span class="w"> </span><span class="nv">mailtype</span><span class="o">=</span>time_limit_80
-</code></pre></div>
-<div class="highlight"><span class="filename">But only if you tell it where to send email</span><pre><span></span><code>scontrol<span class="w"> </span>update<span class="w"> </span><span class="nv">jobid</span><span class="o">=</span>&lt;jobid&gt;<span class="w"> </span><span class="nv">mailuser</span><span class="o">=</span>&lt;your-address@jh.edu&gt;
-</code></pre></div></p>
+<p><div class="language-Shell highlight"><span class="filename">Be notified at 80% of job duration</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>scontrol<span class="w"> </span>update<span class="w"> </span><span class="nv">jobid</span><span class="o">=</span>&lt;jobid&gt;<span class="w"> </span><span class="nv">mailtype</span><span class="o">=</span>time_limit_80
+</span></code></pre></div>
+<div class="language-Shell highlight"><span class="filename">But only if you tell it where to send email</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>scontrol<span class="w"> </span>update<span class="w"> </span><span class="nv">jobid</span><span class="o">=</span>&lt;jobid&gt;<span class="w"> </span><span class="nv">mailuser</span><span class="o">=</span>&lt;your-address@jh.edu&gt;
+</span></code></pre></div></p>
 <h3 id="what-chatgpt-wrote">What ChatGPT Wrote:<a class="headerlink" href="#what-chatgpt-wrote" title="Anchor link to this section for reference">&para;</a></h3>
 <p>When setting time limits in SLURM, it is crucial to consider the nature of the computational task.
 Jobs with well-defined execution times benefit from precise time limits, while more unpredictable tasks may require a degree of flexibility.
@@ -6358,40 +6358,40 @@ Regularly reviewing and adjusting time limits based on job characteristics and s
 If you don’t know precisely how long your job will take to run, it is generally better to request a longer time limit than expected, to avoid jobs being terminated prematurely mid-run.
 The time limit on an array job will be applied to each task, rather than the job as a whole.
 You can tell that a job has been terminated due to exceeding its time limit by noting that the “State” in the output of “sacct” is “TIMEOUT”, or noting the a line like “slurmstepd: error: *** JOB 123456 ON compute-123 CANCELLED AT 2024-02-13T12:03:27 DUE TO TIME LIMIT ***” in the SLURM output file.</p>
-<div class="highlight"><pre><span></span><code>[mmill116@login31 class-scripts]$ cat script1
- #!/bin/bash
- # Test script for JHPCE cluster
- date
- echo "I am now running on compute node:"
- hostname
- SLEEPTIME=$((20 + $RANDOM % 60))
- echo "Sleeping " $SLEEPTIME " seconds..."
- sleep $SLEEPTIME
- date
- echo "Done..."
- exit 0 
-[mmill116@login31 class-scripts]$ sbatch -a 1-10%4 -t 00:00:30 script1
-Submitted batch job 1980474 
-
-[mmill116@login31 class-scripts]$ sacct -j 1980474
- JobID           JobName  Partition    Account  AllocCPUS      State ExitCode 
- ------------ ---------- ---------- ---------- ---------- ---------- -------- 
- 1980474_1       script1     shared      jhpce          2  COMPLETED      0:0 
- 1980474_1.b+      batch                 jhpce          2  COMPLETED      0:0 
- 1980474_1.e+     extern                 jhpce          2  COMPLETED      0:0 
- 1980474_2       script1     shared      jhpce          2    TIMEOUT      0:0 
- 1980474_2.b+      batch                 jhpce          2  CANCELLED     0:15
-
-. . .
-
-[mmill116@login31 class-scripts]$ cat slurm-1980474_2.out
-Tue Feb 13 12:02:19 PM EST 2024
-I am now running on compute node:
-compute-093.cm.cluster
-Sleeping  71  seconds...
-slurmstepd: error: *** JOB 1980476 ON compute-093 
-CANCELLED AT 2024-02-13T12:03:27 DUE TO TIME LIMIT *** 
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>[mmill116@login31 class-scripts]$ cat script1
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a> #!/bin/bash
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a> # Test script for JHPCE cluster
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a> date
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a> echo "I am now running on compute node:"
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a> hostname
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a> SLEEPTIME=$((20 + $RANDOM % 60))
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a> echo "Sleeping " $SLEEPTIME " seconds..."
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a> sleep $SLEEPTIME
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a> date
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a> echo "Done..."
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a> exit 0 
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>[mmill116@login31 class-scripts]$ sbatch -a 1-10%4 -t 00:00:30 script1
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>Submitted batch job 1980474 
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>[mmill116@login31 class-scripts]$ sacct -j 1980474
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a> JobID           JobName  Partition    Account  AllocCPUS      State ExitCode 
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a> ------------ ---------- ---------- ---------- ---------- ---------- -------- 
+</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a> 1980474_1       script1     shared      jhpce          2  COMPLETED      0:0 
+</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a> 1980474_1.b+      batch                 jhpce          2  COMPLETED      0:0 
+</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a> 1980474_1.e+     extern                 jhpce          2  COMPLETED      0:0 
+</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a> 1980474_2       script1     shared      jhpce          2    TIMEOUT      0:0 
+</span><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a> 1980474_2.b+      batch                 jhpce          2  CANCELLED     0:15
+</span><span id="__span-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>
+</span><span id="__span-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>. . .
+</span><span id="__span-4-26"><a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>
+</span><span id="__span-4-27"><a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>[mmill116@login31 class-scripts]$ cat slurm-1980474_2.out
+</span><span id="__span-4-28"><a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a>Tue Feb 13 12:02:19 PM EST 2024
+</span><span id="__span-4-29"><a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a>I am now running on compute node:
+</span><span id="__span-4-30"><a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a>compute-093.cm.cluster
+</span><span id="__span-4-31"><a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a>Sleeping  71  seconds...
+</span><span id="__span-4-32"><a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a>slurmstepd: error: *** JOB 1980476 ON compute-093 
+</span><span id="__span-4-33"><a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a>CANCELLED AT 2024-02-13T12:03:27 DUE TO TIME LIMIT *** 
+</span></code></pre></div>
 <h2 id="backfill-scheduler-strategies">Backfill Scheduler Strategies:<a class="headerlink" href="#backfill-scheduler-strategies" title="Anchor link to this section for reference">&para;</a></h2>
 <p>SLURM’s backfill scheduler introduces an additional layer of sophistication to job scheduling. Backfilling allows shorter jobs to be scheduled into available resources ahead of longer jobs, provided that the overall system efficiency is not compromised. Time limits play a crucial role in backfill strategies, ensuring that shorter jobs do not overstay their welcome while maximizing resource utilization. The backfill scheduler contributes to improved job throughput, reduced queue times, and enhanced overall system responsiveness.</p>
 <h2 id="conclusion">Conclusion:<a class="headerlink" href="#conclusion" title="Anchor link to this section for reference">&para;</a></h2>

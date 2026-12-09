@@ -6936,8 +6936,8 @@ https://colab.research.google.com/drive/1I8VjmDDO86Qj0jJYMmDlZWrAoZwVLrpj?usp=sh
 <ul>
 <li>First, on your local laptop/desktop, open a terminal and <code>cd</code> into your home directory  and invoke the ssh key generator:</li>
 </ul>
-<div class="highlight"><pre><span></span><code>ssh-keygen -t ecdsa
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ssh-keygen -t ecdsa
+</span></code></pre></div>
 <ul>
 <li>You will be prompted for a passphrase.  For security reasons, we require that you use a passphrase to protect your key.  This prevents someone who gets access to your private key file from being able to use it!!!!! For the other questions, you can select the default values.</li>
 <li>The key generator will put two files in the .ssh subdirectory of your home directory, typically  <code>~/.ssh/id_ecdsa</code> and  <code>~/.ssh/id_ecdsa.pub</code>. </li>
@@ -6946,14 +6946,14 @@ https://colab.research.google.com/drive/1I8VjmDDO86Qj0jJYMmDlZWrAoZwVLrpj?usp=sh
 <li>If there is no <code>~/.ssh</code> directory in the remote host, you will need to login to the remote host and create one. Note, attempting to connect to another host, like <code>ssh github.com</code>, will create one if it isn't there already. </li>
 <li>You can perform the copy and append operations in one line as follows;</li>
 </ul>
-<p><div class="highlight"><pre><span></span><code>cat ~/.ssh/id_ecdsa.pub | ssh &lt;your_userid&gt;@jhpce01.jhsph.edu 'cat &gt;&gt; ~/.ssh/authorized_keys'
-</code></pre></div>
+<p><div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>cat ~/.ssh/id_ecdsa.pub | ssh &lt;your_userid&gt;@jhpce01.jhsph.edu 'cat &gt;&gt; ~/.ssh/authorized_keys'
+</span></code></pre></div>
 + Where you replace <code>&lt;your_userid&gt;</code> with your JHPCE userid and where you enter your JHPCE password when you are prompted for it by ssh.
 + To test that everything is working you should be able to log into the remote host from your local host with the following command<code>ssh &lt;your_userid&gt;@jhpce01.jhsph.edu</code>.
 + When you start ssh, you will be prompted for the passphrase that you used to protect your key.  To avoid having to enter your passphrase every time you use ssh, you can use the <code>ssh-agent</code> program.  To use <code>ssh-agent</code>, run</p>
-<p><div class="highlight"><pre><span></span><code>ssh-add
-ssh-agent
-</code></pre></div>
+<p><div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ssh-add
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>ssh-agent
+</span></code></pre></div>
 The ssh-agent will remain active for as long as your desktop or laptop is up and running.  If you reboot your desktop/laptop, you will need to rerun the ssh-add and ssh-agent commands.</p>
 <h4 id="ssh-keys-nitty-gritty-details">SSH Keys Nitty Gritty Details<a class="headerlink" href="#ssh-keys-nitty-gritty-details" title="Anchor link to this section for reference">&para;</a></h4>
 <div class="admonition warning">
@@ -7066,48 +7066,48 @@ configuration page</a>.</p>
 <li>some (optional) settings meant to apply to all hosts not previously specified, in a stanza which begins with a line <code>Host *</code></li>
 </ol>
 <h4 id="general-settings">General Settings<a class="headerlink" href="#general-settings" title="Anchor link to this section for reference">&para;</a></h4>
-<p><div class="highlight"><span class="filename">Useful general macOS ~/.ssh/config file settings</span><pre><span></span><code>EnableEscapeCommandline<span class="w"> </span>yes<span class="w"> </span><span class="c1"># Needed for recent macOS if you want to issue an SSH escape,</span>
-<span class="c1">#.      to create or close a tunnel for example</span>
-ForwardX11<span class="w"> </span>yes<span class="w">        </span><span class="c1"># Equiv to "-X" arg</span>
-ForwardX11Trusted<span class="w"> </span>yes<span class="w"> </span><span class="c1"># Equiv to "-Y" arg</span>
-XAuthLocation<span class="w"> </span>/opt/X11/bin/xauth<span class="w">  </span><span class="c1"># only include if needed</span>
-<span class="c1"># These are for users of public keys</span>
-UseKeychain<span class="w"> </span>yes<span class="w">       </span><span class="c1"># look for passphrases for public keys in macOS keychain</span>
-AddKeysToAgent<span class="w"> </span>yes<span class="w">    </span><span class="c1"># store passphrases for public keys in macOS keychain</span>
-<span class="c1"># These keys are tried in order when logging in, and are loaded by your SSH agent</span>
-IdentityFile<span class="w"> </span>~/.ssh/id_ecdsa
-IdentityFile<span class="w"> </span>~/.ssh/id_rsa
-ForwardAgent<span class="w"> </span>yes<span class="w">      </span><span class="c1"># Equiv to the "-A" arg. For ssh'ing from 1 to 2 to 3. </span>
-</code></pre></div>
-<div class="highlight"><span class="filename">Keeping X11 forwarding enabled</span><pre><span></span><code>ForwardX11Timeout<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="c1"># disables the timeout, which is by default 20mins</span>
-<span class="w">                    </span><span class="c1"># you can also set it to a time value like "336h" (2 weeks)</span>
-</code></pre></div></p>
-<div class="highlight"><span class="filename">Keeping connections alive - method one</span><pre><span></span><code>ServerAliveInterval<span class="w"> </span><span class="m">15</span>
-ServerAliveCountMax<span class="w"> </span><span class="m">30</span>
-<span class="c1"># These values mean that your client ssh program will send a message to the server</span>
-<span class="c1"># every 15 seconds, and not decide that a remote server is unresponsive until</span>
-<span class="c1"># (15*30)=450 seconds</span>
-</code></pre></div>
-<div class="highlight"><span class="filename">Keeping connections alive - method two</span><pre><span></span><code>TCPKeepAlive<span class="w"> </span>no
-<span class="c1"># TCPKeepAlive defaults to YES, so you have to intentionally disable it.</span>
-<span class="c1"># The author of this web page chose to disable TCPKeepAlive at one time (and then</span>
-<span class="c1"># used the earlier method for many years happily) because it seemed to be the case</span>
-<span class="c1"># that with it enabled, ssh sessions would die if the connection dropped even</span>
-<span class="c1"># briefly.</span>
-<span class="c1"># It is unclear how long SSH waits if TCPKeepAlive is yes. The output of this</span>
-<span class="c1"># command may give clues, at least on Linux computers:</span>
-<span class="c1">#     grep -T . /proc/sys/net/ipv4/tcp_keepalive*</span>
-<span class="c1"># In any case, normal users cannot change the duration if they use TCPKeepAlive yes</span>
-</code></pre></div>
+<p><div class="language-Shell highlight"><span class="filename">Useful general macOS ~/.ssh/config file settings</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>EnableEscapeCommandline<span class="w"> </span>yes<span class="w"> </span><span class="c1"># Needed for recent macOS if you want to issue an SSH escape,</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="c1">#.      to create or close a tunnel for example</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>ForwardX11<span class="w"> </span>yes<span class="w">        </span><span class="c1"># Equiv to "-X" arg</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>ForwardX11Trusted<span class="w"> </span>yes<span class="w"> </span><span class="c1"># Equiv to "-Y" arg</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>XAuthLocation<span class="w"> </span>/opt/X11/bin/xauth<span class="w">  </span><span class="c1"># only include if needed</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1"># These are for users of public keys</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>UseKeychain<span class="w"> </span>yes<span class="w">       </span><span class="c1"># look for passphrases for public keys in macOS keychain</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>AddKeysToAgent<span class="w"> </span>yes<span class="w">    </span><span class="c1"># store passphrases for public keys in macOS keychain</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="c1"># These keys are tried in order when logging in, and are loaded by your SSH agent</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>IdentityFile<span class="w"> </span>~/.ssh/id_ecdsa
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>IdentityFile<span class="w"> </span>~/.ssh/id_rsa
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>ForwardAgent<span class="w"> </span>yes<span class="w">      </span><span class="c1"># Equiv to the "-A" arg. For ssh'ing from 1 to 2 to 3. </span>
+</span></code></pre></div>
+<div class="language-Shell highlight"><span class="filename">Keeping X11 forwarding enabled</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ForwardX11Timeout<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="c1"># disables the timeout, which is by default 20mins</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">                    </span><span class="c1"># you can also set it to a time value like "336h" (2 weeks)</span>
+</span></code></pre></div></p>
+<div class="language-Shell highlight"><span class="filename">Keeping connections alive - method one</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ServerAliveInterval<span class="w"> </span><span class="m">15</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>ServerAliveCountMax<span class="w"> </span><span class="m">30</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># These values mean that your client ssh program will send a message to the server</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># every 15 seconds, and not decide that a remote server is unresponsive until</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># (15*30)=450 seconds</span>
+</span></code></pre></div>
+<div class="language-Shell highlight"><span class="filename">Keeping connections alive - method two</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>TCPKeepAlive<span class="w"> </span>no
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="c1"># TCPKeepAlive defaults to YES, so you have to intentionally disable it.</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># The author of this web page chose to disable TCPKeepAlive at one time (and then</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1"># used the earlier method for many years happily) because it seemed to be the case</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="c1"># that with it enabled, ssh sessions would die if the connection dropped even</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="c1"># briefly.</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="c1"># It is unclear how long SSH waits if TCPKeepAlive is yes. The output of this</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="c1"># command may give clues, at least on Linux computers:</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="c1">#     grep -T . /proc/sys/net/ipv4/tcp_keepalive*</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="c1"># In any case, normal users cannot change the duration if they use TCPKeepAlive yes</span>
+</span></code></pre></div>
 <h4 id="host-specific-settings">Host-specific Settings<a class="headerlink" href="#host-specific-settings" title="Anchor link to this section for reference">&para;</a></h4>
 <p>Optional.</p>
 <p>You can specify stanzas for specific hosts in order to create short aliases for those destinations, indicate the username you use there, and control which public key is used for access. (It is recommended to use different keys for different organizations.)</p>
-<div class="highlight"><span class="filename">Per-host definitions for convenience</span><pre><span></span><code>Host<span class="w"> </span>jhpce01<span class="w"> </span>j1<span class="w"> </span>jhpce01.jhsph.edu
-<span class="w">    </span>Hostname<span class="w"> </span>jhpce01.jhsph.edu
-<span class="w">    </span>User<span class="w"> </span>your-cluster-username
-<span class="w">    </span>ForwardX11<span class="w"> </span>yes
-<span class="w">    </span>IdentityFile<span class="w"> </span>~/.ssh/id_ecdsa.jhpce
-</code></pre></div>
+<div class="language-Shell highlight"><span class="filename">Per-host definitions for convenience</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Host<span class="w"> </span>jhpce01<span class="w"> </span>j1<span class="w"> </span>jhpce01.jhsph.edu
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span>Hostname<span class="w"> </span>jhpce01.jhsph.edu
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span>User<span class="w"> </span>your-cluster-username
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span>ForwardX11<span class="w"> </span>yes
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span>IdentityFile<span class="w"> </span>~/.ssh/id_ecdsa.jhpce
+</span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">The above stanza allows you to use this command</p>
 <p><code>ssh j1</code></p>
@@ -7116,10 +7116,10 @@ ServerAliveCountMax<span class="w"> </span><span class="m">30</span>
 </div>
 <h4 id="host-related-settings">Host-related Settings<a class="headerlink" href="#host-related-settings" title="Anchor link to this section for reference">&para;</a></h4>
 <p>Optional.</p>
-<div class="highlight"><span class="filename">Host-related definitions for all hosts not explicitly mentioned earlier</span><pre><span></span><code>Host<span class="w"> </span>*
-<span class="w">    </span>ForwardX11<span class="w"> </span>no
-<span class="w">    </span>IdentityFile<span class="w"> </span>~/.ssh/id_ecdsa.my-general-key
-</code></pre></div>
+<div class="language-Shell highlight"><span class="filename">Host-related definitions for all hosts not explicitly mentioned earlier</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Host<span class="w"> </span>*
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span>ForwardX11<span class="w"> </span>no
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span>IdentityFile<span class="w"> </span>~/.ssh/id_ecdsa.my-general-key
+</span></code></pre></div>
 
 
 

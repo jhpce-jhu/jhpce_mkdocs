@@ -6345,17 +6345,18 @@
 <h1 id="accessing-the-cluster-overview">Accessing the Cluster: Overview<a class="headerlink" href="#accessing-the-cluster-overview" title="Anchor link to this section for reference">&para;</a></h1>
 <h2 id="cluster-structure-overview">Cluster structure overview<a class="headerlink" href="#cluster-structure-overview" title="Anchor link to this section for reference">&para;</a></h2>
 <p>The cluster consists of some public-facing hosts with the remaining computers "behind them" on private networks. An incomplete and very oversimplified approximation:</p>
-<p><pre class="mermaid"><code>graph TD
-   A[Your computer] --&gt; B([Login nodes])
-   A[Your computer] -- Only via Hopkins/VPN --&gt; D((Web Portal))
-   A[Your computer] --&gt; C([Transfer node])
-   B([Login nodes]) --&gt; E[Compute node1]
-   D((Web Portal)) --&gt; E[Compute node1]
-   B([Login nodes]) --&gt; F[Compute node2]
-   D((Web Portal)) --&gt; F[Compute node2]
-   B([Login nodes]) --&gt; G[Compute node3]
-   D((Web Portal)) --&gt; G[Compute node3]
-   C([Transfer node]) &lt;--&gt; H[(storage servers)]</code></pre>
+<p><div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>graph TD
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>   A[Your computer] --&gt; B([Login nodes])
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>   A[Your computer] -- Only via Hopkins/VPN --&gt; D((Web Portal))
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>   A[Your computer] --&gt; C([Transfer node])
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>   B([Login nodes]) --&gt; E[Compute node1]
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>   D((Web Portal)) --&gt; E[Compute node1]
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>   B([Login nodes]) --&gt; F[Compute node2]
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>   D((Web Portal)) --&gt; F[Compute node2]
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>   B([Login nodes]) --&gt; G[Compute node3]
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>   D((Web Portal)) --&gt; G[Compute node3]
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>   C([Transfer node]) &lt;--&gt; H[(storage servers)]
+</span></code></pre></div>
 Ways in which this diagram is oversimplified include</p>
 <ul>
 <li>the diagram represents our main cluster. Our secure cluster, JADE (JHPCE Advanced Data Enclave), cannot be accessed at all unless you are connecting from a Hopkins network</li>

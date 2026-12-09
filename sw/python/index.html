@@ -6175,72 +6175,72 @@
   <h1>Python</h1>
 
 <h2 id="using-python-interactively-on-command-line">Using Python Interactively on command line<a class="headerlink" href="#using-python-interactively-on-command-line" title="Anchor link to this section for reference">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>[test@login31 ~]$ srun --pty bash
-srun: job 3168742 queued and waiting for resources
-srun: job 3168742 has been allocated resources
-[test@compute-100 ~]$ module load python
-[test@compute-100 ~]$ module list
-
-Currently Loaded Modules:
-  1) JHPCE_ROCKY9_DEFAULT_ENV   2) JHPCE_tools/3.0   3) python/3.9.14
-
-[test@compute-100 ~]$ python3
-Python 3.9.14 (main, May 16 2023, 14:32:18) 
-[GCC 11.3.1 20220421 (Red Hat 11.3.1-2)] on linux
-Type "help", "copyright", "credits" or "license" for more information.
-&gt;&gt;&gt; 
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>[test@login31 ~]$ srun --pty bash
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>srun: job 3168742 queued and waiting for resources
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>srun: job 3168742 has been allocated resources
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>[test@compute-100 ~]$ module load python
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>[test@compute-100 ~]$ module list
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>Currently Loaded Modules:
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>  1) JHPCE_ROCKY9_DEFAULT_ENV   2) JHPCE_tools/3.0   3) python/3.9.14
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>[test@compute-100 ~]$ python3
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>Python 3.9.14 (main, May 16 2023, 14:32:18) 
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>[GCC 11.3.1 20220421 (Red Hat 11.3.1-2)] on linux
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>Type "help", "copyright", "credits" or "license" for more information.
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>&gt;&gt;&gt; 
+</span></code></pre></div>
 <h2 id="running-python-program-in-batch-mode">Running Python program in batch mode<a class="headerlink" href="#running-python-program-in-batch-mode" title="Anchor link to this section for reference">&para;</a></h2>
 <ol>
 <li>
 <p>Write your python source in a file with .py extension (e.g. python_example.py)
-<div class="highlight"><pre><span></span><code>values = [88, 47, 96, 85, 72]
-for i in values:
-    print('Example number = ', i)
-</code></pre></div></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>values = [88, 47, 96, 85, 72]
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>for i in values:
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    print('Example number = ', i)
+</span></code></pre></div></p>
 </li>
 <li>
 <p>Write a submit job script (e.g. python_example.sh)
-<div class="highlight"><pre><span></span><code>#!/bin/bash
-
-#SBATCH --mem=2G
-#SBATCH --time=2:00
-
-#SBATCH -o slurm.%N.%J.%u.out   # STDOUT
-#SBATCH -e slurm.%N.%J.%u.err   # STDERR
-
-module load python
-python3 python_example.py
-</code></pre></div></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>#!/bin/bash
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>#SBATCH --mem=2G
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>#SBATCH --time=2:00
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>#SBATCH -o slurm.%N.%J.%u.out   # STDOUT
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>#SBATCH -e slurm.%N.%J.%u.err   # STDERR
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>module load python
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>python3 python_example.py
+</span></code></pre></div></p>
 </li>
 <li>
 <p>Submit your python job
-<div class="highlight"><pre><span></span><code>[test@login31 ~]$ sbatch python_example.sh 
-Submitted batch job 3169570
-</code></pre></div></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>[test@login31 ~]$ sbatch python_example.sh 
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Submitted batch job 3169570
+</span></code></pre></div></p>
 </li>
 <li>
 <p>Monitor the job status
-<div class="highlight"><pre><span></span><code>[test@login31 ~]$ squeue --me
-             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
-           3169570    shared python_e    test R       0:01      1 compute-153
-</code></pre></div></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>[test@login31 ~]$ squeue --me
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>           3169570    shared python_e    test R       0:01      1 compute-153
+</span></code></pre></div></p>
 </li>
 <li>
 <p>When the job is finished, the output files are created in your Current Working Directory
-<div class="highlight"><pre><span></span><code>-rw-r--r-- 1 test test   0 Mar 13 12:45 slurm.compute-153.3169570.test.err
--rw-r--r-- 1 test test 105 Mar 13 12:45 slurm.compute-153.3169570.test.out
-</code></pre></div></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>-rw-r--r-- 1 test test   0 Mar 13 12:45 slurm.compute-153.3169570.test.err
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>-rw-r--r-- 1 test test 105 Mar 13 12:45 slurm.compute-153.3169570.test.out
+</span></code></pre></div></p>
 </li>
 <li>
 <p>Look at the results from output file, file with stderr is empty(job without errors):
-<div class="highlight"><pre><span></span><code>[test@login31 ~]$ cat slurm.compute-153.3169570.test.out
-Example number =  88
-Example number =  47
-Example number =  96
-Example number =  85
-Example number =  72
-</code></pre></div></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>[test@login31 ~]$ cat slurm.compute-153.3169570.test.out
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>Example number =  88
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>Example number =  47
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>Example number =  96
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>Example number =  85
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>Example number =  72
+</span></code></pre></div></p>
 </li>
 </ol>
 <h2 id="installing-your-own-packages">Installing Your Own Packages<a class="headerlink" href="#installing-your-own-packages" title="Anchor link to this section for reference">&para;</a></h2>
