@@ -945,56 +945,56 @@
     "language": ""
   },
   {
-    "page_name": "FAQ",
+    "page_name": "FAQs on JHPCE",
     "page_url": "/help/faq/",
     "text": "#!/bin/bash\n\nrsync -avzh /users/bob/src /dcs08/bob/dst\n",
     "html": "<pre><span></span><code>#!/bin/bash\n\nrsync -avzh /users/bob/src /dcs08/bob/dst\n</code></pre>",
     "language": ""
   },
   {
-    "page_name": "FAQ",
+    "page_name": "FAQs on JHPCE",
     "page_url": "/help/faq/",
     "text": "sbatch --mail-type=FAIL,END --mail-user=bob@jhu.edu copy-job\n",
     "html": "<pre><span></span><code>sbatch --mail-type=FAIL,END --mail-user=bob@jhu.edu copy-job\n</code></pre>",
     "language": ""
   },
   {
-    "page_name": "FAQ",
+    "page_name": "FAQs on JHPCE",
     "page_url": "/help/faq/",
     "text": "bash: module: command not found\n",
     "html": "<pre><span></span><code>bash:<span class=\"w\"> </span>module:<span class=\"w\"> </span><span class=\"nb\">command</span><span class=\"w\"> </span>not<span class=\"w\"> </span>found\n</code></pre>",
     "language": ""
   },
   {
-    "page_name": "FAQ",
+    "page_name": "FAQs on JHPCE",
     "page_url": "/help/faq/",
     "text": "if [ -f /etc/bashrc ]; then\n. /etc/bashrc\nfi\n",
     "html": "<pre><span></span><code><span class=\"k\">if</span><span class=\"w\"> </span><span class=\"o\">[</span><span class=\"w\"> </span>-f<span class=\"w\"> </span>/etc/bashrc<span class=\"w\"> </span><span class=\"o\">]</span><span class=\"p\">;</span><span class=\"w\"> </span><span class=\"k\">then</span>\n.<span class=\"w\"> </span>/etc/bashrc\n<span class=\"k\">fi</span>\n</code></pre>",
     "language": ""
   },
   {
-    "page_name": "FAQ",
+    "page_name": "FAQs on JHPCE",
     "page_url": "/help/faq/",
     "text": "[2970887:2970887:1024/152818.092311:ERROR:chrome_browser_cloud_management_controller.cc(163)] Cloud management controller initialization aborted as CBCM is not enabled.\n    [2970887:2971086:1024/152818.161869:ERROR:login_database.cc(922)] Password store database is too new, kCurrentVersionNumber=35, GetCompatibleVersionNumber=39\n    [2970887:2971087:1024/152818.164247:ERROR:login_database.cc(922)] Password store database is too new, kCurrentVersionNumber=35, GetCompatibleVersionNumber=39\n    [2970887:2971086:1024/152818.167534:ERROR:login_database_async_helper.cc(59)] Could not create/open login database.\n    [2970887:2971087:1024/152818.170351:ERROR:login_database_async_helper.cc(59)] Could not create/open login database.\n    [2970887:2970887:1024/152818.626429:ERROR:object_proxy.cc(590)] Failed to call method: org.freedesktop.portal.Settings.Read: object_path= /org/freedesktop/portal/desktop: org.freedesktop.portal.Error.NotFound: Requested setting not found\nlibGL error: No matching fbConfigs or visuals found\nlibGL error: failed to load driver: swrast\n",
     "html": "<pre><span></span><code>[2970887:2970887:1024/152818.092311:ERROR:chrome_browser_cloud_management_controller.cc(163)] Cloud management controller initialization aborted as CBCM is not enabled.\n    [2970887:2971086:1024/152818.161869:ERROR:login_database.cc(922)] Password store database is too new, kCurrentVersionNumber=35, GetCompatibleVersionNumber=39\n    [2970887:2971087:1024/152818.164247:ERROR:login_database.cc(922)] Password store database is too new, kCurrentVersionNumber=35, GetCompatibleVersionNumber=39\n    [2970887:2971086:1024/152818.167534:ERROR:login_database_async_helper.cc(59)] Could not create/open login database.\n    [2970887:2971087:1024/152818.170351:ERROR:login_database_async_helper.cc(59)] Could not create/open login database.\n    [2970887:2970887:1024/152818.626429:ERROR:object_proxy.cc(590)] Failed to call method: org.freedesktop.portal.Settings.Read: object_path= /org/freedesktop/portal/desktop: org.freedesktop.portal.Error.NotFound: Requested setting not found\nlibGL error: No matching fbConfigs or visuals found\nlibGL error: failed to load driver: swrast\n</code></pre>",
     "language": ""
   },
   {
-    "page_name": "FAQ",
+    "page_name": "FAQs on JHPCE",
     "page_url": "/help/faq/",
     "text": "EnableEscapeCommandline=yes\n",
     "html": "<pre><span></span><code>EnableEscapeCommandline=yes\n</code></pre>",
     "language": ""
   },
   {
-    "page_name": "FAQ",
+    "page_name": "FAQs on JHPCE",
     "page_url": "/help/faq/",
     "text": "$ ssh -X username@jhpce01.jhsph.edu -o ForwardX11Timeout=336h\n",
     "html": "<pre><span></span><code>$ ssh -X username@jhpce01.jhsph.edu -o ForwardX11Timeout=336h\n</code></pre>",
     "language": ""
   },
   {
-    "page_name": "FAQ",
+    "page_name": "FAQs on JHPCE",
     "page_url": "/help/faq/",
     "text": "$ head -1 .ssh/config\nForwardX11Timeout=0\n",
     "html": "<pre><span></span><code>$ head -1 .ssh/config\nForwardX11Timeout=0\n</code></pre>",
