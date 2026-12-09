@@ -17,5 +17,5 @@ C.E.C.I: [their page](https://support.ceci-hpc.be/doc/_contents/QuickStart/Submi
 
 [Texas Advanced Computing Center](https://docs.tacc.utexas.edu): [their Frontera cluster's home page](https://docs.tacc.utexas.edu/hpc/frontera/)
 
-Arctic Univ of Norway: [their page](https://hpc-uit.readthedocs.io/en/latest/jobs/slurm_parameter.html)
+Arctic Univ of Norway: [their page](https://documentation.sigma2.no/jobs/job_scripts/slurm_parameter.html)
 
