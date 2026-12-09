@@ -4,7 +4,7 @@ hide:
 ---
 
 # Joint HPC Exchange
-![cluster logo](images/cluster_ai_2_sm.png)
+![cluster logo](images/cluster_ai_2_sm_1920.png)
 
 ![cluster usage](images/pct.gif)
 
