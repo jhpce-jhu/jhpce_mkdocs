@@ -53,8 +53,8 @@
                 requirements */
 
 :root > * {
-  --md-primary-fg-color: #3040b2;
-  --md-primary-fg-color--light: #3040b2;
+  --md-primary-fg-color: #3020c2;
+  --md-primary-fg-color--light: #3020c2;
   --md-primary-fg-color--dark: #3040b2;
 }
 
@@ -179,16 +179,20 @@
   color: #dedede; /* Custom gray/muted color for output */
 }
 /* Numeric output text */
+.highlight .m,
 .highlight .mi {
   color: #dedede; /* Custom gray/muted color for output */
 }
-.highlight .m {
-  color: #dedede; /* Custom gray/muted color for output */
+
+/* Operators - purple */
+.highlight .o,
+.highlight .p {
+  color: #ff88ff;
 }
 
 /* Shell Variables */
 .highlight .nv {
-  color: #ffd687; /* Orange for environment/shell variables */
+  color: #ffe697; /* Orange for environment/shell variables */
 }
 .highlight .c,
 .highlight .c1,

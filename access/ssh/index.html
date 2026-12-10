@@ -6886,35 +6886,33 @@ Over time, the ability to launch applications via a web interface will increase,
 <p>As an aside, there are commonly 3 factors that can be used when authenticating in the Cybersecurity world. These are, Something you Know, Something you Have, and Something you Are.  The 2 factors we're using on JHPCE are "Something you Know" (a password), and "Somthing you Have" (your one-time-use code from Google Authenticator). An example of methods that use "Something you Are" would be a fingerprint scanner or the Apple's Face ID.</p>
 <p>You can also allow the use of SSH keys to help smooth the login process with a passwordless process.  Please see <a href="https://jhpce.jhu.edu/access/ssh#ssh-keys">the section below</a> for more details on SSH keys.</p>
 <p>Here is what a normal ssh connection looks like to login to the jhcpe01.jhsph.edu login node as user "bsmith", coming from his Mac named "Bobs-Mac".</p>
-<pre><code>
-[bobsmith@Bobs-Mac ~] $ <b>ssh bsmith@jhpce01.jhsph.edu </b>
-(bsmith@jhpce01.jhsph.edu) Password: <i>Bob types his JHPCE password</i>
-(bsmith@jhpce01.jhsph.edu) Verification code: <i>Bob types the 6-digit code from Google Authenticator</i>
-Last failed login: Mon Apr  7 09:42:08 EDT 2025 from 174.172.134.59 on ssh:notty
-Last login: Mon Apr  7 09:23:33 2025 from 174.172.134.59
------------------------------------------------------------
-Use of this system constitutes agreement to adhere to all
-applicable JHU and JHSPH network and computer use policies.
------------------------------------------------------------
-
-Need Help? bitsupport@lists.jh.edu for SLURM, cluster, storage & login issues
-           bithelp@lists.jh.edu for application issues: R/SAS/python/modules...
-
-The SLURM shared partition is currently at 85% core usage and 70% RAM usage.
---------------------------------------------------------------------
-DISK: Compression is enabled in our ZFS file systems like /users & /dcs05
-DISK: You don't need to compress your files unless you want to use _very_
-DISK: high compression levels or transfer them outside of the cluster.
---------------------------------------------------------------------
---------------------------------------
-     Your Home Directory Usage        
-Username     Space Used         Quota     
-bsmith       21G                100G      
---------------------------------------
-
-[bsmith@jhpce01 ~]$ 
-</code></pre>
-
+<div class="language-console highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">[bobsmith@Bobs-Mac ~] $ </span>ssh<span class="w"> </span>bsmith@jhpce01.jhsph.edu<span class="w"> </span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp gp-VirtualEnv">(bsmith@jhpce01.jhsph.edu)</span> <span class="go">Password: # Bob types his JHPCE password</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp gp-VirtualEnv">(bsmith@jhpce01.jhsph.edu)</span> <span class="go">Verification code: # Bob types the 6-digit code from Google Authenticator</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="go">Last failed login: Mon Apr  7 09:42:08 EDT 2025 from 174.172.134.59 on ssh:notty</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="go">Last login: Mon Apr  7 09:23:33 2025 from 174.172.134.59</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="go">-----------------------------------------------------------</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="go">Use of this system constitutes agreement to adhere to all</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="go">applicable JHU and JHSPH network and computer use policies.</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="go">-----------------------------------------------------------</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="go">Need Help? bitsupport@lists.jh.edu for SLURM, cluster, storage &amp; login issues</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="go">           bithelp@lists.jh.edu for application issues: R/SAS/python/modules...</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="go">The SLURM shared partition is currently at 85% core usage and 70% RAM usage.</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="go">--------------------------------------------------------------------</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="go">DISK: Compression is enabled in our ZFS file systems like /users &amp; /dcs05</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="go">DISK: You don't need to compress your files unless you want to use _very_</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="go">DISK: high compression levels or transfer them outside of the cluster.</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="go">--------------------------------------------------------------------</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="go">--------------------------------------</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="go">     Your Home Directory Usage        </span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="go">Username     Space Used         Quota     </span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="go">bsmith       21G                100G      </span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="go">--------------------------------------</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="gp">[bsmith@jhpce01 ~]$ </span>
+</span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Please note that <mark class="critic">when typing the "Password" and "Verification Code", the cursor does not move</mark>.  This is a security mechanism to prevent someone from watching what you are typing.  The computer is seeing what you are typing even if it isn't being displayed back. If you think you made a mistake while typing, entering the key combination <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-u">U</kbd></span> will erase everything so you can start over.</p>
@@ -6930,56 +6928,51 @@ bsmith       21G                100G
 <p>For Windows users using MobaXterm, please see this <a href="https://jhpce.jhu.edu/access/mobaxterm/#optional-setting-up-ssh-keys-in-mobaxterm">guide on our site in the Mobaxterm section</a></p>
 <p>For command line users, you can use the following steps:</p>
 <p>1) Generate your private and public keys on your local system, run "ssh-keygen -t ecdsa".  When asked "Enter file in which to save the key", you should use the default answer. When asked to enter a passphrase, please choose a secure passphrase/password to securely store your keys.</p>
-<pre><code>
-[bobsmith@Bobs-Mac ~] $ <b>ssh-keygen -t ecdsa </b>
-Generating public/private ecdsa key pair.
-Enter file in which to save the key (/Users/BobSmith/.ssh/id_ecdsa): 
-Enter passphrase (empty for no passphrase): <i>Passphrase Entered</i>
-Enter same passphrase again: <i>Passphrase Entered</i>
-Your identification has been saved in /Users/BobSmith/.ssh/id_ecdsa
-Your public key has been saved in /Users/BobSmith/.ssh/id_ecdsa.pub
-The key fingerprint is:
-SHA256:uyy1HdCMcwNMSHLk2cKsc0Tn bobsmith@Bobs-Mac.local
-The key's randomart image is:
-+---[ECDSA 256]---+
-| *AB.  .o ..     |
-. . .
-|    o .   .  .   |
-|     .   A.o.    |
-+----[SHA256]-----+
-</code></pre>
-
-<p>2) Run "ssh-agent" and "ssh-add" to enable ssh-agent on your local system.  This will enble you to use your keys without having to use your Passphrase every time you use them.  You will need to run these 2 commands each time you reboot your local system.</p>
-<pre><code>
-[bobsmith@Bobs-Mac ~] $ <b>ssh-agent</b>
-SSH_AUTH_SOCK=/var/folders/xb/8jxv_1495w7f7ym9w89ksg8m0000gn/T//ssh-IAaQtZb85RG5/agent.63154; export SSH_AUTH_SOCK;
-SSH_AGENT_PID=63155; export SSH_AGENT_PID;
-echo Agent pid 63155;
-
-[bobsmith@Bobs-Mac ~] $ <b>ssh-add </b>
-Enter passphrase for /Users/bobsmith/.ssh/id_ecdsa: ***Passphrase Entered***
-Identity added: /Users/bobsmith/.ssh/id_ecdsa (bobsmith@Bobs-Mac.local)
-</code></pre>
-<p>3) Copy your ssh public key up to the JHPCE cluster.  Please be sure to replace the "bsmith" in the example below with your JHPCE login ID.</p>
-<pre><code>
-[bobsmith@Bobs-Mac ~] $ <b>cat ~/.ssh/id_ecdsa.pub | ssh bsmith@jhpce01.jhsph.edu 'cat >> ~/.ssh/authorized_keys'</b>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="gp">[bobsmith@Bobs-Mac ~] $ </span>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ecdsa<span class="w"> </span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="go">Generating public/private ecdsa key pair.</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="go">Enter file in which to save the key (/Users/BobSmith/.ssh/id_ecdsa): </span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="go">Enter passphrase (empty for no passphrase): # Passphrase Entered</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="go">Enter same passphrase again: # Passphrase Entered</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="go">Your identification has been saved in /Users/BobSmith/.ssh/id_ecdsa</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="go">Your public key has been saved in /Users/BobSmith/.ssh/id_ecdsa.pub</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="go">The key fingerprint is:</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="go">SHA256:uyy1HdCMcwNMSHLk2cKsc0Tn bobsmith@Bobs-Mac.local</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="go">The key's randomart image is:</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="go">+---[ECDSA 256]---+</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="go">| *AB.  .o ..     |</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="go">. . .</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="go">|    o .   .  .   |</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="go">|     .   A.o.    |</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="go">+----[SHA256]-----+</span>
+</span></code></pre></div>
+<p>2) Run "ssh-agent" and "ssh-add" to enable ssh-agent on your local system.  This will enble you to use your keys without having to use your Passphrase every time you use them.  You will need to run these 2 commands each time you reboot your local system.
+<div class="language-console highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gp">[bobsmith@Bobs-Mac ~] $ </span>ssh-agent
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="go">SSH_AUTH_SOCK=/var/folders/xb/8jxv_1495w7f7ym9w89ksg8m0000gn/T//ssh-IAaQtZb85RG5/agent.63154; export SSH_AUTH_SOCK;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="go">SSH_AGENT_PID=63155; export SSH_AGENT_PID;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="go">echo Agent pid 63155;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="gp">[bobsmith@Bobs-Mac ~] $ </span>ssh-add<span class="w"> </span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="go">Enter passphrase for /Users/bobsmith/.ssh/id_ecdsa: ***Passphrase Entered***</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="go">Identity added: /Users/bobsmith/.ssh/id_ecdsa (bobsmith@Bobs-Mac.local)</span>
+</span></code></pre></div></p>
+<p>3) Copy your ssh public key up to the JHPCE cluster.  Please be sure to replace the "bsmith" in the example below with your JHPCE login ID.
+```console&lt;
+[bobsmith@Bobs-Mac ~] $ <b>cat ~/.ssh/id_ecdsa.pub | ssh bsmith@jhpce01.jhsph.edu 'cat &gt;&gt; ~/.ssh/authorized_keys'</b>
 (bsmith@jhpce01.jhsph.edu) Password: <i>Enter your JHPCE Password</i>
 (bsmith@jhpce01.jhsph.edu) Verification code: <i>Enter your Google Authenticator Code</i>
 Bobs-Mac$
-</code></pre>
-<p>4) Now you should be able to login without having to use your JHPCE password and verification code.</p>
-<pre><code>
-[bobsmith@Bobs-Mac ~] $ <b>ssh bsmith@jhpce01.jhsph.edu </b>
-Last failed login: Mon Apr  7 09:42:08 EDT 2025 from 174.172.134.59 on ssh:notty
-Last login: Mon Apr  7 09:23:33 2025 from 174.172.134.59
-Use of this system constitutes agreement to adhere to all
-applicable JHU and JHSPH network and computer use policies.
-
-. . .
-
-[bsmith@jhpce01 ~]$ 
-</code></pre>
-
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>4) Now you should be able to login without having to use your JHPCE password and verification code.
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>```console
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>[bobsmith@Bobs-Mac ~] $ &lt;b&gt;ssh bsmith@jhpce01.jhsph.edu &lt;/b&gt;
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>Last failed login: Mon Apr  7 09:42:08 EDT 2025 from 174.172.134.59 on ssh:notty
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>Last login: Mon Apr  7 09:23:33 2025 from 174.172.134.59
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>Use of this system constitutes agreement to adhere to all
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>applicable JHU and JHSPH network and computer use policies.
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>. . .
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>[bsmith@jhpce01 ~]$ 
+</span></code></pre></div></p>
 <h3 id="jhpce-python-tool-for-ssh-key-setup">JHPCE Python Tool for SSH Key Setup<a class="headerlink" href="#jhpce-python-tool-for-ssh-key-setup" title="Anchor link to this section for reference">&para;</a></h3>
 <p>Brian Caffo has written some python tools for managing ssh keys in a git repository at
 https://github.com/jhpce-jhu/jhpce-python. You can install this git repo on your local system and go through the steps at
@@ -6999,7 +6992,7 @@ https://colab.research.google.com/drive/1I8VjmDDO86Qj0jJYMmDlZWrAoZwVLrpj?usp=sh
 <ul>
 <li>First, on your local laptop/desktop, open a terminal and <code>cd</code> into your home directory  and invoke the ssh key generator:</li>
 </ul>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ssh-keygen -t ecdsa
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ssh-keygen -t ecdsa
 </span></code></pre></div>
 <ul>
 <li>You will be prompted for a passphrase.  For security reasons, we require that you use a passphrase to protect your key.  This prevents someone who gets access to your private key file from being able to use it!!!!! For the other questions, you can select the default values.</li>
@@ -7009,13 +7002,13 @@ https://colab.research.google.com/drive/1I8VjmDDO86Qj0jJYMmDlZWrAoZwVLrpj?usp=sh
 <li>If there is no <code>~/.ssh</code> directory in the remote host, you will need to login to the remote host and create one. Note, attempting to connect to another host, like <code>ssh github.com</code>, will create one if it isn't there already. </li>
 <li>You can perform the copy and append operations in one line as follows;</li>
 </ul>
-<p><div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>cat ~/.ssh/id_ecdsa.pub | ssh &lt;your_userid&gt;@jhpce01.jhsph.edu 'cat &gt;&gt; ~/.ssh/authorized_keys'
+<p><div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>cat ~/.ssh/id_ecdsa.pub | ssh &lt;your_userid&gt;@jhpce01.jhsph.edu 'cat &gt;&gt; ~/.ssh/authorized_keys'
 </span></code></pre></div>
 + Where you replace <code>&lt;your_userid&gt;</code> with your JHPCE userid and where you enter your JHPCE password when you are prompted for it by ssh.
 + To test that everything is working you should be able to log into the remote host from your local host with the following command<code>ssh &lt;your_userid&gt;@jhpce01.jhsph.edu</code>.
 + When you start ssh, you will be prompted for the passphrase that you used to protect your key.  To avoid having to enter your passphrase every time you use ssh, you can use the <code>ssh-agent</code> program.  To use <code>ssh-agent</code>, run</p>
-<p><div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ssh-add
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>ssh-agent
+<p><div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>ssh-add
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>ssh-agent
 </span></code></pre></div>
 The ssh-agent will remain active for as long as your desktop or laptop is up and running.  If you reboot your desktop/laptop, you will need to rerun the ssh-add and ssh-agent commands.</p>
 <h4 id="ssh-keys-nitty-gritty-details">SSH Keys Nitty Gritty Details<a class="headerlink" href="#ssh-keys-nitty-gritty-details" title="Anchor link to this section for reference">&para;</a></h4>
@@ -7133,47 +7126,47 @@ configuration page</a>.</p>
 <li>some (optional) settings meant to apply to all hosts not previously specified, in a stanza which begins with a line <code>Host *</code></li>
 </ol>
 <h4 id="general-settings">General Settings<a class="headerlink" href="#general-settings" title="Anchor link to this section for reference">&para;</a></h4>
-<p><div class="language-Shell highlight"><span class="filename">Useful general macOS ~/.ssh/config file settings</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>EnableEscapeCommandline<span class="w"> </span>yes<span class="w"> </span><span class="c1"># Needed for recent macOS if you want to issue an SSH escape,</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="c1">#.      to create or close a tunnel for example</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>ForwardX11<span class="w"> </span>yes<span class="w">        </span><span class="c1"># Equiv to "-X" arg</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>ForwardX11Trusted<span class="w"> </span>yes<span class="w"> </span><span class="c1"># Equiv to "-Y" arg</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>XAuthLocation<span class="w"> </span>/opt/X11/bin/xauth<span class="w">  </span><span class="c1"># only include if needed</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1"># These are for users of public keys</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>UseKeychain<span class="w"> </span>yes<span class="w">       </span><span class="c1"># look for passphrases for public keys in macOS keychain</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>AddKeysToAgent<span class="w"> </span>yes<span class="w">    </span><span class="c1"># store passphrases for public keys in macOS keychain</span>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="c1"># These keys are tried in order when logging in, and are loaded by your SSH agent</span>
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>IdentityFile<span class="w"> </span>~/.ssh/id_ecdsa
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>IdentityFile<span class="w"> </span>~/.ssh/id_rsa
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>ForwardAgent<span class="w"> </span>yes<span class="w">      </span><span class="c1"># Equiv to the "-A" arg. For ssh'ing from 1 to 2 to 3. </span>
+<p><div class="language-Shell highlight"><span class="filename">Useful general macOS ~/.ssh/config file settings</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>EnableEscapeCommandline<span class="w"> </span>yes<span class="w"> </span><span class="c1"># Needed for recent macOS if you want to issue an SSH escape,</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="c1">#.      to create or close a tunnel for example</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>ForwardX11<span class="w"> </span>yes<span class="w">        </span><span class="c1"># Equiv to "-X" arg</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>ForwardX11Trusted<span class="w"> </span>yes<span class="w"> </span><span class="c1"># Equiv to "-Y" arg</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>XAuthLocation<span class="w"> </span>/opt/X11/bin/xauth<span class="w">  </span><span class="c1"># only include if needed</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="c1"># These are for users of public keys</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>UseKeychain<span class="w"> </span>yes<span class="w">       </span><span class="c1"># look for passphrases for public keys in macOS keychain</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>AddKeysToAgent<span class="w"> </span>yes<span class="w">    </span><span class="c1"># store passphrases for public keys in macOS keychain</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="c1"># These keys are tried in order when logging in, and are loaded by your SSH agent</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>IdentityFile<span class="w"> </span>~/.ssh/id_ecdsa
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>IdentityFile<span class="w"> </span>~/.ssh/id_rsa
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>ForwardAgent<span class="w"> </span>yes<span class="w">      </span><span class="c1"># Equiv to the "-A" arg. For ssh'ing from 1 to 2 to 3. </span>
 </span></code></pre></div>
-<div class="language-Shell highlight"><span class="filename">Keeping X11 forwarding enabled</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ForwardX11Timeout<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="c1"># disables the timeout, which is by default 20mins</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">                    </span><span class="c1"># you can also set it to a time value like "336h" (2 weeks)</span>
+<div class="language-Shell highlight"><span class="filename">Keeping X11 forwarding enabled</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>ForwardX11Timeout<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="c1"># disables the timeout, which is by default 20mins</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">                    </span><span class="c1"># you can also set it to a time value like "336h" (2 weeks)</span>
 </span></code></pre></div></p>
-<div class="language-Shell highlight"><span class="filename">Keeping connections alive - method one</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ServerAliveInterval<span class="w"> </span><span class="m">15</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>ServerAliveCountMax<span class="w"> </span><span class="m">30</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># These values mean that your client ssh program will send a message to the server</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># every 15 seconds, and not decide that a remote server is unresponsive until</span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># (15*30)=450 seconds</span>
+<div class="language-Shell highlight"><span class="filename">Keeping connections alive - method one</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ServerAliveInterval<span class="w"> </span><span class="m">15</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>ServerAliveCountMax<span class="w"> </span><span class="m">30</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="c1"># These values mean that your client ssh program will send a message to the server</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="c1"># every 15 seconds, and not decide that a remote server is unresponsive until</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="c1"># (15*30)=450 seconds</span>
 </span></code></pre></div>
-<div class="language-Shell highlight"><span class="filename">Keeping connections alive - method two</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>TCPKeepAlive<span class="w"> </span>no
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="c1"># TCPKeepAlive defaults to YES, so you have to intentionally disable it.</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># The author of this web page chose to disable TCPKeepAlive at one time (and then</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1"># used the earlier method for many years happily) because it seemed to be the case</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="c1"># that with it enabled, ssh sessions would die if the connection dropped even</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="c1"># briefly.</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="c1"># It is unclear how long SSH waits if TCPKeepAlive is yes. The output of this</span>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="c1"># command may give clues, at least on Linux computers:</span>
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="c1">#     grep -T . /proc/sys/net/ipv4/tcp_keepalive*</span>
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="c1"># In any case, normal users cannot change the duration if they use TCPKeepAlive yes</span>
+<div class="language-Shell highlight"><span class="filename">Keeping connections alive - method two</span><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>TCPKeepAlive<span class="w"> </span>no
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="c1"># TCPKeepAlive defaults to YES, so you have to intentionally disable it.</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1"># The author of this web page chose to disable TCPKeepAlive at one time (and then</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="c1"># used the earlier method for many years happily) because it seemed to be the case</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="c1"># that with it enabled, ssh sessions would die if the connection dropped even</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="c1"># briefly.</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="c1"># It is unclear how long SSH waits if TCPKeepAlive is yes. The output of this</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="c1"># command may give clues, at least on Linux computers:</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="c1">#     grep -T . /proc/sys/net/ipv4/tcp_keepalive*</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="c1"># In any case, normal users cannot change the duration if they use TCPKeepAlive yes</span>
 </span></code></pre></div>
 <h4 id="host-specific-settings">Host-specific Settings<a class="headerlink" href="#host-specific-settings" title="Anchor link to this section for reference">&para;</a></h4>
 <p>Optional.</p>
 <p>You can specify stanzas for specific hosts in order to create short aliases for those destinations, indicate the username you use there, and control which public key is used for access. (It is recommended to use different keys for different organizations.)</p>
-<div class="language-Shell highlight"><span class="filename">Per-host definitions for convenience</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Host<span class="w"> </span>jhpce01<span class="w"> </span>j1<span class="w"> </span>jhpce01.jhsph.edu
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span>Hostname<span class="w"> </span>jhpce01.jhsph.edu
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span>User<span class="w"> </span>your-cluster-username
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span>ForwardX11<span class="w"> </span>yes
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span>IdentityFile<span class="w"> </span>~/.ssh/id_ecdsa.jhpce
+<div class="language-Shell highlight"><span class="filename">Per-host definitions for convenience</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Host<span class="w"> </span>jhpce01<span class="w"> </span>j1<span class="w"> </span>jhpce01.jhsph.edu
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span>Hostname<span class="w"> </span>jhpce01.jhsph.edu
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span>User<span class="w"> </span>your-cluster-username
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span>ForwardX11<span class="w"> </span>yes
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">    </span>IdentityFile<span class="w"> </span>~/.ssh/id_ecdsa.jhpce
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">The above stanza allows you to use this command</p>
@@ -7183,9 +7176,9 @@ configuration page</a>.</p>
 </div>
 <h4 id="host-related-settings">Host-related Settings<a class="headerlink" href="#host-related-settings" title="Anchor link to this section for reference">&para;</a></h4>
 <p>Optional.</p>
-<div class="language-Shell highlight"><span class="filename">Host-related definitions for all hosts not explicitly mentioned earlier</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Host<span class="w"> </span>*
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span>ForwardX11<span class="w"> </span>no
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span>IdentityFile<span class="w"> </span>~/.ssh/id_ecdsa.my-general-key
+<div class="language-Shell highlight"><span class="filename">Host-related definitions for all hosts not explicitly mentioned earlier</span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Host<span class="w"> </span>*
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span>ForwardX11<span class="w"> </span>no
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span>IdentityFile<span class="w"> </span>~/.ssh/id_ecdsa.my-general-key
 </span></code></pre></div>
 
 
@@ -7207,7 +7200,7 @@ configuration page</a>.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 03:21:58 UTC">December 10, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 21:32:33 UTC">December 10, 2026</span>
   </span>
 
     
