@@ -32,9 +32,9 @@
 /* ==========================================
    COLOR STYLING OPTIONS
    ========================================== */
-.md-footer-meta { 
+/* .md-footer-meta { 
   background-color: color(srgb 0.2511 0.3187 0.7114); 
-} 
+} */
 
 .md-banner { 
   background-color: #ffcc00; 
@@ -57,13 +57,18 @@
   --md-primary-fg-color--light: #101092;
   --md-primary-fg-color--dark: #101092;
   --md-footer-bg-color: #101092;
+  --md-footer-bg-color--dark: #000000; /*This is the copyright bar color */
 }
 
-/* .md-copyright {
-  background-color: #101082;
+/* If you want to set the color of the little rectangle around the copyright
+to something other than --md-footer-bg-color--dark, set it here */
+/*
+.md-copyright {
+  background-color: #010101;
   padding: 0.4rem 0.8rem;
   border-radius: 4px;
-} */
+} 
+*/
 
 /* 2026-12-09 - Changed from 004fff to 00449E to meet "Color contrast does not meet enhanced requirement" requirement */
 .md-content { 
