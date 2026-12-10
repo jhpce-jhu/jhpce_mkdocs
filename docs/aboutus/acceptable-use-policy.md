@@ -171,4 +171,4 @@ If you have questions about this policy, please contact us at [Bitsupport](mailt
 ??? note "Revision history"
     | Version | Date | Description |
     |---|---|---|
-    | 1.0 | [2027-01-01] | Initial publication |
+    | 1.0 | [2027-01-01] | Initial publication - written largely by Claude |

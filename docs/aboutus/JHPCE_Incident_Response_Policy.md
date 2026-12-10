@@ -133,6 +133,6 @@ For questions about this page or the incident response process, contact [bitsupp
     | | |
     |---|---|
     | **Policy ID** | JHPCE-SEC-001 |
-    | **Owner** | JHPCE Director / Systems Administration Team |
+    | **Owner** | JHPCE Director / Systems Administration Team / written largely by Claude|
     | **Effective date** | 2027-01-01 |
     | **Next review** | 2028-01-01 |
