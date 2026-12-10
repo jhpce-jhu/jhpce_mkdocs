@@ -38,7 +38,7 @@ You can create data files with `sacct` and process them with `reportseff`
 Home page for more information: [https://github.com/troycomi/reportseff](https://github.com/troycomi/reportseff)
 
 !!! Example "Example reportseff output"
-    ``` title="Show my COMPLETED jobs between noon and now, adding 2 fields"
+    ```console title="Show my COMPLETED jobs between noon and now, adding 2 fields"
     module load reportseff
     export LESS="-R"
     
