@@ -152,7 +152,7 @@ Report promptly, and do not wait to gather details, if you notice:
 | General security concern | bitsupport@lists.jhu.edu |
 | Compromised JHU credentials | incident@jhu.edu |
 
-Good-faith reports are always welcome. We will not penalize you for reporting your own mistake promptly. Please do not attempt to investigate or "clean up" a suspected compromise yourself, as that can destroy evidence. Our handling of incidents is described in the [JHPCE Incident Response Policy](https://[insert-link]).
+Good-faith reports are always welcome. We will not penalize you for reporting your own mistake promptly. Please do not attempt to investigate or "clean up" a suspected compromise yourself, as that can destroy evidence. Our handling of incidents is described in the [JHPCE Incident Response Policy](https://jhpce.jhu.edu/).
 
 ## 10. Service Disclaimer
 
