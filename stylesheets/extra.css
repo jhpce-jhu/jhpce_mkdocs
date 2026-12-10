@@ -53,9 +53,10 @@
                 requirements */
 
 :root > * {
-  --md-primary-fg-color: #2010b2;
-  --md-primary-fg-color--light: #2010b2;
+  --md-primary-fg-color: #101092;
+  --md-primary-fg-color--light: #101092;
   --md-primary-fg-color--dark: #3040b2;
+  --md-footer-bg-color: #101092;
 }
 
 /* 2026-12-09 - Changed from 004fff to 00449E to meet "Color contrast does not meet enhanced requirement" requirement */
