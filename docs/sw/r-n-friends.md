@@ -201,7 +201,10 @@ You can run `RStudio Server` via the JADE Open OnDemand server [https://jade-ond
     2. **Delete the Interactive Session:** Return to the Open OnDemand dashboard and click on the My Interactive Sessions tab. Find your running RStudio job and click the red Delete (or Cancel) button.
 
 ### Running RStudio Server via a script - JHPCE cluster
-
+<!--
+We create a short anchor tag name to use instead of all of the text in the section name:
+-->
+[](){#rstudioserverscript}
 <!--
 Depending on which cluster you are using, run one of the following two scripts after starting an interactive session and landing on a compute node. (The discussion below assumes that you are on the jhpce cluster.) 
 
@@ -217,12 +220,14 @@ The need to work with the SSH tunnel is what makes this task more complicated th
 
 At a high level, the steps are:
 
-1. logging into the cluster,
+1. logging into the cluster (using a specific ssh option),
 2. launching an interactive SLURM job to a compute node (allocating enough memory & CPU cores to be able to accomodate the data you are about to process),
 3. running the `jhpce-rstudio-server` script.
 4. The script will tell you the name of the compute node that SLURM allocated to your job, and the remote web server's TCP/IP port number that is listening on that node for your connection.
 5. You use that info to add a tunnel to the ssh session.
 6. You enter into your browser a URL which will traverse the tunnel.
+7. You do your research.
+8. Finally you quit the script.
 
 !!! Caution
     - The unique TCP/IP port number used is based on the `uid` number of your account. You cannot run two sessions in parallel.
@@ -231,19 +236,25 @@ At a high level, the steps are:
     - We have a number of versions of the script -- you might need to use an older one because of R version issues. (Run this command to change directory so you can inspect those other scripts: cd `which jhpce-rstudio-server`)
 
 #### SSH CLI: For Mac or Linux computers:
+[](){#rstudioserverscript-cli}
 
-Tunnels are added to existing connections by telling the SSH program to pause sending your keystrokes to the remote computer. To add this tunnel, first type `~C` (while holding down SHIFT, press “~” then “C”).  The ~C is used to send an interrupt to your ssh session.  The ~C will likely not show up, but you should see an “ssh>” prompt as a result.  At this “ssh>” prompt you activate the tunnel by typing  -L XXXXX:compute-YYY:XXXXX  .  This will allow your laptop/desktop to access the compute node compute-YYY on port XXXXX (in the above example, the port used was 12345 and the compute node used was compute-012).
+Tunnels (aka 'local forwards') are added to existing connections by telling the SSH program to pause sending your keystrokes to the remote computer and go to an `ssh>` prompt. This is done by using a specific key combination, which is an _SSH escape sequence_.
+
+That _sequence does not work_ in more recent versions of OpenSSH, (such as found in macOS 15.7 and later) and in the Windows Powershell _unless_ your original login into the cluster included the specific option `-o EnableEscapeCommandline=yes`. (You can add `EnableEscapeCommandline yes` to your `~/.ssh/config` (inside a `Host` stanza) on your computer so it is always on.)
+
+To add this tunnel, first type `~C` (while holding down SHIFT, press “~” then “C”  ++tilde+shift+c++).  This escape sequence takes you to the  “ssh>” prompt.  There you activate the tunnel by typing  `-L XXX:compute-YYY:XXX`.  This will allow your laptop/desktop to access the compute node compute-YYY on port XXX (fill in your particular specifics).
+
+When you have finished your work, you tell the `jhpce-rstudio-server` script to end by entering ++control+c++.
 
 !!! tip "The capitalization of the letter c"
-    In UNIX command line, such as `Terminal.app` on a Mac, you send interrupt signals to a running foreground program using the key combination ++control+c++ This is historically written as `^C` or `CTRL-C` (or `CONTROL-C` etc).  {==Note that you DO NOT actually use the SHIFT key to capitalize the C.==} The way it is written is misleading. It is simply a historical convention dating back to the time when computer keyboards and software *only used capitalized letters*.  {==You do NOT type ++control+shift+c++ ==} to send signals. However this `^C` is the way it has been written for decades, and we will do so. You will see this notation in web pages and web search results.
-    
-!!! warning
-    However, you DO need to capitalize the letter `c` when trying to send an SSH _command_ to the ssh program on Mac or Linux computers. The key combination for issuing an SSH command is `~ SHIFT c` or ++tilde+shift+c++
-
+    The letter 'c' is capitalized when used in an ssh escape sequence, but not when sending signal sequences.
+    In the UNIX command line, such as `Terminal.app` on a Mac, you send "interrupt signals" to a running "foreground" program using the key combination ++control+c++ This is historically written as `^C` or `CTRL-C` (or `CONTROL-C` etc).  {==Note that you DO NOT actually use the SHIFT key to capitalize the C.==}
+    The way it is written is misleading. It is simply a historical convention dating back to the time when computer keyboards and software *only used capitalized letters*.  However this `^C` is the way it has been written for decades, and we will do so. You will see this notation in web pages and web search results.
 
 #### SSH in a GUI: For the Windows MobaXterm or other such programs:
+[](){#rstudioserverscript-gui}
 
-If you connected to the JHPCE cluster with MobaXterm from a Windows-based system or SAFE desktop, you should ignore the first step (entering ~C and adding the local tunnel). 
+If you connected to the JHPCE cluster with MobaXterm from a Windows-based system or SAFE desktop, you should ignore the first step used on command lines (entering `~C` and adding the local tunnel). 
 
 Instead, you will need to  add a tunnel from MobaXterm. Other GUI SSH programs will have their own way (or not support tunneling).
 

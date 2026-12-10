@@ -3,11 +3,15 @@
    
 ## SSH Basics
 
-Access to the JHPCE cluster requires the use of SSH. Over time, the ability to launch applications via a web interface will increase, but for the foreseeable future you will need to be able to SSH in and then use command line UNIX skills to do your work.
+Access to the JHPCE clusters require the use of SSH unless you work with one of our web portals. 
 
-SSH stands for Secure SHell. SSH is actually a set of internet standard protocols. Programs implementing these protocols include both command line interface (CLI) tools and those with graphic user interfaces (GUI).  They all enable you to make secure, encrypted connections from one computer to the next.  In our case, ssh allows you to create an encrypted connection between you local system and the JHPCE login nodes (jhpce01.jhsph.edu and jhpce03.jhsph.edu), so that you can run a Unix Shell on the JHPCE cluster.
+<!--
+Over time, the ability to launch applications via a web interface will increase, but for the foreseeable future you will need to be able to SSH in and then use command line UNIX skills to do your work.
+-->
 
-Depending on the kind of operating system your computer uses, you may or may not need to install SSH software. Apple Macs come with CLI SSH tools pre-installed. You use them by entering commands in the Terminal app.  You can install GUI apps from various vendors, but we will only discuss the CLI tools except for some file transfer GUI programs.  On a Windows system you will need to install an ssh client.  We recommend the excellent GUI program MobaXterm. [Here is a document](mobaxterm.md) describing how to use it. There are other programs, such as the [PuTTY](https://en.wikipedia.org/wiki/PuTTY) family of tools and [WinSCP](https://en.wikipedia.org/wiki/WinSCP).
+SSH stands for Secure SHell. SSH is actually a set of internet standard protocols. Programs implementing these protocols include both command line interface (CLI) tools and those with graphic user interfaces (GUI).  They all enable you to make secure, encrypted connections from one computer to the next.  In our case, ssh allows you to create an encrypted connection between you local system and the our login and transfer nodes (such as jhpce03.jhsph.edu or jade01.jhsph.edu), so that you can run a Unix commands on the cluster.
+
+Depending on the kind of operating system your computer uses, you may or may not need to install SSH software. Apple Macs come with CLI SSH tools pre-installed. You use them by entering commands in the Terminal app.  You can install GUI apps from various vendors, but we will only discuss the CLI tools except for some file transfer GUI programs.  On older Windows systems (before Windows 11) you will need to install an ssh client.  We recommend the excellent GUI program MobaXterm. [Here is a document](mobaxterm.md) describing how to use it. There are other programs, such as the [PuTTY](https://en.wikipedia.org/wiki/PuTTY) family of tools and [WinSCP](https://en.wikipedia.org/wiki/WinSCP).
 
 ### One Time Passwords
 By default, we use "2 Factor Authentication" in order to authenticate you access when you ssh into the JHPCE cluster.  This means that we will ask for 2 pieces of infomation instead of just 1.  Secifically, you will be asked for:
@@ -27,10 +31,10 @@ Here is what a normal ssh connection looks like to login to the jhcpe01.jhsph.ed
 (bsmith@jhpce01.jhsph.edu) Verification code: <i>Bob types the 6-digit code from Google Authenticator</i>
 Last failed login: Mon Apr  7 09:42:08 EDT 2025 from 174.172.134.59 on ssh:notty
 Last login: Mon Apr  7 09:23:33 2025 from 174.172.134.59
-🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸
+-----------------------------------------------------------
 Use of this system constitutes agreement to adhere to all
 applicable JHU and JHSPH network and computer use policies.
-🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸 🌸
+-----------------------------------------------------------
 
 Need Help? bitsupport@lists.jh.edu for SLURM, cluster, storage & login issues
            bithelp@lists.jh.edu for application issues: R/SAS/python/modules...
@@ -51,27 +55,24 @@ bsmith       21G                100G
 </code></pre>
 
 !!! Note
-    Please note that when typing the "Password" and "Verification Code", the cursor does not move.  This is a security mechanism to prevent someone from watching what you are typing.  The computer is seeing what you are typing even if it isn't being displayed back.
+    Please note that {==when typing the "Password" and "Verification Code", the cursor does not move==}.  This is a security mechanism to prevent someone from watching what you are typing.  The computer is seeing what you are typing even if it isn't being displayed back. If you think you made a mistake while typing, entering the key combination ++control+u++ will erase everything so you can start over.
 
-If you have entered your credentials correctly, you will see a login banner for the JHPCE cluster, and you will be sitting at a shell prompt on the login node.  However, if you are prompted for “Password:” again, you likely mistyped either your password or Verification Code, and you should wait until your Google Authenticator code changes (it changes every 30 seconds) and you will need to try logging in again.
+If you have entered your credentials correctly, you will see a login banner for the cluster, and you will be sitting at a shell prompt on the login node.  However, if you are prompted for “Password:” again, you likely mistyped either your password or Verification Code, and you should wait until your Google Authenticator code changes (it changes every 30 seconds) and you will need to try logging in again.
 
 Here are some things to check if you are unable to ssh into the JHPCE cluster:
-- Please make sure that you are using the password for the JHPCE cluster, and not your some other password, like you JHED or laptop password.
-- Please make sure you are using your JHPCE login ID. This is different from your JHED ID.
+- Please make sure that you are using the username and password for the JHPCE cluster, not those from other databases such as your JHED or laptop credentials.
 - Please make sure you are using the Google Authenticator entry for the JHPCE cluster, and not some other system.
 
-If you have had several unsuccessful login attempts, your local system will be blocked by the login node.  Further attempts to ssh into the login node will likely give you a “Connection Refused” message, you will need to wait 10 minutes before trying to login again.  It you are certain you are using all of the right information for your login, and don't want to wait 10 minutes, you can try our second login node, jhpce03.jhsph.edu.
+{==If you have had several unsuccessful login attempts, your local system will be blocked by the login node.==}  Further attempts to ssh into the login node will likely give you a “Connection Refused” message, you will need to wait 10 minutes before trying to login again.  It you are certain you are using all of the right information for your login, and don't want to wait 10 minutes, you can try our second login node, jhpce03.jhsph.edu. {==Ten minutes is the initial delay for the first 3 failures. The delay increases rapidly on successive failures!==}
 
-If you continue to have login issues, please contact us at bitsupport@lists.jhu.edu.
-
-
+If you continue to have login issues, please contact us at bitsupport@lists.jhu.edu. Please provide enough details for us to know your full context -- what operating system you are using, what network you are coming from, what username you tried to use. Including screenshots can be helpful.
 
 ## SSH Keys
 
 ### SSH Keys Quickstart:
 For Windows users using MobaXterm, please see this [guide on our site in the Mobaxterm section](https://jhpce.jhu.edu/access/mobaxterm/#optional-setting-up-ssh-keys-in-mobaxterm)
 
-For Mac or Windows users, you can use the following steps.
+For command line users, you can use the following steps:
 
 1) Generate your private and public keys on your local system, run "ssh-keygen -t ecdsa".  When asked "Enter file in which to save the key", you should use the default answer. When asked to enter a passphrase, please choose a secure passphrase/password to securely store your keys.
 
@@ -232,7 +233,9 @@ See our document on [X11](x11.md) for instructions on making ssh work to support
 ## Mac-specific Configuration
 
 !!! Note
-    You do not **need** to do ANY configuration for things to work, including running X11. All you need to do is to install the XQuartz package to support X11 window display. (The following material assumes you have installed it, and rebooted afterwards.)
+    You do not **need** to do ANY configuration for most things to work. Exceptions:
+    - to run X11 programs you will have needed to install the XQuartz package. (The following material assumes you have installed it, and rebooted afterwards.)
+    - to pause a connection using the `~C` ssh escape sequence, you will receive the error "commandline disabled" unless you either add `EnableEscapeCommandline yes` to your local `~/.ssh/config` (inside a `Host` stanza), or use the option `-o EnableEscapeCommandline=yes` when running `ssh`.
 
 You can choose to put configuration information into a file in your home directory to make your life easier by, for example, specifying the username of some remote computer if it differs from your local username.  If you do that, then you no longer have to provide that information for every ssh command. {==However, you then need to remember that you have made choices in that file when something doesn't work the way you expect.==}
 
