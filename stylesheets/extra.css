@@ -193,6 +193,19 @@
   color: #58a6ff; /* Blue for commands like echo, export, cd */
   font-weight: 600;
 }
+/* Set shell title color */
+.highlight.language-shell .filename,
+.highlight.language-Shell .filename,
+.highlight.language-bash .filename,
+.highlight.language-sh .filename,
+.md-typeset .shell-title .filename,
+.md-typeset .language-shell .filename,
+.md-typeset .language-bash .filename,
+.md-typeset .language-sh .filename {
+  background-color: #202020; /* Custom background color */
+  color: #eeeeee;            /* Custom text color */
+  border-bottom: 1px solid #4f5b66;
+}
 
 /* Single backticks inline code */
 .md-typeset :not(pre) > code {
