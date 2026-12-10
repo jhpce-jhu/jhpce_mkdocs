@@ -33,7 +33,8 @@ additional system RAM for your program to run. Here is an example of how to
 request a single GPU on the &#8220;gpu&#8221; partition. You can run
 &#8220;nvidia-smi&#8221; to see the GPU that you&#8217;ve been assigned.
 
-<pre><code>[login31 /users/mmill116]$ <strong>srun --pty --x11 --partition gpu --gpus=1 --mem=20G bash </strong>
+```console
+[login31 /users/mmill116]$ <strong>srun --pty --x11 --partition gpu --gpus=1 --mem=20G bash </strong>
 [compute-117 /users/mmill116]$ <strong>nvidia-smi</strong> 
  Tue Nov 28 08:39:23 2023       
  +---------------------------------------------------------------------------------------+
@@ -55,11 +56,10 @@ request a single GPU on the &#8220;gpu&#8221; partition. You can run
  |  No running processes found                                                           |
  +---------------------------------------------------------------------------------------+
 
-</pre>
+```
 
 ### JHPCE GPU nodes and cards
 
-</code>
 As of July 2026, we have the following GPUs available:
 <table>
 <tr>
@@ -161,8 +161,8 @@ You would use the value in the &#8220;GRES Option&#8221; column above to srun or
 
 In the below example, we are requesting an Nvidia Titan V GPU.
 
-<pre>
-<code>[login31 /users/mmill116]$ <strong>srun --pty --x11 --partition gpu --gres=gpu:titanv:1&nbsp; bash</strong>
+```console
+[login31 /users/mmill116]$ <strong>srun --pty --x11 --partition gpu --gres=gpu:titanv:1&nbsp; bash</strong>
 [compute-117 /users/mmill116]$ <strong>nvidia-smi</strong>
  Tue Nov 28 10:50:25 2023&nbsp; &nbsp; &nbsp; &nbsp;
  +---------------------------------------------------------------------------------------+
@@ -184,8 +184,7 @@ In the below example, we are requesting an Nvidia Titan V GPU.
  |=======================================================================================|
  |&nbsp; No running processes found &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; |
  +---------------------------------------------------------------------------------------+ 
-</code>
-</pre>
+```
 
 ### Using node features names
 
@@ -195,9 +194,9 @@ You can specify a single (or a list of) acceptable GPU models using the "--const
 
 This is especially helpful when you want to select a number of GPU models that would be acceptible to you to use.  For example, one could run the folloing to request a node with either an l40s, tesv100, or titanv.
 
-<pre><code>
+```console
 [mmill116@jhpce01 ~]$ srun --pty -p gpu --gpus=1 --constrain="l40s|tesv100|titanv" bash 
-</code></pre>
+```
 
 #### Helpful SLURM job arguments
 
@@ -216,7 +215,8 @@ Below is an example of running an MNIST tensorflow program. The **tensorflow** a
 
 #### MNIST interactive job
 
-<pre><code>[login31 /users/mmill116]$ srun --pty --x11 --partition gpu --gpus=1 --mem=10G bash
+```console
+[login31 /users/mmill116]$ srun --pty --x11 --partition gpu --gpus=1 --mem=10G bash
 [compute-117 /users/mmill116]$ python
 Python 3.9.16 (main, Dec  8 2022, 00:00:00) 
 [GCC 11.3.1 20221121 (Red Hat 11.3.1-4)] on linux
@@ -271,7 +271,8 @@ Epoch 5/5
 >>> model.evaluate(x_test,  y_test, verbose=2)
 313/313 - 1s - loss: 0.0714 - accuracy: 0.9756 - 600ms/epoch - 2ms/step
 [0.07143650203943253, 0.975600004196167]
->>> </code></pre>
+>>> 
+```
 
 #### MNIST batch job
 
@@ -280,7 +281,8 @@ of submitting a batch job to use a GPU, we are creating 2 files, one containing
 the python steps that we used above, and the second containing a shell script
 that will be submitted to SLURM. The Python program looks like:
 
-<pre><code>[login31 /users/mmill116/gpu-test]$ <strong>ls -al
+```console
+[login31 /users/mmill116/gpu-test]$ <strong>ls -al
 </strong> total 496
  drwxr-xr-x    2 mmill116 mmi   4 Nov 28 11:49 .
  drwxr-x---+ 214 mmill116 mmi 412 Nov 28 11:49 ..
@@ -308,13 +310,14 @@ that will be submitted to SLURM. The Python program looks like:
                metrics=['accuracy'])
  model.fit(x_train, y_train, epochs=5)
  model.evaluate(x_test,  y_test, verbose=2)
-</code></pre>
+```
 
 The script that will be used to submit to SLURM looks like. At this point you
 need to include the LD_LIBRARY_PATH environemnt variable if you will be using
 the system version of python:
 
-<pre><code>>[login31 /users/mmill116/gpu-test]$ <strong>cat test-slurm-gpu.sh</strong>
+```console
+[login31 /users/mmill116/gpu-test]$ <strong>cat test-slurm-gpu.sh</strong>
 !/bin/sh
 SBATCH --partition=gpu
 SBATCH --gres=gpu:titanv:1
@@ -325,11 +328,11 @@ nvidia-smi
 export LD_LIBRARY_PATH=/jhpce/shared/jhpce/core/JHPCE_tools/3.0/lib:/usr/local/lib/python3.9/site-packages/nvidia/cudnn/lib:/jhpce/shared/jhpce/core/conda/miniconda3-23.3.1/envs/cudatoolkit-11.8.0/lib
 
 python nvidia-test.py
-</pre></code>
+```
 
 You can now use &#8220;sbatch&#8221; to submit the job, and examine the results.
 
-<pre><code>
+```console
 [login31 /users/mmill116/gpu-test]$ <strong>sbatch test-slurm-gpu.sh</strong>
  Submitted batch job 915238
  [login31 /users/mmill116/gpu-test]$ <strong>squeue --me</strong>
@@ -374,7 +377,7 @@ You can now use &#8220;sbatch&#8221; to submit the job, and examine the results.
  Epoch 1/5
  2023-11-28 11:55:11.914159: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x7ff35c066ba0 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
  2023-11-28 11:55:11.914504: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): NVIDIA TITAN V, Compute Capability 7.0
- 2023-11-28 11:55:11.920545: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:255] disabling MLIR crash reproducer, set env var <code>MLIR_CRASH_REPRODUCER_DIRECTORY</code> to enable.
+ 2023-11-28 11:55:11.920545: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:255] disabling MLIR crash reproducer, set env var MLIR_CRASH_REPRODUCER_DIRECTORY to enable.
  2023-11-28 11:55:11.985098: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:432] Loaded cuDNN version 8904
  2023-11-28 11:55:12.057397: I tensorflow/tsl/platform/default/subprocess.cc:304] Start cannot spawn child process: No such file or directory
  2023-11-28 11:55:12.148968: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
@@ -389,5 +392,4 @@ You can now use &#8220;sbatch&#8221; to submit the job, and examine the results.
  1875/1875 [==============================] - 4s 2ms/step - loss: 0.0751 - accuracy: 0.9769
  313/313 - 1s - loss: 0.0713 - accuracy: 0.9780 - 600ms/epoch - 2ms/step
  [login31 /users/mmill116/gpu-test]$ 
-</pre></code>
-
+```
