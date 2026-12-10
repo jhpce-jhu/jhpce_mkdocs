@@ -6536,33 +6536,30 @@ traditional options to srun, and you may find that you need to request
 additional system RAM for your program to run. Here is an example of how to
 request a single GPU on the &#8220;gpu&#8221; partition. You can run
 &#8220;nvidia-smi&#8221; to see the GPU that you&#8217;ve been assigned.</p>
-<pre><code>[login31 /users/mmill116]$ <strong>srun --pty --x11 --partition gpu --gpus=1 --mem=20G bash </strong>
-[compute-117 /users/mmill116]$ <strong>nvidia-smi</strong> 
- Tue Nov 28 08:39:23 2023       
- +---------------------------------------------------------------------------------------+
- | NVIDIA-SMI 535.86.10              Driver Version: 535.86.10    CUDA Version: 12.2     |
- |-----------------------------------------+----------------------+----------------------+
- | GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
- | Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
- |                                         |                      |               MIG M. |
- |=========================================+======================+======================|
- |   0  Tesla V100-PCIE-32GB           On  | 00000000:89:00.0 Off |                    0 |
- | N/A   41C    P0              28W / 250W |      0MiB / 32768MiB |      0%      Default |
- |                                         |                      |                  N/A |
- +-----------------------------------------+----------------------+----------------------+
- +---------------------------------------------------------------------------------------+
- | Processes:                                                                            |
- |  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
- |        ID   ID                                                             Usage      |
- |=======================================================================================|
- |  No running processes found                                                           |
- +---------------------------------------------------------------------------------------+
-
-</pre>
-
+<div class="language-console highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">[login31 /users/mmill116]$ </span>&lt;strong&gt;srun<span class="w"> </span>--pty<span class="w"> </span>--x11<span class="w"> </span>--partition<span class="w"> </span>gpu<span class="w"> </span>--gpus<span class="o">=</span><span class="m">1</span><span class="w"> </span>--mem<span class="o">=</span>20G<span class="w"> </span>bash<span class="w"> </span>&lt;/strong&gt;
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">[compute-117 /users/mmill116]$ </span>&lt;strong&gt;nvidia-smi&lt;/strong&gt;<span class="w"> </span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="go"> Tue Nov 28 08:39:23 2023       </span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="go"> +---------------------------------------------------------------------------------------+</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="go"> | NVIDIA-SMI 535.86.10              Driver Version: 535.86.10    CUDA Version: 12.2     |</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="go"> |-----------------------------------------+----------------------+----------------------+</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="go"> | GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="go"> | Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="go"> |                                         |                      |               MIG M. |</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="go"> |=========================================+======================+======================|</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="go"> |   0  Tesla V100-PCIE-32GB           On  | 00000000:89:00.0 Off |                    0 |</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="go"> | N/A   41C    P0              28W / 250W |      0MiB / 32768MiB |      0%      Default |</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="go"> |                                         |                      |                  N/A |</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="go"> +-----------------------------------------+----------------------+----------------------+</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="go"> +---------------------------------------------------------------------------------------+</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="go"> | Processes:                                                                            |</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="go"> |  GPU   GI   CI        PID   Type   Process name                            GPU Memory |</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="go"> |        ID   ID                                                             Usage      |</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="go"> |=======================================================================================|</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="go"> |  No running processes found                                                           |</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="go"> +---------------------------------------------------------------------------------------+</span>
+</span></code></pre></div>
 <h3 id="jhpce-gpu-nodes-and-cards">JHPCE GPU nodes and cards<a class="headerlink" href="#jhpce-gpu-nodes-and-cards" title="Anchor link to this section for reference">&para;</a></h3>
-<p></code>
-As of July 2026, we have the following GPUs available:</p>
+<p>As of July 2026, we have the following GPUs available:</p>
 <table>
 <tr>
 <td><strong>Node Name</strong></td>
@@ -6703,40 +6700,35 @@ As of July 2026, we have the following GPUs available:</p>
 </div>
 <p>You would use the value in the &#8220;GRES Option&#8221; column above to srun or sbatch.</p>
 <p>In the below example, we are requesting an Nvidia Titan V GPU.</p>
-<pre>
-<code>[login31 /users/mmill116]$ <strong>srun --pty --x11 --partition gpu --gres=gpu:titanv:1&nbsp; bash</strong>
-[compute-117 /users/mmill116]$ <strong>nvidia-smi</strong>
- Tue Nov 28 10:50:25 2023&nbsp; &nbsp; &nbsp; &nbsp;
- +---------------------------------------------------------------------------------------+
- | NVIDIA-SMI 535.86.10&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Driver Version: 535.86.10&nbsp; &nbsp; CUDA Version: 12.2 &nbsp; &nbsp; |
- |-----------------------------------------+----------------------+----------------------+
- | GPU&nbsp; Name &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Persistence-M | Bus-Id&nbsp; &nbsp; &nbsp; &nbsp; Disp.A | Volatile Uncorr. ECC |
- | Fan&nbsp; Temp &nbsp; Perf&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Pwr:Usage/Cap | &nbsp; &nbsp; &nbsp; &nbsp; Memory-Usage | GPU-Util&nbsp; Compute M. |
- | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; |&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; MIG M. |
- |=========================================+======================+======================|
- | &nbsp; 0&nbsp; NVIDIA TITAN V &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; On&nbsp; | 00000000:B1:00.0 Off |&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; N/A |
- | 28% &nbsp; 35C&nbsp; &nbsp; P8&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 26W / 250W |&nbsp; &nbsp; &nbsp; 0MiB / 12288MiB |&nbsp; &nbsp; &nbsp; 0%&nbsp; &nbsp; &nbsp; Default |
- | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; |&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; |&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; N/A |
- +-----------------------------------------+----------------------+----------------------+
- &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
- +---------------------------------------------------------------------------------------+
- | Processes:&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; |
- |&nbsp; GPU &nbsp; GI &nbsp; CI&nbsp; &nbsp; &nbsp; &nbsp; PID &nbsp; Type &nbsp; Process name&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; GPU Memory |
- |&nbsp; &nbsp; &nbsp; &nbsp; ID &nbsp; ID &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Usage&nbsp; &nbsp; &nbsp; |
- |=======================================================================================|
- |&nbsp; No running processes found &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; |
- +---------------------------------------------------------------------------------------+ 
-</code>
-</pre>
-
+<div class="language-console highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="gp">[login31 /users/mmill116]$ </span>&lt;strong&gt;srun<span class="w"> </span>--pty<span class="w"> </span>--x11<span class="w"> </span>--partition<span class="w"> </span>gpu<span class="w"> </span>--gres<span class="o">=</span>gpu:titanv:1<span class="p">&amp;</span>nbsp<span class="p">;</span><span class="w"> </span>bash&lt;/strong&gt;
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="gp">[compute-117 /users/mmill116]$ </span>&lt;strong&gt;nvidia-smi&lt;/strong&gt;
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="go"> Tue Nov 28 10:50:25 2023&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="go"> +---------------------------------------------------------------------------------------+</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="go"> | NVIDIA-SMI 535.86.10&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; Driver Version: 535.86.10&amp;nbsp; &amp;nbsp; CUDA Version: 12.2 &amp;nbsp; &amp;nbsp; |</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="go"> |-----------------------------------------+----------------------+----------------------+</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="go"> | GPU&amp;nbsp; Name &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; Persistence-M | Bus-Id&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; Disp.A | Volatile Uncorr. ECC |</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="go"> | Fan&amp;nbsp; Temp &amp;nbsp; Perf&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; Pwr:Usage/Cap | &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; Memory-Usage | GPU-Util&amp;nbsp; Compute M. |</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="go"> | &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; |&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; | &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; MIG M. |</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="go"> |=========================================+======================+======================|</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="go"> | &amp;nbsp; 0&amp;nbsp; NVIDIA TITAN V &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; On&amp;nbsp; | 00000000:B1:00.0 Off |&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; N/A |</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="go"> | 28% &amp;nbsp; 35C&amp;nbsp; &amp;nbsp; P8&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; 26W / 250W |&amp;nbsp; &amp;nbsp; &amp;nbsp; 0MiB / 12288MiB |&amp;nbsp; &amp;nbsp; &amp;nbsp; 0%&amp;nbsp; &amp;nbsp; &amp;nbsp; Default |</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="go"> | &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; |&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; |&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; N/A |</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="go"> +-----------------------------------------+----------------------+----------------------+</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="go"> &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="go"> +---------------------------------------------------------------------------------------+</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="go"> | Processes:&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; |</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="go"> |&amp;nbsp; GPU &amp;nbsp; GI &amp;nbsp; CI&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; PID &amp;nbsp; Type &amp;nbsp; Process name&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; GPU Memory |</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="go"> |&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; ID &amp;nbsp; ID &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; Usage&amp;nbsp; &amp;nbsp; &amp;nbsp; |</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="go"> |=======================================================================================|</span>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="go"> |&amp;nbsp; No running processes found &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; |</span>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="go"> +---------------------------------------------------------------------------------------+ </span>
+</span></code></pre></div>
 <h3 id="using-node-features-names">Using node features names<a class="headerlink" href="#using-node-features-names" title="Anchor link to this section for reference">&para;</a></h3>
 <p>Node feature names are strings the systems administrators have assigned to each node. You can read more about using <a href="https://jhpce.jhu.edu/slurm/node-features">features</a>.</p>
 <p>You can specify a single (or a list of) acceptable GPU models using the "--constrain" argument to sbatch and srun. </p>
 <p>This is especially helpful when you want to select a number of GPU models that would be acceptible to you to use.  For example, one could run the folloing to request a node with either an l40s, tesv100, or titanv.</p>
-<pre><code>
-[mmill116@jhpce01 ~]$ srun --pty -p gpu --gpus=1 --constrain="l40s|tesv100|titanv" bash 
-</code></pre>
-
+<div class="language-console highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gp">[mmill116@jhpce01 ~]$ </span>srun<span class="w"> </span>--pty<span class="w"> </span>-p<span class="w"> </span>gpu<span class="w"> </span>--gpus<span class="o">=</span><span class="m">1</span><span class="w"> </span>--constrain<span class="o">=</span><span class="s2">"l40s|tesv100|titanv"</span><span class="w"> </span>bash<span class="w"> </span>
+</span></code></pre></div>
 <h4 id="helpful-slurm-job-arguments">Helpful SLURM job arguments<a class="headerlink" href="#helpful-slurm-job-arguments" title="Anchor link to this section for reference">&para;</a></h4>
 <p>One commonly used option when using GPUs in a SLURM environment is the <code>--gpu-bind=closest</code>
 option. This will make sure the core/CPU that is assigned to your job is the closest one to the controling bus that the GPU is on. So if you are trying to get the most out of the performance of your GPU code, this option may be helpful.  There is a really good description of GPU/CORE binding <a href="https://pawsey.atlassian.net/wiki/spaces/US/pages/51929056/Example+Slurm+Batch+Scripts+for+Setonix+on+GPU+Compute+Nodes">on this Wiki site from Atlassian</a>.</p>
@@ -6747,177 +6739,173 @@ installed on the GPU nodes.</p>
 <h3 id="running-an-mnist-tensorflow-program">Running an MNIST tensorflow program<a class="headerlink" href="#running-an-mnist-tensorflow-program" title="Anchor link to this section for reference">&para;</a></h3>
 <p>Below is an example of running an MNIST tensorflow program. The <strong>tensorflow</strong> and <strong>keras</strong> python modules have been installed on the GPU nodes, so you can use the default system version of python. This example comes from <a href="https://www.tensorflow.org/tutorials/quickstart/beginner">https://www.tensorflow.org/tutorials/quickstart/beginner</a></p></p>
 <h4 id="mnist-interactive-job">MNIST interactive job<a class="headerlink" href="#mnist-interactive-job" title="Anchor link to this section for reference">&para;</a></h4>
-<pre><code>[login31 /users/mmill116]$ srun --pty --x11 --partition gpu --gpus=1 --mem=10G bash
-[compute-117 /users/mmill116]$ python
-Python 3.9.16 (main, Dec  8 2022, 00:00:00) 
-[GCC 11.3.1 20221121 (Red Hat 11.3.1-4)] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> import tensorflow as tf
-2023-11-28 09:05:16.067766: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
-To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
-2023-11-28 09:05:16.850666: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
->>> mnist = tf.keras.datasets.mnist
->>> (x_train, y_train), (x_test, y_test) = mnist.load_data()
->>> x_train, x_test = x_train / 255.0, x_test / 255.0
->>> model = tf.keras.models.Sequential([
-...   tf.keras.layers.Flatten(input_shape=(28, 28)),
-...   tf.keras.layers.Dense(128, activation='relu'),
-...   tf.keras.layers.Dropout(0.2),
-...   tf.keras.layers.Dense(10)
-... ])
-2023-11-28 09:05:31.942590: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1639] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 31141 MB memory:  -> device: 0, name: Tesla V100-PCIE-32GB, pci bus id: 0000:89:00.0, compute capability: 7.0
->>> predictions = model(x_train[:1]).numpy()
->>> predictions
-array([[-0.745112  ,  0.49414337, -0.10749201, -0.23818162,  0.2159372 ,
-        -0.38107562,  0.8540315 , -0.21077928,  0.04448523,  0.37432173]],
-      dtype=float32)
->>> tf.nn.softmax(predictions).numpy()
-array([[0.0417023 , 0.14399974, 0.07889961, 0.06923362, 0.10902808,
-        0.06001488, 0.206376  , 0.07115702, 0.09184969, 0.12773912]],
-      dtype=float32)
->>> loss_fn = tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True)
->>> loss_fn(y_train[:1], predictions).numpy()
-2.8131628
->>> model.compile(optimizer='adam',
-...               loss=loss_fn,
-...               metrics=['accuracy'])
->>> model.fit(x_train, y_train, epochs=5)
-Epoch 1/5
-2023-11-28 09:06:00.300076: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x7fee20069290 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
-2023-11-28 09:06:00.300099: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-PCIE-32GB, Compute Capability 7.0
-2023-11-28 09:06:00.305647: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:255] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
-2023-11-28 09:06:00.371150: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:432] Loaded cuDNN version 8904
-2023-11-28 09:06:00.442691: I tensorflow/tsl/platform/default/subprocess.cc:304] Start cannot spawn child process: No such file or directory
-2023-11-28 09:06:00.535627: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
-1875/1875 [==============================] - 5s 2ms/step - loss: 0.2931 - accuracy: 0.9150
-Epoch 2/5
-1875/1875 [==============================] - 4s 2ms/step - loss: 0.1395 - accuracy: 0.9597
-Epoch 3/5
-1875/1875 [==============================] - 4s 2ms/step - loss: 0.1070 - accuracy: 0.9678
-Epoch 4/5
-1875/1875 [==============================] - 4s 2ms/step - loss: 0.0877 - accuracy: 0.9729
-Epoch 5/5
-1875/1875 [==============================] - 4s 2ms/step - loss: 0.0754 - accuracy: 0.9764
-&lt;keras.src.callbacks.History object at 0x7feef9f09550>
->>> model.evaluate(x_test,  y_test, verbose=2)
-313/313 - 1s - loss: 0.0714 - accuracy: 0.9756 - 600ms/epoch - 2ms/step
-[0.07143650203943253, 0.975600004196167]
->>> </code></pre>
-
+<div class="language-console highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="gp">[login31 /users/mmill116]$ </span>srun<span class="w"> </span>--pty<span class="w"> </span>--x11<span class="w"> </span>--partition<span class="w"> </span>gpu<span class="w"> </span>--gpus<span class="o">=</span><span class="m">1</span><span class="w"> </span>--mem<span class="o">=</span>10G<span class="w"> </span>bash
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="gp">[compute-117 /users/mmill116]$ </span>python
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="go">Python 3.9.16 (main, Dec  8 2022, 00:00:00) </span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="go">[GCC 11.3.1 20221121 (Red Hat 11.3.1-4)] on linux</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="go">Type "help", "copyright", "credits" or "license" for more information.</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="go">&gt;&gt;&gt; import tensorflow as tf</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="go">2023-11-28 09:05:16.067766: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="go">To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="go">2023-11-28 09:05:16.850666: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="go">&gt;&gt;&gt; mnist = tf.keras.datasets.mnist</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="go">&gt;&gt;&gt; (x_train, y_train), (x_test, y_test) = mnist.load_data()</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="go">&gt;&gt;&gt; x_train, x_test = x_train / 255.0, x_test / 255.0</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="go">&gt;&gt;&gt; model = tf.keras.models.Sequential([</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="go">...   tf.keras.layers.Flatten(input_shape=(28, 28)),</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="go">...   tf.keras.layers.Dense(128, activation='relu'),</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="go">...   tf.keras.layers.Dropout(0.2),</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="go">...   tf.keras.layers.Dense(10)</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="go">... ])</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="go">2023-11-28 09:05:31.942590: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1639] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 31141 MB memory:  -&gt; device: 0, name: Tesla V100-PCIE-32GB, pci bus id: 0000:89:00.0, compute capability: 7.0</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="go">&gt;&gt;&gt; predictions = model(x_train[:1]).numpy()</span>
+</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="go">&gt;&gt;&gt; predictions</span>
+</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="go">array([[-0.745112  ,  0.49414337, -0.10749201, -0.23818162,  0.2159372 ,</span>
+</span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="go">        -0.38107562,  0.8540315 , -0.21077928,  0.04448523,  0.37432173]],</span>
+</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="go">      dtype=float32)</span>
+</span><span id="__span-3-25"><a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a><span class="go">&gt;&gt;&gt; tf.nn.softmax(predictions).numpy()</span>
+</span><span id="__span-3-26"><a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a><span class="go">array([[0.0417023 , 0.14399974, 0.07889961, 0.06923362, 0.10902808,</span>
+</span><span id="__span-3-27"><a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a><span class="go">        0.06001488, 0.206376  , 0.07115702, 0.09184969, 0.12773912]],</span>
+</span><span id="__span-3-28"><a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a><span class="go">      dtype=float32)</span>
+</span><span id="__span-3-29"><a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a><span class="go">&gt;&gt;&gt; loss_fn = tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True)</span>
+</span><span id="__span-3-30"><a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a><span class="go">&gt;&gt;&gt; loss_fn(y_train[:1], predictions).numpy()</span>
+</span><span id="__span-3-31"><a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a><span class="go">2.8131628</span>
+</span><span id="__span-3-32"><a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a><span class="go">&gt;&gt;&gt; model.compile(optimizer='adam',</span>
+</span><span id="__span-3-33"><a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a><span class="go">...               loss=loss_fn,</span>
+</span><span id="__span-3-34"><a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a><span class="go">...               metrics=['accuracy'])</span>
+</span><span id="__span-3-35"><a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a><span class="go">&gt;&gt;&gt; model.fit(x_train, y_train, epochs=5)</span>
+</span><span id="__span-3-36"><a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a><span class="go">Epoch 1/5</span>
+</span><span id="__span-3-37"><a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a><span class="go">2023-11-28 09:06:00.300076: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x7fee20069290 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:</span>
+</span><span id="__span-3-38"><a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a><span class="go">2023-11-28 09:06:00.300099: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-PCIE-32GB, Compute Capability 7.0</span>
+</span><span id="__span-3-39"><a id="__codelineno-3-39" name="__codelineno-3-39" href="#__codelineno-3-39"></a><span class="go">2023-11-28 09:06:00.305647: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:255] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.</span>
+</span><span id="__span-3-40"><a id="__codelineno-3-40" name="__codelineno-3-40" href="#__codelineno-3-40"></a><span class="go">2023-11-28 09:06:00.371150: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:432] Loaded cuDNN version 8904</span>
+</span><span id="__span-3-41"><a id="__codelineno-3-41" name="__codelineno-3-41" href="#__codelineno-3-41"></a><span class="go">2023-11-28 09:06:00.442691: I tensorflow/tsl/platform/default/subprocess.cc:304] Start cannot spawn child process: No such file or directory</span>
+</span><span id="__span-3-42"><a id="__codelineno-3-42" name="__codelineno-3-42" href="#__codelineno-3-42"></a><span class="go">2023-11-28 09:06:00.535627: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.</span>
+</span><span id="__span-3-43"><a id="__codelineno-3-43" name="__codelineno-3-43" href="#__codelineno-3-43"></a><span class="go">1875/1875 [==============================] - 5s 2ms/step - loss: 0.2931 - accuracy: 0.9150</span>
+</span><span id="__span-3-44"><a id="__codelineno-3-44" name="__codelineno-3-44" href="#__codelineno-3-44"></a><span class="go">Epoch 2/5</span>
+</span><span id="__span-3-45"><a id="__codelineno-3-45" name="__codelineno-3-45" href="#__codelineno-3-45"></a><span class="go">1875/1875 [==============================] - 4s 2ms/step - loss: 0.1395 - accuracy: 0.9597</span>
+</span><span id="__span-3-46"><a id="__codelineno-3-46" name="__codelineno-3-46" href="#__codelineno-3-46"></a><span class="go">Epoch 3/5</span>
+</span><span id="__span-3-47"><a id="__codelineno-3-47" name="__codelineno-3-47" href="#__codelineno-3-47"></a><span class="go">1875/1875 [==============================] - 4s 2ms/step - loss: 0.1070 - accuracy: 0.9678</span>
+</span><span id="__span-3-48"><a id="__codelineno-3-48" name="__codelineno-3-48" href="#__codelineno-3-48"></a><span class="go">Epoch 4/5</span>
+</span><span id="__span-3-49"><a id="__codelineno-3-49" name="__codelineno-3-49" href="#__codelineno-3-49"></a><span class="go">1875/1875 [==============================] - 4s 2ms/step - loss: 0.0877 - accuracy: 0.9729</span>
+</span><span id="__span-3-50"><a id="__codelineno-3-50" name="__codelineno-3-50" href="#__codelineno-3-50"></a><span class="go">Epoch 5/5</span>
+</span><span id="__span-3-51"><a id="__codelineno-3-51" name="__codelineno-3-51" href="#__codelineno-3-51"></a><span class="go">1875/1875 [==============================] - 4s 2ms/step - loss: 0.0754 - accuracy: 0.9764</span>
+</span><span id="__span-3-52"><a id="__codelineno-3-52" name="__codelineno-3-52" href="#__codelineno-3-52"></a><span class="go">&amp;lt;keras.src.callbacks.History object at 0x7feef9f09550&gt;</span>
+</span><span id="__span-3-53"><a id="__codelineno-3-53" name="__codelineno-3-53" href="#__codelineno-3-53"></a><span class="go">&gt;&gt;&gt; model.evaluate(x_test,  y_test, verbose=2)</span>
+</span><span id="__span-3-54"><a id="__codelineno-3-54" name="__codelineno-3-54" href="#__codelineno-3-54"></a><span class="go">313/313 - 1s - loss: 0.0714 - accuracy: 0.9756 - 600ms/epoch - 2ms/step</span>
+</span><span id="__span-3-55"><a id="__codelineno-3-55" name="__codelineno-3-55" href="#__codelineno-3-55"></a><span class="go">[0.07143650203943253, 0.975600004196167]</span>
+</span><span id="__span-3-56"><a id="__codelineno-3-56" name="__codelineno-3-56" href="#__codelineno-3-56"></a><span class="go">&gt;&gt;&gt; </span>
+</span></code></pre></div>
 <h4 id="mnist-batch-job">MNIST batch job<a class="headerlink" href="#mnist-batch-job" title="Anchor link to this section for reference">&para;</a></h4>
 <p>You can also submit a batch job to the cluster that uses GPUs. In this example
 of submitting a batch job to use a GPU, we are creating 2 files, one containing
 the python steps that we used above, and the second containing a shell script
 that will be submitted to SLURM. The Python program looks like:</p>
-<pre><code>[login31 /users/mmill116/gpu-test]$ <strong>ls -al
-</strong> total 496
- drwxr-xr-x    2 mmill116 mmi   4 Nov 28 11:49 .
- drwxr-x---+ 214 mmill116 mmi 412 Nov 28 11:49 ..
- -rw-r--r--    1 mmill116 mmi 789 Nov 28 11:47 nvidia-test.py
- -rwxr-xr-x    1 mmill116 mmi 343 Nov 28 11:49 test-slurm-gpu.sh
-[login31 /users/mmill116/gpu-test]$ <strong>cat nvidia-test.py
-</strong> import tensorflow as tf
- print("TensorFlow version:", tf.__version__)
- mnist = tf.keras.datasets.mnist
- (x_train, y_train), (x_test, y_test) = mnist.load_data()
- x_train, x_test = x_train / 255.0, x_test / 255.0
- model = tf.keras.models.Sequential([
-   tf.keras.layers.Flatten(input_shape=(28, 28)),
-   tf.keras.layers.Dense(128, activation='relu'),
-   tf.keras.layers.Dropout(0.2),
-   tf.keras.layers.Dense(10)
- ])
- predictions = model(x_train[:1]).numpy()
- predictions
- tf.nn.softmax(predictions).numpy()
- loss_fn = tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True)
- loss_fn(y_train[:1], predictions).numpy()
- model.compile(optimizer='adam',
-               loss=loss_fn,
-               metrics=['accuracy'])
- model.fit(x_train, y_train, epochs=5)
- model.evaluate(x_test,  y_test, verbose=2)
-</code></pre>
-
+<div class="language-console highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="gp">[login31 /users/mmill116/gpu-test]$ </span>&lt;strong&gt;ls<span class="w"> </span>-al
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="go">&lt;/strong&gt; total 496</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="go"> drwxr-xr-x    2 mmill116 mmi   4 Nov 28 11:49 .</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="go"> drwxr-x---+ 214 mmill116 mmi 412 Nov 28 11:49 ..</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="go"> -rw-r--r--    1 mmill116 mmi 789 Nov 28 11:47 nvidia-test.py</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="go"> -rwxr-xr-x    1 mmill116 mmi 343 Nov 28 11:49 test-slurm-gpu.sh</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="gp">[login31 /users/mmill116/gpu-test]$ </span>&lt;strong&gt;cat<span class="w"> </span>nvidia-test.py
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="go">&lt;/strong&gt; import tensorflow as tf</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="go"> print("TensorFlow version:", tf.__version__)</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="go"> mnist = tf.keras.datasets.mnist</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="go"> (x_train, y_train), (x_test, y_test) = mnist.load_data()</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="go"> x_train, x_test = x_train / 255.0, x_test / 255.0</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="go"> model = tf.keras.models.Sequential([</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="go">   tf.keras.layers.Flatten(input_shape=(28, 28)),</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="go">   tf.keras.layers.Dense(128, activation='relu'),</span>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="go">   tf.keras.layers.Dropout(0.2),</span>
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="go">   tf.keras.layers.Dense(10)</span>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="go"> ])</span>
+</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="go"> predictions = model(x_train[:1]).numpy()</span>
+</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="go"> predictions</span>
+</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="go"> tf.nn.softmax(predictions).numpy()</span>
+</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="go"> loss_fn = tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True)</span>
+</span><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="go"> loss_fn(y_train[:1], predictions).numpy()</span>
+</span><span id="__span-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="go"> model.compile(optimizer='adam',</span>
+</span><span id="__span-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="go">               loss=loss_fn,</span>
+</span><span id="__span-4-26"><a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="go">               metrics=['accuracy'])</span>
+</span><span id="__span-4-27"><a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a><span class="go"> model.fit(x_train, y_train, epochs=5)</span>
+</span><span id="__span-4-28"><a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a><span class="go"> model.evaluate(x_test,  y_test, verbose=2)</span>
+</span></code></pre></div>
 <p>The script that will be used to submit to SLURM looks like. At this point you
 need to include the LD_LIBRARY_PATH environemnt variable if you will be using
 the system version of python:</p>
-<pre><code>>[login31 /users/mmill116/gpu-test]$ <strong>cat test-slurm-gpu.sh</strong>
-!/bin/sh
-SBATCH --partition=gpu
-SBATCH --gres=gpu:titanv:1
-
-echo $CUDA_VISIBLE_DEVICES
-cd $HOME/gpu-test
-nvidia-smi
-export LD_LIBRARY_PATH=/jhpce/shared/jhpce/core/JHPCE_tools/3.0/lib:/usr/local/lib/python3.9/site-packages/nvidia/cudnn/lib:/jhpce/shared/jhpce/core/conda/miniconda3-23.3.1/envs/cudatoolkit-11.8.0/lib
-
-python nvidia-test.py
-</pre>
-<p></code></p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="gp">[login31 /users/mmill116/gpu-test]$ </span>&lt;strong&gt;cat<span class="w"> </span>test-slurm-gpu.sh&lt;/strong&gt;
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="go">!/bin/sh</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="go">SBATCH --partition=gpu</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="go">SBATCH --gres=gpu:titanv:1</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="go">echo $CUDA_VISIBLE_DEVICES</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="go">cd $HOME/gpu-test</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="go">nvidia-smi</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="go">export LD_LIBRARY_PATH=/jhpce/shared/jhpce/core/JHPCE_tools/3.0/lib:/usr/local/lib/python3.9/site-packages/nvidia/cudnn/lib:/jhpce/shared/jhpce/core/conda/miniconda3-23.3.1/envs/cudatoolkit-11.8.0/lib</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="go">python nvidia-test.py</span>
+</span></code></pre></div>
 <p>You can now use &#8220;sbatch&#8221; to submit the job, and examine the results.</p>
-<pre><code>
-[login31 /users/mmill116/gpu-test]$ <strong>sbatch test-slurm-gpu.sh</strong>
- Submitted batch job 915238
- [login31 /users/mmill116/gpu-test]$ <strong>squeue --me</strong>
-              JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
-             915238       gpu test-slu mmill116  R       0:06      1 compute-117
-
-[login31 /users/mmill116/gpu-test]$ <strong>ls</strong>
- nvidia-test.py&nbsp; slurm-915238.out&nbsp; test-slurm-gpu.sh
- [login31 /users/mmill116/gpu-test]$ squeue --me
- &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; JOBID PARTITION &nbsp; &nbsp; NAME &nbsp; &nbsp; USER ST &nbsp; &nbsp; &nbsp; TIME&nbsp; NODES NODELIST(REASON)
- &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 915238 &nbsp; &nbsp; &nbsp; gpu test-slu mmill116&nbsp; R &nbsp; &nbsp; &nbsp; 0:21&nbsp; &nbsp; &nbsp; 1 compute-117 
-[login31 /users/mmill116/gpu-test]$ <strong>squeue --me
-</strong>              JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
-[login31 /users/mmill116/gpu-test]$ ls
- nvidia-test.py  slurm-915238.out  test-slurm-gpu.sh
- [login31 /users/mmill116/gpu-test]$ cat slurm-915238.out
- 0
- Tue Nov 28 11:55:08 2023       
- +---------------------------------------------------------------------------------------+
- | NVIDIA-SMI 535.86.10              Driver Version: 535.86.10    CUDA Version: 12.2     |
- |-----------------------------------------+----------------------+----------------------+
- | GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
- | Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
- |                                         |                      |               MIG M. |
- |=========================================+======================+======================|
- |   0  NVIDIA TITAN V                 On  | 00000000:B1:00.0 Off |                  N/A |
- | 28%   35C    P8              26W / 250W |      0MiB / 12288MiB |      0%      Default |
- |                                         |                      |                  N/A |
- +-----------------------------------------+----------------------+----------------------+
- +---------------------------------------------------------------------------------------+
- | Processes:                                                                            |
- |  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
- |        ID   ID                                                             Usage      |
- |=======================================================================================|
- |  No running processes found                                                           |
- +---------------------------------------------------------------------------------------+
- 2023-11-28 11:55:08.645381: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
- To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
- 2023-11-28 11:55:09.449932: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
- 2023-11-28 11:55:10.803612: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1639] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 10696 MB memory:  -&gt; device: 0, name: NVIDIA TITAN V, pci bus id: 0000:b1:00.0, compute capability: 7.0
- TensorFlow version: 2.13.0
- Epoch 1/5
- 2023-11-28 11:55:11.914159: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x7ff35c066ba0 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
- 2023-11-28 11:55:11.914504: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): NVIDIA TITAN V, Compute Capability 7.0
- 2023-11-28 11:55:11.920545: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:255] disabling MLIR crash reproducer, set env var <code>MLIR_CRASH_REPRODUCER_DIRECTORY</code> to enable.
- 2023-11-28 11:55:11.985098: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:432] Loaded cuDNN version 8904
- 2023-11-28 11:55:12.057397: I tensorflow/tsl/platform/default/subprocess.cc:304] Start cannot spawn child process: No such file or directory
- 2023-11-28 11:55:12.148968: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
- 1875/1875 [==============================] - 5s 2ms/step - loss: 0.2948 - accuracy: 0.9142
- Epoch 2/5
- 1875/1875 [==============================] - 4s 2ms/step - loss: 0.1433 - accuracy: 0.9574
- Epoch 3/5
- 1875/1875 [==============================] - 4s 2ms/step - loss: 0.1078 - accuracy: 0.9675
- Epoch 4/5
- 1875/1875 [==============================] - 4s 2ms/step - loss: 0.0884 - accuracy: 0.9725
- Epoch 5/5
- 1875/1875 [==============================] - 4s 2ms/step - loss: 0.0751 - accuracy: 0.9769
- 313/313 - 1s - loss: 0.0713 - accuracy: 0.9780 - 600ms/epoch - 2ms/step
- [login31 /users/mmill116/gpu-test]$ 
-</pre>
-<p></code></p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="gp">[login31 /users/mmill116/gpu-test]$ </span>&lt;strong&gt;sbatch<span class="w"> </span>test-slurm-gpu.sh&lt;/strong&gt;
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="go"> Submitted batch job 915238</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="go"> [login31 /users/mmill116/gpu-test]$ &lt;strong&gt;squeue --me&lt;/strong&gt;</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="go">              JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="go">             915238       gpu test-slu mmill116  R       0:06      1 compute-117</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="gp">[login31 /users/mmill116/gpu-test]$ </span>&lt;strong&gt;ls&lt;/strong&gt;
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="go"> nvidia-test.py&amp;nbsp; slurm-915238.out&amp;nbsp; test-slurm-gpu.sh</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="go"> [login31 /users/mmill116/gpu-test]$ squeue --me</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="go"> &amp;nbsp;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; JOBID PARTITION &amp;nbsp; &amp;nbsp; NAME &amp;nbsp; &amp;nbsp; USER ST &amp;nbsp; &amp;nbsp; &amp;nbsp; TIME&amp;nbsp; NODES NODELIST(REASON)</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="go"> &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; 915238 &amp;nbsp; &amp;nbsp; &amp;nbsp; gpu test-slu mmill116&amp;nbsp; R &amp;nbsp; &amp;nbsp; &amp;nbsp; 0:21&amp;nbsp; &amp;nbsp; &amp;nbsp; 1 compute-117 </span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="gp">[login31 /users/mmill116/gpu-test]$ </span>&lt;strong&gt;squeue<span class="w"> </span>--me
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="go">&lt;/strong&gt;              JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)</span>
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="gp">[login31 /users/mmill116/gpu-test]$ </span>ls
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="go"> nvidia-test.py  slurm-915238.out  test-slurm-gpu.sh</span>
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="go"> [login31 /users/mmill116/gpu-test]$ cat slurm-915238.out</span>
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="go"> 0</span>
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="go"> Tue Nov 28 11:55:08 2023       </span>
+</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="go"> +---------------------------------------------------------------------------------------+</span>
+</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="go"> | NVIDIA-SMI 535.86.10              Driver Version: 535.86.10    CUDA Version: 12.2     |</span>
+</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="go"> |-----------------------------------------+----------------------+----------------------+</span>
+</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="go"> | GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |</span>
+</span><span id="__span-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="go"> | Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |</span>
+</span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="go"> |                                         |                      |               MIG M. |</span>
+</span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="go"> |=========================================+======================+======================|</span>
+</span><span id="__span-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a><span class="go"> |   0  NVIDIA TITAN V                 On  | 00000000:B1:00.0 Off |                  N/A |</span>
+</span><span id="__span-6-27"><a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="go"> | 28%   35C    P8              26W / 250W |      0MiB / 12288MiB |      0%      Default |</span>
+</span><span id="__span-6-28"><a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="go"> |                                         |                      |                  N/A |</span>
+</span><span id="__span-6-29"><a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a><span class="go"> +-----------------------------------------+----------------------+----------------------+</span>
+</span><span id="__span-6-30"><a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a><span class="go"> +---------------------------------------------------------------------------------------+</span>
+</span><span id="__span-6-31"><a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a><span class="go"> | Processes:                                                                            |</span>
+</span><span id="__span-6-32"><a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a><span class="go"> |  GPU   GI   CI        PID   Type   Process name                            GPU Memory |</span>
+</span><span id="__span-6-33"><a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a><span class="go"> |        ID   ID                                                             Usage      |</span>
+</span><span id="__span-6-34"><a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a><span class="go"> |=======================================================================================|</span>
+</span><span id="__span-6-35"><a id="__codelineno-6-35" name="__codelineno-6-35" href="#__codelineno-6-35"></a><span class="go"> |  No running processes found                                                           |</span>
+</span><span id="__span-6-36"><a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a><span class="go"> +---------------------------------------------------------------------------------------+</span>
+</span><span id="__span-6-37"><a id="__codelineno-6-37" name="__codelineno-6-37" href="#__codelineno-6-37"></a><span class="go"> 2023-11-28 11:55:08.645381: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.</span>
+</span><span id="__span-6-38"><a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a><span class="go"> To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.</span>
+</span><span id="__span-6-39"><a id="__codelineno-6-39" name="__codelineno-6-39" href="#__codelineno-6-39"></a><span class="go"> 2023-11-28 11:55:09.449932: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT</span>
+</span><span id="__span-6-40"><a id="__codelineno-6-40" name="__codelineno-6-40" href="#__codelineno-6-40"></a><span class="go"> 2023-11-28 11:55:10.803612: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1639] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 10696 MB memory:  -&amp;gt; device: 0, name: NVIDIA TITAN V, pci bus id: 0000:b1:00.0, compute capability: 7.0</span>
+</span><span id="__span-6-41"><a id="__codelineno-6-41" name="__codelineno-6-41" href="#__codelineno-6-41"></a><span class="go"> TensorFlow version: 2.13.0</span>
+</span><span id="__span-6-42"><a id="__codelineno-6-42" name="__codelineno-6-42" href="#__codelineno-6-42"></a><span class="go"> Epoch 1/5</span>
+</span><span id="__span-6-43"><a id="__codelineno-6-43" name="__codelineno-6-43" href="#__codelineno-6-43"></a><span class="go"> 2023-11-28 11:55:11.914159: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x7ff35c066ba0 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:</span>
+</span><span id="__span-6-44"><a id="__codelineno-6-44" name="__codelineno-6-44" href="#__codelineno-6-44"></a><span class="go"> 2023-11-28 11:55:11.914504: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): NVIDIA TITAN V, Compute Capability 7.0</span>
+</span><span id="__span-6-45"><a id="__codelineno-6-45" name="__codelineno-6-45" href="#__codelineno-6-45"></a><span class="go"> 2023-11-28 11:55:11.920545: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:255] disabling MLIR crash reproducer, set env var MLIR_CRASH_REPRODUCER_DIRECTORY to enable.</span>
+</span><span id="__span-6-46"><a id="__codelineno-6-46" name="__codelineno-6-46" href="#__codelineno-6-46"></a><span class="go"> 2023-11-28 11:55:11.985098: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:432] Loaded cuDNN version 8904</span>
+</span><span id="__span-6-47"><a id="__codelineno-6-47" name="__codelineno-6-47" href="#__codelineno-6-47"></a><span class="go"> 2023-11-28 11:55:12.057397: I tensorflow/tsl/platform/default/subprocess.cc:304] Start cannot spawn child process: No such file or directory</span>
+</span><span id="__span-6-48"><a id="__codelineno-6-48" name="__codelineno-6-48" href="#__codelineno-6-48"></a><span class="go"> 2023-11-28 11:55:12.148968: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.</span>
+</span><span id="__span-6-49"><a id="__codelineno-6-49" name="__codelineno-6-49" href="#__codelineno-6-49"></a><span class="go"> 1875/1875 [==============================] - 5s 2ms/step - loss: 0.2948 - accuracy: 0.9142</span>
+</span><span id="__span-6-50"><a id="__codelineno-6-50" name="__codelineno-6-50" href="#__codelineno-6-50"></a><span class="go"> Epoch 2/5</span>
+</span><span id="__span-6-51"><a id="__codelineno-6-51" name="__codelineno-6-51" href="#__codelineno-6-51"></a><span class="go"> 1875/1875 [==============================] - 4s 2ms/step - loss: 0.1433 - accuracy: 0.9574</span>
+</span><span id="__span-6-52"><a id="__codelineno-6-52" name="__codelineno-6-52" href="#__codelineno-6-52"></a><span class="go"> Epoch 3/5</span>
+</span><span id="__span-6-53"><a id="__codelineno-6-53" name="__codelineno-6-53" href="#__codelineno-6-53"></a><span class="go"> 1875/1875 [==============================] - 4s 2ms/step - loss: 0.1078 - accuracy: 0.9675</span>
+</span><span id="__span-6-54"><a id="__codelineno-6-54" name="__codelineno-6-54" href="#__codelineno-6-54"></a><span class="go"> Epoch 4/5</span>
+</span><span id="__span-6-55"><a id="__codelineno-6-55" name="__codelineno-6-55" href="#__codelineno-6-55"></a><span class="go"> 1875/1875 [==============================] - 4s 2ms/step - loss: 0.0884 - accuracy: 0.9725</span>
+</span><span id="__span-6-56"><a id="__codelineno-6-56" name="__codelineno-6-56" href="#__codelineno-6-56"></a><span class="go"> Epoch 5/5</span>
+</span><span id="__span-6-57"><a id="__codelineno-6-57" name="__codelineno-6-57" href="#__codelineno-6-57"></a><span class="go"> 1875/1875 [==============================] - 4s 2ms/step - loss: 0.0751 - accuracy: 0.9769</span>
+</span><span id="__span-6-58"><a id="__codelineno-6-58" name="__codelineno-6-58" href="#__codelineno-6-58"></a><span class="go"> 313/313 - 1s - loss: 0.0713 - accuracy: 0.9780 - 600ms/epoch - 2ms/step</span>
+</span><span id="__span-6-59"><a id="__codelineno-6-59" name="__codelineno-6-59" href="#__codelineno-6-59"></a><span class="go"> [login31 /users/mmill116/gpu-test]$ </span>
+</span></code></pre></div>
 
 
 
@@ -6938,7 +6926,7 @@ python nvidia-test.py
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 16:34:43 UTC">December 10, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 17:47:58 UTC">December 10, 2026</span>
   </span>
 
     
