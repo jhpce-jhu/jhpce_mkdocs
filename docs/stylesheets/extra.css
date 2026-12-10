@@ -49,9 +49,13 @@
   display: inline-block; 
 } 
 
+.md-typeset .highlight span.filename {
+  color: #ffffff;            /* Text color */
+  background-color: #101010; /* Header background color */
+}
+
 /* 2026-12-10 - MM Chaged default colors to be a little darker so that the copyright color passes the SiteImprove 
                 requirements */
-
 :root > * {
   --md-primary-fg-color: #101092;
   --md-primary-fg-color--light: #101092;
