@@ -6,6 +6,8 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
+        <meta name="description" content="How to report a security problem on JHPCE, what to do if your account may be compromised, and what to expect from us">
+      
       
       
         <link rel="canonical" href="https://jhpce.jhu.edu/aboutus/JHPCE_Incident_Response_Policy/">
@@ -25,7 +27,7 @@
     
     
       
-        <title>Security Policy - JHPCE</title>
+        <title>Security Incident Response - JHPCE</title>
       
     
     
@@ -88,7 +90,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#jhpce-incident-response-policy" class="md-skip">
+        <a href="#security-incident-response" class="md-skip">
           Skip to content
         </a>
       
@@ -123,7 +125,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Security Policy
+              Security Incident Response
             
           </span>
         </div>
@@ -606,10 +608,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-purpose" class="md-nav__link">
+  <a href="#what-counts-as-a-security-incident" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Purpose
+        What counts as a security incident?
       
     </span>
   </a>
@@ -617,10 +619,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-scope" class="md-nav__link">
+  <a href="#how-to-report" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Scope
+        How to report
       
     </span>
   </a>
@@ -628,10 +630,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-definitions" class="md-nav__link">
+  <a href="#no-blame-for-good-faith-reports" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Definitions
+        No blame for good-faith reports
       
     </span>
   </a>
@@ -639,10 +641,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-policy-statements" class="md-nav__link">
+  <a href="#what-to-do-if-you-think-your-account-is-compromised" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Policy Statements
+        What to do if you think your account is compromised
       
     </span>
   </a>
@@ -650,44 +652,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-roles-and-responsibilities" class="md-nav__link">
+  <a href="#what-we-will-do" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Roles and Responsibilities
+        What we will do
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-incident-classification" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Incident Classification
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-incident-response-process" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Incident Response Process
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="7. Incident Response Process">
+    <nav class="md-nav" aria-label="What we will do">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#71-preparation-ongoing" class="md-nav__link">
+  <a href="#how-we-prioritize" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7.1 Preparation (ongoing)
+        How we prioritize
       
     </span>
   </a>
@@ -695,76 +675,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#72-detection-and-reporting" class="md-nav__link">
+  <a href="#actions-we-may-take-immediately" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7.2 Detection and Reporting
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#73-triage-and-analysis" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.3 Triage and Analysis
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#74-containment" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.4 Containment
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#75-evidence-preservation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.5 Evidence Preservation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#76-eradication" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.6 Eradication
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#77-recovery" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.7 Recovery
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#78-post-incident-review" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.8 Post-Incident Review
+        Actions we may take immediately
       
     </span>
   </a>
@@ -777,10 +691,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#8-incident-type-playbooks-summary" class="md-nav__link">
+  <a href="#what-to-expect-from-us" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8. Incident-Type Playbooks (Summary)
+        What to expect from us
       
     </span>
   </a>
@@ -788,60 +702,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#9-communication-and-notification" class="md-nav__link">
+  <a href="#your-responsibilities" class="md-nav__link">
     <span class="md-ellipsis">
       
-        9. Communication and Notification
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="9. Communication and Notification">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#91-internal-escalation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9.1 Internal escalation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#92-user-and-stakeholder-communication" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9.2 User and stakeholder communication
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#93-external-notification" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9.3 External notification
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#10-documentation-and-records" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. Documentation and Records
+        Your responsibilities
       
     </span>
   </a>
@@ -849,10 +713,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#11-user-responsibilities-summary-for-users" class="md-nav__link">
+  <a href="#related-policies-and-resources" class="md-nav__link">
     <span class="md-ellipsis">
       
-        11. User Responsibilities (Summary for Users)
+        Related policies and resources
       
     </span>
   </a>
@@ -860,87 +724,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#12-training-testing-and-maintenance" class="md-nav__link">
+  <a href="#questions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        12. Training, Testing, and Maintenance
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#13-compliance-and-enforcement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        13. Compliance and Enforcement
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#14-related-documents" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14. Related Documents
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#15-revision-history" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        15. Revision History
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#appendix-a-contact-list-maintain-separately-and-keep-current" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Appendix A: Contact List (maintain separately and keep current)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#appendix-b-incident-record-template" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Appendix B: Incident Record Template
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#appendix-c-communication-templates" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Appendix C: Communication Templates
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#appendix-d-first-hour-checklist-for-incident-commander" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Appendix D: First-Hour Checklist for Incident Commander
+        Questions
       
     </span>
   </a>
@@ -6496,10 +6283,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-purpose" class="md-nav__link">
+  <a href="#what-counts-as-a-security-incident" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Purpose
+        What counts as a security incident?
       
     </span>
   </a>
@@ -6507,10 +6294,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-scope" class="md-nav__link">
+  <a href="#how-to-report" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Scope
+        How to report
       
     </span>
   </a>
@@ -6518,10 +6305,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-definitions" class="md-nav__link">
+  <a href="#no-blame-for-good-faith-reports" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Definitions
+        No blame for good-faith reports
       
     </span>
   </a>
@@ -6529,10 +6316,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-policy-statements" class="md-nav__link">
+  <a href="#what-to-do-if-you-think-your-account-is-compromised" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Policy Statements
+        What to do if you think your account is compromised
       
     </span>
   </a>
@@ -6540,44 +6327,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-roles-and-responsibilities" class="md-nav__link">
+  <a href="#what-we-will-do" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Roles and Responsibilities
+        What we will do
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-incident-classification" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Incident Classification
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-incident-response-process" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Incident Response Process
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="7. Incident Response Process">
+    <nav class="md-nav" aria-label="What we will do">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#71-preparation-ongoing" class="md-nav__link">
+  <a href="#how-we-prioritize" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7.1 Preparation (ongoing)
+        How we prioritize
       
     </span>
   </a>
@@ -6585,76 +6350,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#72-detection-and-reporting" class="md-nav__link">
+  <a href="#actions-we-may-take-immediately" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7.2 Detection and Reporting
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#73-triage-and-analysis" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.3 Triage and Analysis
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#74-containment" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.4 Containment
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#75-evidence-preservation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.5 Evidence Preservation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#76-eradication" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.6 Eradication
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#77-recovery" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.7 Recovery
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#78-post-incident-review" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.8 Post-Incident Review
+        Actions we may take immediately
       
     </span>
   </a>
@@ -6667,10 +6366,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#8-incident-type-playbooks-summary" class="md-nav__link">
+  <a href="#what-to-expect-from-us" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8. Incident-Type Playbooks (Summary)
+        What to expect from us
       
     </span>
   </a>
@@ -6678,60 +6377,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#9-communication-and-notification" class="md-nav__link">
+  <a href="#your-responsibilities" class="md-nav__link">
     <span class="md-ellipsis">
       
-        9. Communication and Notification
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="9. Communication and Notification">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#91-internal-escalation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9.1 Internal escalation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#92-user-and-stakeholder-communication" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9.2 User and stakeholder communication
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#93-external-notification" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9.3 External notification
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#10-documentation-and-records" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. Documentation and Records
+        Your responsibilities
       
     </span>
   </a>
@@ -6739,10 +6388,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#11-user-responsibilities-summary-for-users" class="md-nav__link">
+  <a href="#related-policies-and-resources" class="md-nav__link">
     <span class="md-ellipsis">
       
-        11. User Responsibilities (Summary for Users)
+        Related policies and resources
       
     </span>
   </a>
@@ -6750,87 +6399,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#12-training-testing-and-maintenance" class="md-nav__link">
+  <a href="#questions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        12. Training, Testing, and Maintenance
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#13-compliance-and-enforcement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        13. Compliance and Enforcement
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#14-related-documents" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14. Related Documents
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#15-revision-history" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        15. Revision History
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#appendix-a-contact-list-maintain-separately-and-keep-current" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Appendix A: Contact List (maintain separately and keep current)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#appendix-b-incident-record-template" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Appendix B: Incident Record Template
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#appendix-c-communication-templates" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Appendix C: Communication Templates
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#appendix-d-first-hour-checklist-for-incident-commander" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Appendix D: First-Hour Checklist for Incident Commander
+        Questions
       
     </span>
   </a>
@@ -6854,7 +6426,151 @@
 
 
 
-<h1 id="jhpce-incident-response-policy">JHPCE Incident Response Policy<a class="headerlink" href="#jhpce-incident-response-policy" title="Anchor link to this section for reference">&para;</a></h1>
+<h1 id="security-incident-response">Security Incident Response<a class="headerlink" href="#security-incident-response" title="Anchor link to this section for reference">&para;</a></h1>
+<p>This page explains what to do if you suspect a security problem on JHPCE, and what we do when one is reported. It is a user-focused summary of the <strong>JHPCE Incident Response Policy</strong> (JHPCE-SEC-001, effective 2027-01-01).</p>
+<div class="admonition danger">
+<p class="admonition-title">Think something is wrong? Tell us right away.</p>
+<p>Email <strong><a href="mailto:bitsupport@lists.jhu.edu">bitsupport@lists.jhu.edu</a></strong> and include whatever you know. <strong>Don't wait to gather more details.</strong> A quick, incomplete report is much more useful than a thorough one that arrives late.</p>
+</div>
+<h2 id="what-counts-as-a-security-incident">What counts as a security incident?<a class="headerlink" href="#what-counts-as-a-security-incident" title="Anchor link to this section for reference">&para;</a></h2>
+<p>A security incident is anything that actually or potentially threatens the confidentiality, integrity, or availability of JHPCE systems or data, or that violates security or <a href="https://jhpce.jhu.edu/aboutus/acceptable-use-policy/">acceptable use</a> policy. Examples:</p>
+<ul>
+<li>Logins, jobs, or files in your account that you don't recognize</li>
+<li>A lost or stolen laptop, phone, or other device you use to connect to JHPCE</li>
+<li>A phishing email or phone call that asked for your JHPCE or JHU credentials, especially if you responded</li>
+<li>Sharing of passwords or SSH keys, or exposure of a private key (for example, one posted in a code repository)</li>
+<li>Data on JHPCE that is accessible to people who shouldn't see it, or access to data that you shouldn't have</li>
+<li>Unusual system behavior, such as unexpected slowness, strange processes, or unexplained changes to files</li>
+<li>Possible malware on a machine you use to connect to JHPCE</li>
+</ul>
+<p>If you aren't sure whether something qualifies, <strong>report it anyway.</strong> We would much rather look into something harmless than miss something real.</p>
+<h2 id="how-to-report">How to report<a class="headerlink" href="#how-to-report" title="Anchor link to this section for reference">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>JHPCE (all issues, including urgent ones)</strong></td>
+<td><a href="mailto:bitsupport@lists.jhu.edu">bitsupport@lists.jhu.edu</a></td>
+</tr>
+<tr>
+<td><strong>JHU Information Security</strong></td>
+<td><a href="mailto:incident@jhu.edu">incident@jhu.edu</a> · <a href="https://it.johnshopkins.edu/it-services/security/">JHU IT Security</a></td>
+</tr>
+</tbody>
+</table>
+<p>If your <strong>JHU credentials</strong> (for example, your JHED password) may be compromised, also contact JHU Information Security.</p>
+<p>A useful report includes, if you know them:</p>
+<ul>
+<li><strong>When</strong> you noticed the problem (date and time)</li>
+<li><strong>What</strong> system, account, or data is involved</li>
+<li><strong>What</strong> you observed</li>
+<li><strong>What</strong> you have already done (for example, changed a password)</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Please don't investigate or 'clean up' on your own</p>
+<p>If you suspect your account has been compromised, <strong>do not delete files, kill unfamiliar processes, or try to track down the cause yourself.</strong> Doing so can destroy evidence we need to understand what happened and protect you and other users. Report it and wait for our instructions.</p>
+</div>
+<h2 id="no-blame-for-good-faith-reports">No blame for good-faith reports<a class="headerlink" href="#no-blame-for-good-faith-reports" title="Anchor link to this section for reference">&para;</a></h2>
+<p>Reporting a problem in good faith will <strong>never</strong> result in retaliation. If you report your own mistake, such as falling for a phishing email or accidentally exposing a key, we will treat it as you helping the community, not as a disciplinary matter, unless there was willful misconduct. Prompt reporting is what limits the damage.</p>
+<h2 id="what-to-do-if-you-think-your-account-is-compromised">What to do if you think your account is compromised<a class="headerlink" href="#what-to-do-if-you-think-your-account-is-compromised" title="Anchor link to this section for reference">&para;</a></h2>
+<ol>
+<li><strong>Report it immediately</strong> using the contacts above.</li>
+<li><strong>Stop using the affected account or device</strong> until you hear from us, if you can do so safely.</li>
+<li><strong>Change your password</strong> from a device you trust. If you use SSH keys, assume the keys on any affected device are compromised.</li>
+<li><strong>Don't delete anything</strong> on JHPCE or on the affected device.</li>
+<li><strong>Tell us about your usual connection devices and locations</strong> so we can spot what doesn't belong.</li>
+<li><strong>Follow our instructions.</strong> We may ask you to reset credentials, regenerate keys, or verify your identity before access is restored.</li>
+</ol>
+<h2 id="what-we-will-do">What we will do<a class="headerlink" href="#what-we-will-do" title="Anchor link to this section for reference">&para;</a></h2>
+<p>When a report comes in, JHPCE staff will:</p>
+<ol>
+<li><strong>Open an incident record</strong> and assess the severity.</li>
+<li><strong>Contain the problem</strong> to prevent further damage.</li>
+<li><strong>Preserve evidence</strong> needed to understand what happened.</li>
+<li><strong>Remove the cause</strong> and fix what allowed it.</li>
+<li><strong>Restore normal service</strong> carefully and monitor for recurrence.</li>
+<li><strong>Review what happened</strong>, as a blameless review, and make improvements.</li>
+</ol>
+<h3 id="how-we-prioritize">How we prioritize<a class="headerlink" href="#how-we-prioritize" title="Anchor link to this section for reference">&para;</a></h3>
+<p>We classify incidents by their potential impact and respond accordingly:</p>
+<table>
+<thead>
+<tr>
+<th>Severity</th>
+<th>What it means</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Critical</strong></td>
+<td>Likely compromise of sensitive data, privileged credentials, or core infrastructure; widespread outage or active attacker</td>
+<td>Compromise of a login node; ransomware on storage; exposure of controlled-access data</td>
+</tr>
+<tr>
+<td><strong>High</strong></td>
+<td>Compromised accounts or nodes that could spread or expose data</td>
+<td>Stolen SSH keys used from an unusual location; malware on a compute node</td>
+</tr>
+<tr>
+<td><strong>Medium</strong></td>
+<td>Policy violation or limited issue contained to one account or node</td>
+<td>A cryptomining job; shared credentials</td>
+</tr>
+<tr>
+<td><strong>Low</strong></td>
+<td>Minor events or blocked attacks</td>
+<td>Blocked brute-force attempts; a caught mistake</td>
+</tr>
+</tbody>
+</table>
+<p>When there is uncertainty, we treat an incident as more serious until we can rule that out. Any incident that might involve sensitive data is treated as at least High.</p>
+<h3 id="actions-we-may-take-immediately">Actions we may take immediately<a class="headerlink" href="#actions-we-may-take-immediately" title="Anchor link to this section for reference">&para;</a></h3>
+<p>To protect the system, other users, and data, JHPCE staff may take protective actions <strong>without advance notice</strong>, including:</p>
+<ul>
+<li>Disabling accounts and revoking SSH keys or sessions</li>
+<li>Cancelling or holding jobs</li>
+<li>Draining or isolating compute nodes</li>
+<li>Blocking network traffic</li>
+<li>Restricting access to affected data or taking services offline</li>
+</ul>
+<p>We know these actions can interrupt your work. We weigh research impact against risk, but for serious incidents, protecting data and systems comes first.</p>
+<h2 id="what-to-expect-from-us">What to expect from us<a class="headerlink" href="#what-to-expect-from-us" title="Anchor link to this section for reference">&para;</a></h2>
+<p><strong>Communication.</strong> We will notify affected users and PIs once there is something actionable to tell you, such as a password reset, data impact, or downtime. For incidents affecting the whole cluster, we will post announcements through our usual channels, and may also use email in case cluster services are unavailable. To avoid helping an attacker or compromising an investigation, early updates may be brief and light on technical detail. We will share more once it is safe and confirmed.</p>
+<p><strong>Access restoration.</strong> If we disable your account, we will contact you about how to verify your identity and reset credentials before access is restored.</p>
+<p><strong>Follow-up.</strong> After an incident is resolved, we will tell affected users what happened (in non-sensitive terms), what the impact was, what actions we took, and whether you need to do anything.</p>
+<p><strong>External notifications.</strong> Some incidents, especially those involving sensitive data, may carry legal, regulatory, or contractual reporting obligations (for example, HIPAA, state breach notification laws, data use agreements, funder requirements, or IRB reporting). JHPCE works with the JHU Office of General Counsel, Privacy Office, and Information Security on these. Only designated personnel can make external notifications about an incident, so if you are contacted by outside parties about an incident, please refer them to JHPCE and don't discuss it yourself.</p>
+<h2 id="your-responsibilities">Your responsibilities<a class="headerlink" href="#your-responsibilities" title="Anchor link to this section for reference">&para;</a></h2>
+<p>Everyone who uses JHPCE is part of its security. Please:</p>
+<ul>
+<li><strong>Protect your credentials.</strong> Keep passwords and SSH private keys confidential, use a passphrase on private keys, and never share your account with anyone.</li>
+<li><strong>Report promptly.</strong> Tell us right away about suspicious activity, lost or stolen devices, unexpected logins, or unauthorized access to data.</li>
+<li><strong>Know your data.</strong> Don't store data on JHPCE that is prohibited by JHPCE data rules, and set file permissions appropriately. PIs are responsible for the data held by their projects.</li>
+<li><strong>Cooperate during an incident.</strong> Follow our instructions, including password changes and temporary access restrictions.</li>
+<li><strong>Keep your devices secure.</strong> Keep the software on any device you use to connect to JHPCE patched and protected.</li>
+</ul>
+<details class="note">
+<summary>Failure to report or interfering with a response</summary>
+<p>Violations of the incident response policy, including failing to report a known incident or interfering with a response, may result in suspension of JHPCE access and referral under applicable JHU policies and procedures.</p>
+</details>
+<h2 id="related-policies-and-resources">Related policies and resources<a class="headerlink" href="#related-policies-and-resources" title="Anchor link to this section for reference">&para;</a></h2>
+<ul>
+<li><a href="https://jhpce.jhu.edu/aboutus/acceptable-use-policy/">JHPCE Acceptable Use Policy</a></li>
+<li><a href="https://it.johnshopkins.edu/it-services/security/">JHU Information Security</a></li>
+<li><a href="https://it.johnshopkins.edu/wp-content/uploads/2021/07/Johns_Hopkins_Information_Technology_Policies.pdf">JHU Information Technology Policies</a></li>
+<li><a href="https://uis.jhu.edu/qualtrics/sensitive-data-policies/">JHU Sensitive Data Policy</a></li>
+<li><a href="https://livejohnshopkins.sharepoint.com/sites/MyBSPH-IT/PolicyDocuments/Forms/AllItems.aspx">Bloomberg School of Public Health IT Policies</a></li>
+</ul>
+<h2 id="questions">Questions<a class="headerlink" href="#questions" title="Anchor link to this section for reference">&para;</a></h2>
+<p>For questions about this page or the incident response process, contact <a href="mailto:bitsupport@lists.jhu.edu">bitsupport@lists.jhu.edu</a>.</p>
+<hr />
+<details class="note">
+<summary>Document information</summary>
 <table>
 <thead>
 <tr>
@@ -6864,484 +6580,24 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Document owner</strong></td>
-<td>JHPCE Director / Systems Administration Team</td>
-</tr>
-<tr>
 <td><strong>Policy ID</strong></td>
 <td>JHPCE-SEC-001</td>
 </tr>
 <tr>
-<td><strong>Version</strong></td>
-<td>0.9 (DRAFT)</td>
+<td><strong>Owner</strong></td>
+<td>JHPCE Director / Systems Administration Team</td>
 </tr>
 <tr>
 <td><strong>Effective date</strong></td>
 <td>2027-01-01</td>
 </tr>
 <tr>
-<td><strong>Next review date</strong></td>
+<td><strong>Next review</strong></td>
 <td>2028-01-01</td>
 </tr>
-<tr>
-<td><strong>Approved by</strong></td>
-<td>Mark Miller, JHPCE Director</td>
-</tr>
 </tbody>
 </table>
-<hr />
-<h2 id="1-purpose">1. Purpose<a class="headerlink" href="#1-purpose" title="Anchor link to this section for reference">&para;</a></h2>
-<p>This policy defines how the Joint High Performance Computing Exchange (JHPCE) detects, reports, responds to, and learns from information security incidents affecting the JHPCE cluster and its supporting services. Its goals are to:</p>
-<ul>
-<li>Limit harm to users, data, and research operations.</li>
-<li>Restore normal service quickly and safely.</li>
-<li>Preserve evidence and meet legal, regulatory, contractual, and university reporting obligations.</li>
-<li>Improve JHPCE's security posture through documented lessons learned.</li>
-</ul>
-<h2 id="2-scope">2. Scope<a class="headerlink" href="#2-scope" title="Anchor link to this section for reference">&para;</a></h2>
-<p>This policy applies to:</p>
-<ul>
-<li><strong>Systems:</strong> login/transfer/compute nodes, the job scheduler (e.g., Slurm) and controller, authentication and identity services, shared and parallel file systems (including NFS/ZFS storage and backups), databases (e.g., MySQL/MariaDB), web services and portals, network equipment, management/out-of-band interfaces, and virtualization or container infrastructure operated by JHPCE.</li>
-<li><strong>People:</strong> JHPCE staff and administrators, and all users of the cluster, including faculty, staff, students, and collaborators from JHU schools (e.g., SPH, SOM, WSE, Carey, KKI) and external partners with accounts.</li>
-<li><strong>Data:</strong> all data stored, processed, or transmitted on JHPCE systems, including research data subject to data use agreements (DUAs), controlled-access datasets (e.g., dbGaP), and any regulated data permitted on the system.</li>
-</ul>
-<h2 id="3-definitions">3. Definitions<a class="headerlink" href="#3-definitions" title="Anchor link to this section for reference">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Term</th>
-<th>Definition</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Event</strong></td>
-<td>Any observable occurrence in a system or network (e.g., a failed login, a node reboot).</td>
-</tr>
-<tr>
-<td><strong>Security incident</strong></td>
-<td>An event that actually or potentially compromises the confidentiality, integrity, or availability of JHPCE systems or data, or violates security policy or acceptable use.</td>
-</tr>
-<tr>
-<td><strong>Data breach</strong></td>
-<td>An incident resulting in unauthorized access to, or acquisition, use, or disclosure of, protected or sensitive data.</td>
-</tr>
-<tr>
-<td><strong>IRT</strong></td>
-<td>The JHPCE Incident Response Team (Section 5).</td>
-</tr>
-<tr>
-<td><strong>Incident Commander (IC)</strong></td>
-<td>The person with decision authority for a specific incident.</td>
-</tr>
-<tr>
-<td><strong>Sensitive data</strong></td>
-<td>Data subject to law, regulation, contract, or DUA (e.g., PHI, PII, FERPA records, controlled-access genomic data).</td>
-</tr>
-</tbody>
-</table>
-<h2 id="4-policy-statements">4. Policy Statements<a class="headerlink" href="#4-policy-statements" title="Anchor link to this section for reference">&para;</a></h2>
-<ol>
-<li>All suspected security incidents <strong>must</strong> be reported promptly, regardless of apparent severity.</li>
-<li>Reporting in good faith will not result in retaliation. Users who report their own mistakes (e.g., a phished password) will be treated as helping, not as a disciplinary matter, unless there was willful misconduct.</li>
-<li>JHPCE may take immediate protective actions without prior notice, including disabling accounts, killing jobs, isolating nodes, blocking network traffic, and taking services offline, when necessary to contain an incident.</li>
-<li>Incident handling must follow the process in this policy, be documented, and be proportional to severity.</li>
-<li>JHPCE will cooperate with JHU Information Security, Office of General Counsel, Privacy Office, Public Safety/law enforcement, and funding or data-provider agencies as required.</li>
-<li>Only designated personnel may communicate externally about an incident (Section 9).</li>
-</ol>
-<h2 id="5-roles-and-responsibilities">5. Roles and Responsibilities<a class="headerlink" href="#5-roles-and-responsibilities" title="Anchor link to this section for reference">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Role</th>
-<th>Responsibilities</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>JHPCE Director</strong></td>
-<td>Executive owner of this policy; approves major containment decisions affecting availability (e.g., full cluster shutdown); serves as escalation point to school and university leadership.</td>
-</tr>
-<tr>
-<td><strong>Incident Commander</strong></td>
-<td>Declares and classifies the incident; directs response; assigns tasks; approves containment/recovery actions; ensures documentation; declares incident closed. Default: on-duty senior systems administrator, escalating to the Director for High/Critical incidents.</td>
-</tr>
-<tr>
-<td><strong>Technical Lead(s)</strong></td>
-<td>Perform investigation, containment, eradication, and recovery on affected systems (e.g., scheduler, storage, database, network, identity).</td>
-</tr>
-<tr>
-<td><strong>Communications Lead</strong></td>
-<td>Drafts and sends user and stakeholder notices; coordinates with school/university communications. Default: JHPCE Director or designee.</td>
-</tr>
-<tr>
-<td><strong>Scribe</strong></td>
-<td>Maintains the incident timeline and evidence log in real time.</td>
-</tr>
-<tr>
-<td><strong>JHU / School IT Security</strong></td>
-<td>Provides threat intelligence, forensic support, network-level blocking, and official incident tracking; receives all High/Critical incident reports.</td>
-</tr>
-<tr>
-<td><strong>Office of General Counsel / Privacy Office</strong></td>
-<td>Determines legal and regulatory notification obligations; advises on evidence handling and external communication.</td>
-</tr>
-<tr>
-<td><strong>Users / PIs</strong></td>
-<td>Report suspected incidents; protect credentials; follow instructions during response; assist in determining data impact; PIs are responsible for the data held by their projects.</td>
-</tr>
-</tbody>
-</table>
-<p>An on-call rotation and up-to-date contact list <strong>must</strong> be maintained (Appendix A).</p>
-<h2 id="6-incident-classification">6. Incident Classification<a class="headerlink" href="#6-incident-classification" title="Anchor link to this section for reference">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Severity</th>
-<th>Description</th>
-<th>Examples</th>
-<th>Initial response target</th>
-<th>Escalation</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Critical (P1)</strong></td>
-<td>Confirmed or highly likely compromise of sensitive data, privileged credentials, or core infrastructure; widespread outage or active attacker.</td>
-<td>Root compromise of a head/login node; ransomware on storage; exfiltration of controlled-access data; compromised scheduler or identity service.</td>
-<td>Immediate (within 30 min)</td>
-<td>Director, JHU IT Security, General Counsel/Privacy immediately</td>
-</tr>
-<tr>
-<td><strong>High (P2)</strong></td>
-<td>Compromise of one or more user accounts or nodes with potential for lateral movement or data exposure; significant service degradation caused by malicious activity.</td>
-<td>Stolen SSH keys used from unusual location; malware on compute node; unauthorized privilege escalation.</td>
-<td>Within 1 hour</td>
-<td>Director and JHU IT Security same day</td>
-</tr>
-<tr>
-<td><strong>Medium (P3)</strong></td>
-<td>Policy violation or limited-impact security event contained to a single account or node, no evidence of sensitive data exposure.</td>
-<td>Cryptomining job on a compute node; shared account credentials; vulnerability exploited without data access.</td>
-<td>Within 4 business hours</td>
-<td>Director informed; JHU IT Security as required</td>
-</tr>
-<tr>
-<td><strong>Low (P4)</strong></td>
-<td>Minor event with negligible impact or attempted attacks that were blocked.</td>
-<td>Blocked brute-force attempts; scans; single user mistake caught immediately.</td>
-<td>Next business day</td>
-<td>Logged and reviewed in periodic summary</td>
-</tr>
-</tbody>
-</table>
-<p>The Incident Commander may raise or lower severity as facts develop. <strong>When uncertain, classify higher.</strong> Any incident involving potential exposure of sensitive data is treated as at least High until ruled out.</p>
-<h2 id="7-incident-response-process">7. Incident Response Process<a class="headerlink" href="#7-incident-response-process" title="Anchor link to this section for reference">&para;</a></h2>
-<h3 id="71-preparation-ongoing">7.1 Preparation (ongoing)<a class="headerlink" href="#71-preparation-ongoing" title="Anchor link to this section for reference">&para;</a></h3>
-<p>JHPCE will:</p>
-<ul>
-<li>Maintain current asset inventory, network diagrams, and data-flow documentation, including which projects hold sensitive data.</li>
-<li>Centralize and protect logs (authentication, scheduler accounting, shell/command auditing where feasible, file-system access, network flow, database audit logs) with a retention period of at least 365 days, stored where an attacker on a cluster node cannot alter them.</li>
-<li>Deploy and tune monitoring and alerting (e.g., failed login thresholds, anomalous job submission, unexpected outbound connections, privilege changes, integrity monitoring on critical hosts).</li>
-<li>Keep tested, offline or immutable backups of critical systems, configuration, and data, and document restore procedures.</li>
-<li>Apply security patches and configuration baselines on a defined schedule; track exceptions.</li>
-<li>Enforce strong authentication (e.g., MFA for login/administrative access where supported; SSH key hygiene).</li>
-<li>Maintain a documented "break-glass" administrative access method that does not depend on potentially compromised systems.</li>
-<li>Provide users with clear reporting instructions and security awareness guidance.</li>
-<li>Conduct tabletop exercises at least annually (Section 12).</li>
-</ul>
-<h3 id="72-detection-and-reporting">7.2 Detection and Reporting<a class="headerlink" href="#72-detection-and-reporting" title="Anchor link to this section for reference">&para;</a></h3>
-<p><strong>Sources of detection</strong> include automated alerts, administrator observation, user reports, notifications from JHU IT Security or external parties (e.g., other HPC centers, CERT/CSIRT, vendors), and law enforcement.</p>
-<p><strong>Reporting.</strong> Anyone who suspects an incident must report it immediately to:</p>
-<ul>
-<li><strong>JHPCE:</strong> bitsupport@lists.jhu.edu</li>
-<li><strong>After hours / Critical:</strong> bitsupport@lists.jhu.edu</li>
-<li><strong>JHU Information Security:</strong> incident@jhu.edu and https://it.johnshopkins.edu/it-services/security/</li>
-</ul>
-<p>A report should include, if known: date/time, affected system/account/data, what was observed, and actions already taken. <strong>Do not delay reporting to gather more detail.</strong> Users should not attempt to investigate, "clean up," or delete files on a suspected-compromised account.</p>
-<h3 id="73-triage-and-analysis">7.3 Triage and Analysis<a class="headerlink" href="#73-triage-and-analysis" title="Anchor link to this section for reference">&para;</a></h3>
-<p>Upon receiving a report, the on-duty administrator will:</p>
-<ol>
-<li>Open an incident record and assign a unique ID (e.g., <code>IR-YYYY-NNN</code>).</li>
-<li>Validate whether the event is a genuine incident.</li>
-<li>Assign initial severity and designate an Incident Commander.</li>
-<li>Begin the timeline and evidence log (Appendix B).</li>
-<li>Determine initial scope: affected accounts, hosts, services, projects, and data types.</li>
-<li>Escalate according to Section 6 and Section 9.</li>
-</ol>
-<h3 id="74-containment">7.4 Containment<a class="headerlink" href="#74-containment" title="Anchor link to this section for reference">&para;</a></h3>
-<p>The goal is to stop the spread and further damage while preserving evidence. Containment may be <strong>short-term</strong> (immediate isolation) and <strong>long-term</strong> (temporary fixes allowing continued operation). Decisions should weigh research impact against risk; for Critical incidents, protection of data and systems takes priority.</p>
-<p>Typical actions:</p>
-<ul>
-<li>Disable or lock affected user accounts; revoke SSH keys, tokens, and sessions; force credential resets.</li>
-<li>Cancel, hold, or drain jobs from affected users; drain/offline affected compute nodes in the scheduler.</li>
-<li>Isolate hosts at the network level (VLAN, firewall rule, switch port) rather than powering off, when volatile evidence matters.</li>
-<li>Block malicious IPs/domains at the perimeter and host firewalls.</li>
-<li>Remove external access to affected services; restrict file-system exports or mounts.</li>
-<li>Rotate shared secrets, service-account credentials, database passwords, and keys that may have been exposed.</li>
-<li>Prevent further access to affected datasets (e.g., change permissions, unmount).</li>
-</ul>
-<h3 id="75-evidence-preservation">7.5 Evidence Preservation<a class="headerlink" href="#75-evidence-preservation" title="Anchor link to this section for reference">&para;</a></h3>
-<ul>
-<li>Before making changes where practical, capture volatile data (running processes, network connections, logged-in users) and take disk or snapshot images of affected systems.</li>
-<li>Copy relevant logs to protected storage; record hashes and who collected what, when (chain of custody).</li>
-<li>Do not reboot, reimage, or wipe affected systems until the IC confirms necessary evidence has been collected, unless doing so is needed to prevent imminent serious harm.</li>
-<li>Coordinate with JHU IT Security and General Counsel before any forensic work that may support legal or law-enforcement action.</li>
-</ul>
-<h3 id="76-eradication">7.6 Eradication<a class="headerlink" href="#76-eradication" title="Anchor link to this section for reference">&para;</a></h3>
-<ul>
-<li>Identify and remove the root cause: malware, persistence mechanisms (cron, systemd units, authorized_keys, modified binaries, rogue accounts), and exploited vulnerabilities.</li>
-<li>Rebuild compromised hosts from known-good images in preference to "cleaning" them.</li>
-<li>Patch and harden affected systems; review similar systems for the same weakness.</li>
-<li>Reset credentials for all accounts potentially exposed, including administrative and service accounts.</li>
-</ul>
-<h3 id="77-recovery">7.7 Recovery<a class="headerlink" href="#77-recovery" title="Anchor link to this section for reference">&para;</a></h3>
-<ul>
-<li>Restore systems and data from verified-clean backups where needed.</li>
-<li>Return nodes to service in stages, with enhanced monitoring for recurrence.</li>
-<li>Validate data integrity before releasing datasets or resuming dependent workflows.</li>
-<li>Confirm with users and PIs that services and data are functioning correctly.</li>
-<li>The IC authorizes return to normal operations.</li>
-</ul>
-<h3 id="78-post-incident-review">7.8 Post-Incident Review<a class="headerlink" href="#78-post-incident-review" title="Anchor link to this section for reference">&para;</a></h3>
-<p>Within <strong>14 business days</strong> of closure for an incident, the IC will lead a blameless post-incident review during the weekly JHPCE status meeting covering:</p>
-<ul>
-<li>Timeline and root cause</li>
-<li>What worked and what did not (detection, tools, communication, decision-making)</li>
-<li>Impact (systems, data, users, downtime)</li>
-<li>Corrective and preventive actions, with owners and due dates</li>
-</ul>
-<p>Results are documented in a written report, tracked to completion, and used to update this policy, procedures, and training.</p>
-<h2 id="8-incident-type-playbooks-summary">8. Incident-Type Playbooks (Summary)<a class="headerlink" href="#8-incident-type-playbooks-summary" title="Anchor link to this section for reference">&para;</a></h2>
-<p>Detailed runbooks should be maintained separately; key first steps are summarized below.</p>
-<table>
-<thead>
-<tr>
-<th>Scenario</th>
-<th>Key first actions</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Compromised user account</strong> (stolen password/SSH key, suspicious logins)</td>
-<td>Lock account; kill sessions and jobs; revoke keys; review login history, commands, file access, and outbound transfers; check for lateral movement or persistence; notify user and PI; reset credentials before re-enabling.</td>
-</tr>
-<tr>
-<td><strong>Unauthorized/malicious jobs</strong> (e.g., cryptomining, scanning from compute nodes)</td>
-<td>Cancel jobs; hold user's submissions; preserve job scripts, accounting records, and process info; identify how the user or account was compromised or misusing resources; apply acceptable-use process.</td>
-</tr>
-<tr>
-<td><strong>Compromised compute or login node</strong></td>
-<td>Drain/isolate node; capture memory/disk if feasible; look for privilege escalation and credential theft (e.g., harvested SSH keys, tokens); check other nodes and shared storage for related indicators; rebuild node.</td>
-</tr>
-<tr>
-<td><strong>Compromised scheduler, identity, or admin infrastructure</strong></td>
-<td>Treat as Critical. Assume credentials and keys across the cluster may be exposed; move to break-glass access; consider cluster-wide credential rotation and controlled shutdown; engage JHU IT Security immediately.</td>
-</tr>
-<tr>
-<td><strong>Ransomware / destructive attack on storage</strong></td>
-<td>Disconnect affected storage and clients from the network; protect backups and snapshots (verify they are unaffected and offline/immutable); do not pay or contact attackers; engage JHU IT Security, General Counsel, and law enforcement via university channels.</td>
-</tr>
-<tr>
-<td><strong>Data exposure or exfiltration</strong> (including misconfigured permissions)</td>
-<td>Restrict access immediately; determine what data, whose data, and for how long; preserve access logs; engage Privacy Office and General Counsel; evaluate DUA, HIPAA, and breach-notification obligations (Section 9).</td>
-</tr>
-<tr>
-<td><strong>Database compromise or SQL injection</strong> (e.g., accounting/administrative databases)</td>
-<td>Rotate DB credentials; review audit and query logs; assess whether records were read or altered; restore from backup if integrity is in doubt; patch the vulnerable application.</td>
-</tr>
-<tr>
-<td><strong>Vulnerability disclosure / critical exploit in the wild</strong></td>
-<td>Assess exposure; apply emergency mitigations or patches; hunt for prior exploitation using logs and indicators; communicate to users if action is required.</td>
-</tr>
-<tr>
-<td><strong>Lost or stolen device with cluster access</strong></td>
-<td>Revoke keys/tokens; require password reset; assess whether sensitive data was cached locally; report per university policy.</td>
-</tr>
-<tr>
-<td><strong>Denial of service / major outage with suspected malicious cause</strong></td>
-<td>Engage network team and JHU IT Security; apply rate limiting/filtering; preserve traffic data; communicate status to users.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="9-communication-and-notification">9. Communication and Notification<a class="headerlink" href="#9-communication-and-notification" title="Anchor link to this section for reference">&para;</a></h2>
-<h3 id="91-internal-escalation">9.1 Internal escalation<a class="headerlink" href="#91-internal-escalation" title="Anchor link to this section for reference">&para;</a></h3>
-<ul>
-<li>Notify the JHPCE Director immediately; notify JHU/School IT Security per university policy.</li>
-<li>Any incident possibly involving sensitive data: notify the Privacy Office and Office of General Counsel immediately.</li>
-<li>Provide status updates to stakeholders at an interval set by the IC (e.g., every 2–4 hours for P1 during active response).</li>
-</ul>
-<h3 id="92-user-and-stakeholder-communication">9.2 User and stakeholder communication<a class="headerlink" href="#92-user-and-stakeholder-communication" title="Anchor link to this section for reference">&para;</a></h3>
-<ul>
-<li>Notify affected users and PIs promptly once there is something actionable (e.g., password reset, data impact, downtime), without disclosing details that would aid an attacker or compromise investigation.</li>
-<li>Use pre-approved templates (Appendix C). Out-of-band channels (e.g., email, status page) should be considered in case cluster systems are unavailable or compromised.</li>
-<li>Cluster-wide announcements for P1/P2 incidents require approval from the Director or designee.</li>
-</ul>
-<h3 id="93-external-notification">9.3 External notification<a class="headerlink" href="#93-external-notification" title="Anchor link to this section for reference">&para;</a></h3>
-<p>Only the Director, Office of General Counsel, Privacy Office, or University Communications may authorize external notifications. Depending on the facts, obligations may include:</p>
-<ul>
-<li><strong>HIPAA</strong> and applicable JHU privacy policies (if PHI is involved)</li>
-<li><strong>State breach notification laws</strong> (e.g., Maryland Personal Information Protection Act) and laws of other states where affected individuals reside</li>
-<li><strong>Data Use Agreements and funder requirements</strong> (e.g., NIH/dbGaP, other data providers, sponsor terms), which often specify short notification windows</li>
-<li><strong>Institutional Review Board (IRB)</strong> reporting where human subjects data is affected</li>
-<li><strong>Law enforcement</strong> — through university-designated channels only</li>
-</ul>
-<p>Notification deadlines run from discovery; the IC must therefore record the time of discovery and promptly flag potentially reportable incidents to Legal/Privacy.</p>
-<h2 id="10-documentation-and-records">10. Documentation and Records<a class="headerlink" href="#10-documentation-and-records" title="Anchor link to this section for reference">&para;</a></h2>
-<ul>
-<li>Every incident must have a record containing: ID, reporter, detection source, timestamps (UTC), severity history, affected assets and data, actions taken (who/what/when), evidence inventory, communications, root cause, resolution, and post-incident actions.</li>
-<li>Incident records and evidence are classified as <strong>Confidential</strong> and stored in a restricted-access system separate from the cluster.</li>
-<li>Records are retained for at least <strong>5 years</strong> or as required by university records policy or legal hold.</li>
-<li>Metrics (time to detect, contain, and recover; incident counts by type) are reviewed quarterly by the Director.</li>
-</ul>
-<h2 id="11-user-responsibilities-summary-for-users">11. User Responsibilities (Summary for Users)<a class="headerlink" href="#11-user-responsibilities-summary-for-users" title="Anchor link to this section for reference">&para;</a></h2>
-<p>All JHPCE users must:</p>
-<ul>
-<li>Keep passwords and SSH private keys confidential; never share accounts; use passphrases on private keys.</li>
-<li>Report immediately any suspicious activity, lost or stolen device, unexpected login, or unauthorized access to data.</li>
-<li>Not store data on JHPCE that is prohibited under JHPCE's data-use rules.</li>
-<li>Comply with instructions during an incident, including password changes and temporary access restrictions.</li>
-<li>Keep their software and devices used to connect to JHPCE patched and protected.</li>
-</ul>
-<h2 id="12-training-testing-and-maintenance">12. Training, Testing, and Maintenance<a class="headerlink" href="#12-training-testing-and-maintenance" title="Anchor link to this section for reference">&para;</a></h2>
-<ul>
-<li><strong>Training:</strong> IRT members receive incident response training upon joining and annually. Users receive security awareness information at account creation and periodically thereafter.</li>
-<li><strong>Exercises:</strong> At least annually, conduct a tabletop exercise covering a realistic scenario (e.g., compromised user account leading to storage exposure). Document findings and corrective actions.</li>
-<li><strong>Tool and contact verification:</strong> Test on-call contact lists, escalation paths, backup restoration, and break-glass access at least annually.</li>
-<li><strong>Policy review:</strong> Review this policy at least annually and after every significant change to infrastructure, regulations, or university policy.</li>
-</ul>
-<h2 id="13-compliance-and-enforcement">13. Compliance and Enforcement<a class="headerlink" href="#13-compliance-and-enforcement" title="Anchor link to this section for reference">&para;</a></h2>
-<p>Violations of this policy, including failure to report a known incident or interfering with response, may result in suspension of JHPCE access and referral under applicable JHU policies and procedures. Exceptions to this policy require written approval from the JHPCE Director and, where applicable, JHU IT Security.</p>
-<h2 id="14-related-documents">14. Related Documents<a class="headerlink" href="#14-related-documents" title="Anchor link to this section for reference">&para;</a></h2>
-<ul>
-<li>JHU Information Security Policy / Standards — https://it.johnshopkins.edu/it-services/security/</li>
-<li>JHU Acceptible Use Policy - https://it.johnshopkins.edu/wp-content/uploads/2021/07/Johns_Hopkins_Information_Technology_Policies.pdf</li>
-<li>JHU Sensitive Data Policy - https://uis.jhu.edu/qualtrics/sensitive-data-policies/</li>
-<li>Bloomberg School of Public Health IT policies — https://livejohnshopkins.sharepoint.com/sites/MyBSPH-IT/PolicyDocuments/Forms/AllItems.aspx</li>
-<li>JHPCE Acceptable Use Policy https://jhpce.jhu.edu/aboutus/acceptable-use-policy/</li>
-</ul>
-<h2 id="15-revision-history">15. Revision History<a class="headerlink" href="#15-revision-history" title="Anchor link to this section for reference">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Version</th>
-<th>Date</th>
-<th>Author</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0.9</td>
-<td>2026-12-10</td>
-<td>Mark Miller</td>
-<td>Initial draft</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="appendix-a-contact-list-maintain-separately-and-keep-current">Appendix A: Contact List (maintain separately and keep current)<a class="headerlink" href="#appendix-a-contact-list-maintain-separately-and-keep-current" title="Anchor link to this section for reference">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Role / Organization</th>
-<th>Name</th>
-<th>Primary contact</th>
-<th>Backup contact</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>JHPCE Director</td>
-<td>Mark Miller</td>
-<td>bitsupport@lists.jhu.edu</td>
-<td>jhpce@jhu.edu</td>
-</tr>
-<tr>
-<td>JHPCE On-call administrator</td>
-<td>Bitsupport List</td>
-<td>bitsupport@lists.jhu.edu</td>
-<td>-</td>
-</tr>
-<tr>
-<td>JHU / School IT Security</td>
-<td>JHU Support</td>
-<td>https://it.johnshopkins.edu/it-services/security</td>
-<td>incident@jhu.edu</td>
-</tr>
-<tr>
-<td>Office of General Counsel</td>
-<td>JHURA</td>
-<td>jhura@jhu.edu</td>
-<td>443-927-3073</td>
-</tr>
-<tr>
-<td>Privacy Office / HIPAA Officer</td>
-<td>Carol M. Richardson</td>
-<td>crichar6@jhmi.edu</td>
-<td>410-614-9493</td>
-</tr>
-<tr>
-<td>Public Safety / Law Enforcement liaison</td>
-<td>Office of Public Safety</td>
-<td>667-208-1200</td>
-<td>410-955-5585</td>
-</tr>
-</tbody>
-</table>
-<h2 id="appendix-b-incident-record-template">Appendix B: Incident Record Template<a class="headerlink" href="#appendix-b-incident-record-template" title="Anchor link to this section for reference">&para;</a></h2>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Incident ID:              IR-YYYY-NNN
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Reported by / date-time:
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Detected by (source):
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Date-time of discovery (UTC):
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Severity (initial / final):
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>Incident Commander:
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>Technical leads:
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>Affected systems / accounts / projects:
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>Data involved (type, sensitivity, DUA/regulatory flags):
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>Description:
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>Timeline (UTC):
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>  [time] - [action / observation] - [who]
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>Containment actions:
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>Evidence collected (location, hashes, custodian):
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>Root cause:
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>Eradication / recovery actions:
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>Notifications made (who, when, by whom):
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>Impact summary (users, downtime, data):
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>Lessons learned / corrective actions (owner, due date):
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>Date closed / approved by:
-</span></code></pre></div>
-<h2 id="appendix-c-communication-templates">Appendix C: Communication Templates<a class="headerlink" href="#appendix-c-communication-templates" title="Anchor link to this section for reference">&para;</a></h2>
-<p><strong>C1. Initial user notice (account compromise)</strong></p>
-<blockquote>
-<p>Subject: [JHPCE] Action required: security issue affecting your account</p>
-<p>Our team detected unusual activity involving your JHPCE account on [date]. As a precaution, we have [disabled the account / terminated active sessions]. Please contact [contact] to verify your identity and reset your credentials before regaining access. Do not delete files or attempt to investigate the activity yourself. Please also let us know of any devices or locations from which you normally connect. Thank you for your help.</p>
-</blockquote>
-<p><strong>C2. Cluster-wide advisory (service impact)</strong></p>
-<blockquote>
-<p>Subject: [JHPCE] Security-related maintenance / service disruption</p>
-<p>JHPCE is responding to a security issue affecting [systems]. Until further notice, [login nodes are unavailable / jobs have been paused / users must reset passwords]. We will provide updates at [channel] by [time]. If you believe you have information relevant to this issue, contact [security contact]. Your data's safety is our priority; we will share further details once they can be confirmed.</p>
-</blockquote>
-<p><strong>C3. Post-incident summary (user-facing)</strong></p>
-<blockquote>
-<p>Subject: [JHPCE] Incident resolved</p>
-<p>The security incident reported on [date] has been resolved as of [date]. Summary: [brief, non-sensitive description]. Impact: [description]. Actions taken: [summary]. What you need to do: [if applicable]. We will be making the following improvements: [summary].</p>
-</blockquote>
-<h2 id="appendix-d-first-hour-checklist-for-incident-commander">Appendix D: First-Hour Checklist for Incident Commander<a class="headerlink" href="#appendix-d-first-hour-checklist-for-incident-commander" title="Anchor link to this section for reference">&para;</a></h2>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Open incident record and assign ID</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Note time of discovery (UTC)</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Assign severity and confirm IC, Technical Lead, Scribe, Communications Lead</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Notify Director (P1/P2) and JHU IT Security per policy</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Identify potentially sensitive data involved; notify Privacy/Legal if so</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Capture volatile evidence and logs before disruptive changes</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Implement short-term containment (disable accounts, isolate hosts, drain nodes)</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Establish out-of-band communication channel for the response team</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Decide on user communication and timing</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Schedule next status update</li>
-</ul>
+</details>
 
 
 
@@ -7362,7 +6618,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 13:18:08 UTC">December 10, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 13:50:07 UTC">December 10, 2026</span>
   </span>
 
     
