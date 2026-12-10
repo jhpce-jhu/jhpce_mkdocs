@@ -1,55 +1,3 @@
-/* ==================================================
-   20261104 JRT revised this file. The orig file contents are at the bottom
-       and commented out to preserve them for comparison.
-
-       Materials for MkDocs has embedded design decisions relating to displaying
-       the same info in diff ways depending on things like browser window size.
-       Some of the settings in this file impact how those decisions are
-       implemented.
-
-       Chromium-based browsers e.g. Chrome & Brave behave differently from
-       Safari in many cases.
-
-       Motivation for mdifications: help Safari users to see
-         + left nav bar and
-         + right per-page TOC sections
-       for most widths of browsers on devices that aren't mobile ones.
-
-       In particular, the previous definition
-         .md-grid { max-width: none; }
-       meant that Safari users NEVER saw the nav bar unless in full-screen mode.
-
-       One of the consequences was that visiting Mark's pages accessed via
-       the first entries (left-most) nav bar entries resulted in Safari users
-       practically-speaking NEVER being shown any evidence of the other pages
-       available in those sections, even when using very wide (e.g. 2000+ pixels)
-       windows. What users see for those left-most entries depends on whether
-       a user clicks on the (words of the link) versus (the ">" single character
-       to the right of the words of the link). That is still true, but now
-       there is a better chance of them learning what other pages are available.
-
-   ================================================== */
-
-/* ==========================================
-   BROWSER WIDTH-RELATED VARIABLES
-   ==========================================
-
-   By default, Material for MkDocs wraps your documentation in a center-aligned
-   box that maxes out at 1220px wide (76.25rem). On a large monitor, any screen
-   real estate beyond 1220px is filled with empty, blank margins on the left and
-   right.
-*/
-
-/*  Previously:
-.md-grid { max-width: none; } 
-.md-main__inner { margin-top: none; } 
-
-JRT thinks that those changes were added to this file to help wider tables
-be displayed in usable ways (less-good ways include tables requiring users
-to use scroll bars and cell contents being rendered one character per line).
-THAT MAY NOW BE MORE LIKELY TO HAPPEN because I undid the prev settings.
-*/
-
 .md-grid { 
   max-width: 100%; 
 } 
@@ -100,6 +48,15 @@ THAT MAY NOW BE MORE LIKELY TO HAPPEN because I undid the prev settings.
   font-family: consolas, monospace; 
   display: inline-block; 
 } 
+
+/* 2026-12-10 - MM Chaged default colors to be a little darker so that the copyright color passes the SiteImprove 
+                requirements */
+
+:root > * {
+  --md-primary-fg-color: #3040b2;
+  --md-primary-fg-color--light: #3040b2;
+  --md-primary-fg-color--dark: #3040b2;
+}
 
 /* 2026-12-09 - Changed from 004fff to 00449E to meet "Color contrast does not meet enhanced requirement" requirement */
 .md-content { 
@@ -323,3 +280,55 @@ summary,
 .md-typeset .center-table :is(td, th):not([align]) {
   text-align: initial;
 }
+/* ==================================================
+   20261104 JRT revised this file. The orig file contents are at the bottom
+       and commented out to preserve them for comparison.
+
+       Materials for MkDocs has embedded design decisions relating to displaying
+       the same info in diff ways depending on things like browser window size.
+       Some of the settings in this file impact how those decisions are
+       implemented.
+
+       Chromium-based browsers e.g. Chrome & Brave behave differently from
+       Safari in many cases.
+
+       Motivation for mdifications: help Safari users to see
+         + left nav bar and
+         + right per-page TOC sections
+       for most widths of browsers on devices that aren't mobile ones.
+
+       In particular, the previous definition
+         .md-grid { max-width: none; }
+       meant that Safari users NEVER saw the nav bar unless in full-screen mode.
+
+       One of the consequences was that visiting Mark's pages accessed via
+       the first entries (left-most) nav bar entries resulted in Safari users
+       practically-speaking NEVER being shown any evidence of the other pages
+       available in those sections, even when using very wide (e.g. 2000+ pixels)
+       windows. What users see for those left-most entries depends on whether
+       a user clicks on the (words of the link) versus (the ">" single character
+       to the right of the words of the link). That is still true, but now
+       there is a better chance of them learning what other pages are available.
+
+   ================================================== */
+
+/* ==========================================
+   BROWSER WIDTH-RELATED VARIABLES
+   ==========================================
+
+   By default, Material for MkDocs wraps your documentation in a center-aligned
+   box that maxes out at 1220px wide (76.25rem). On a large monitor, any screen
+   real estate beyond 1220px is filled with empty, blank margins on the left and
+   right.
+*/
+
+/*  Previously:
+.md-grid { max-width: none; } 
+.md-main__inner { margin-top: none; } 
+
+JRT thinks that those changes were added to this file to help wider tables
+be displayed in usable ways (less-good ways include tables requiring users
+to use scroll bars and cell contents being rendered one character per line).
+THAT MAY NOW BE MORE LIKELY TO HAPPEN because I undid the prev settings.
+*/
+
