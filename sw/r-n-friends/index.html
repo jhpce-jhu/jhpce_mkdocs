@@ -6870,8 +6870,10 @@ The way it is written is misleading. It is simply a historical convention dating
 <p>Once you enter your login and password, you should see Rstudio running in your browser.</p>
 <p><img alt="" src="../images/Screen-Shot-2019-05-28-at-3.02.11-PM-1.png" /></p>
 <h4 id="shutting-down-the-rstudio-server">Shutting down the RStudio Server<a class="headerlink" href="#shutting-down-the-rstudio-server" title="Anchor link to this section for reference">&para;</a></h4>
-<hr />
-<p>When you have finished using Rstudio Server, you should close the browser tab or window that you are using to run RStudio Server, and then return to the ssh session where you ran the “jhpce-rstudio-server” command.  To stop the RStudio Server, type “^C”.  You will then be given a few additional steps to run to deactivate the port forward. As with the establishment of the tunnel, these steps are for MacOS and Linux based desktops/laptops.  You will again be prompted to type “~C”, and then enter “-KL XXXXX” at the “ssh&gt;” prompt to stop the forwarding (NOTE: you’ll need to hit <enter> once before typing “~C”).  The session should look similar to:</p>
+<p><a href="" id="rstudioscript-quitting"></a>
+When you have finished using Rstudio Server, you should close the browser tab or window that you are using to run RStudio Server, and then return to the ssh session where you ran the “jhpce-rstudio-server” command.</p>
+<p>To quit the RStudio Server, type “^C” <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span>.</p>
+<p>You will then be given a few additional steps to run to deactivate the port forward. As with the establishment of the tunnel, these steps are for MacOS and Linux based desktops/laptops.  You will again be prompted to type “~C”, and then enter “-KL XXXXX” at the “ssh&gt;” prompt to stop the forwarding (NOTE: you’ll need to hit <enter> once before typing “~C”).  The session should look similar to:</p>
 <div class="language-console highlight"><span class="filename">Rstudio Server Example</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="gp">$ </span>srun<span class="w"> </span>--pty<span class="w"> </span>--x11<span class="w"> </span>--mem<span class="o">=</span>10G<span class="w"> </span>bash
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="go">Last login: Wed May 1 17:02:29 2019 from login31.cm.cluster</span>
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="go">Loading conda_R/3.5.x</span>
@@ -6923,9 +6925,9 @@ with the "module avail conda_R" command. </p>
 </span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="go">   conda_R/devel    conda_R/4.3.x    conda_R/4.4.x</span>
 </span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="go">   conda_R/test     conda_R/4.3      conda_R/4.4   (D)</span>
 </span></code></pre></div>
-<p>Dr. Hansen preinstals a ton of R packages in these R modules.  If you find that you need to
+<p>Dr. Kasper Hansen preinstalls a ton of R packages in these R modules.  If you find that you need to
 install your own modules, you can also install your own R packages to your home directory.  By
-deafult, these packages will be installed in the the R directory in your home directory</p>
+default, these packages will be installed in the the R directory in your home directory.</p>
 <p><div class="language-R highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="p">[</span><span class="n">mmill116</span><span class="o">@</span><span class="n">jhpce01</span><span class="w"> </span><span class="o">~</span><span class="p">]</span><span class="o">$</span><span class="w"> </span><span class="n">srun</span><span class="w"> </span><span class="o">--</span><span class="n">pty</span><span class="w"> </span><span class="o">--</span><span class="n">X11</span><span class="w"> </span><span class="n">bash</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="p">[</span><span class="n">mmill116</span><span class="o">@</span><span class="n">compute</span><span class="m">-112</span><span class="w"> </span><span class="o">~</span><span class="p">]</span><span class="o">$</span><span class="w"> </span><span class="n">module</span><span class="w"> </span><span class="n">load</span><span class="w"> </span><span class="nf">conda_R</span>
 </span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">(</span><span class="o">/</span><span class="n">jhpce</span><span class="o">/</span><span class="n">shared</span><span class="o">/</span><span class="n">community</span><span class="o">/</span><span class="n">core</span><span class="o">/</span><span class="n">conda_R</span><span class="o">/</span><span class="m">4.4</span><span class="p">)</span><span class="w"> </span><span class="p">[</span><span class="n">mmill116</span><span class="o">@</span><span class="n">compute</span><span class="m">-112</span><span class="w"> </span><span class="o">~</span><span class="p">]</span><span class="o">$</span><span class="w"> </span><span class="n">R</span>
@@ -6941,7 +6943,7 @@ deafult, these packages will be installed in the the R directory in your home di
 </span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="n">drwxr</span><span class="o">-</span><span class="n">xr</span><span class="o">-</span><span class="n">x</span><span class="w"> </span><span class="m">19</span><span class="w"> </span><span class="n">mmill116</span><span class="w"> </span><span class="n">mmi</span><span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="n">May</span><span class="w"> </span><span class="m">15</span><span class="w">  </span><span class="m">2024</span><span class="w"> </span><span class="n">..</span>
 </span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="n">drwxr</span><span class="o">-</span><span class="n">xr</span><span class="o">-</span><span class="n">x</span><span class="w"> </span><span class="m">19</span><span class="w"> </span><span class="n">mmill116</span><span class="w"> </span><span class="n">mmi</span><span class="w"> </span><span class="m">25</span><span class="w"> </span><span class="n">Apr</span><span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="m">10</span><span class="o">:</span><span class="m">58</span><span class="w"> </span><span class="n">sf</span>
 </span></code></pre></div>
-The same directory is used for both the text-based version of R and the X11 version of Rstuido, since they rely on the same "conda_R" packages.</p>
+The same directory is used for both the text-based version of R and the X11 version of Rstudio, since they rely on the same "conda_R" packages.</p>
 <p>However for the RStudio Server options mentioned above the R version will be contained in the
 singularity used to run RStudio Server.  So, any R packages that were installed under the
 conda_R will need to be reinstalled under the RStudio Server environment.  Any R packages you
@@ -6964,6 +6966,7 @@ instance of R in your home directory. We don't have a guide for doing this, but 
 at this point, you probably have compiled R before, and know what specific settings and customizations you need, and know what you're doing more than we do :-)
 Here is one example from the <a href="https://iowabiostat.github.io/hpc/12.html">Iowa Biostat Site</a></p>
 <h2 id="from-lieber-working-with-slurm-via-r-and-slurmjobs">From Lieber - Working with SLURM via R and slurmjobs<a class="headerlink" href="#from-lieber-working-with-slurm-via-r-and-slurmjobs" title="Anchor link to this section for reference">&para;</a></h2>
+<p><a href="" id="rstudioscript-lieber"></a></p>
 <p>The Lieber group has put together some tools for working with R on the JHPCE cluster</p>
 <p><a href="http://research.libd.org/slurmjobs/articles/slurmjobs.html#basics">slurmjobs</a> provides helper functions for interacting with SLURM-managed high-performance-computing environments from R. It includes functions for creating submittable jobs (including array jobs), monitoring partitions, and extracting info about running or complete jobs.</p>
 <p>R is an open-source statistical environment which can be easily modified to enhance its functionality via packages. </p>
@@ -7003,7 +7006,7 @@ Here is one example from the <a href="https://iowabiostat.github.io/hpc/12.html"
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 02:58:14 UTC">December 10, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 03:21:58 UTC">December 10, 2026</span>
   </span>
 
     
