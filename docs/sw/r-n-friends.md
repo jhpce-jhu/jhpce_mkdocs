@@ -293,9 +293,12 @@ Once you enter your login and password, you should see Rstudio running in your b
 
 
 #### Shutting down the RStudio Server
---------------------------------
+[](){#rstudioscript-quitting}
+When you have finished using Rstudio Server, you should close the browser tab or window that you are using to run RStudio Server, and then return to the ssh session where you ran the “jhpce-rstudio-server” command.
 
-When you have finished using Rstudio Server, you should close the browser tab or window that you are using to run RStudio Server, and then return to the ssh session where you ran the “jhpce-rstudio-server” command.  To stop the RStudio Server, type “^C”.  You will then be given a few additional steps to run to deactivate the port forward. As with the establishment of the tunnel, these steps are for MacOS and Linux based desktops/laptops.  You will again be prompted to type “~C”, and then enter “-KL XXXXX” at the “ssh>” prompt to stop the forwarding (NOTE: you’ll need to hit <enter> once before typing “~C”).  The session should look similar to:
+To quit the RStudio Server, type “^C” ++control+c++.
+
+You will then be given a few additional steps to run to deactivate the port forward. As with the establishment of the tunnel, these steps are for MacOS and Linux based desktops/laptops.  You will again be prompted to type “~C”, and then enter “-KL XXXXX” at the “ssh>” prompt to stop the forwarding (NOTE: you’ll need to hit <enter> once before typing “~C”).  The session should look similar to:
 
 ```console title="Rstudio Server Example"
 $ srun --pty --x11 --mem=10G bash
@@ -358,9 +361,9 @@ with the "module avail conda_R" command.
 
 ```
 
-Dr. Hansen preinstals a ton of R packages in these R modules.  If you find that you need to
+Dr. Kasper Hansen preinstalls a ton of R packages in these R modules.  If you find that you need to
 install your own modules, you can also install your own R packages to your home directory.  By
-deafult, these packages will be installed in the the R directory in your home directory
+default, these packages will be installed in the the R directory in your home directory.
 
 ```R
 [mmill116@jhpce01 ~]$ srun --pty --X11 bash
@@ -379,7 +382,7 @@ drwxr-xr-x 19 mmill116 mmi 20 May 15  2024 ..
 drwxr-xr-x 19 mmill116 mmi 25 Apr 10 10:58 sf
 
 ```
-The same directory is used for both the text-based version of R and the X11 version of Rstuido, since they rely on the same "conda_R" packages.
+The same directory is used for both the text-based version of R and the X11 version of Rstudio, since they rely on the same "conda_R" packages.
 
 However for the RStudio Server options mentioned above the R version will be contained in the
 singularity used to run RStudio Server.  So, any R packages that were installed under the
@@ -413,6 +416,7 @@ Here is one example from the [Iowa Biostat Site](https://iowabiostat.github.io/h
 
 
 ## From Lieber - Working with SLURM via R and slurmjobs 
+[](){#rstudioscript-lieber}
 
 The Lieber group has put together some tools for working with R on the JHPCE cluster
 

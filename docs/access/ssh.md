@@ -232,8 +232,9 @@ See our document on [X11](x11.md) for instructions on making ssh work to support
 
 ## Mac-specific Configuration
 
-!!! Note
-    You do not **need** to do ANY configuration for most things to work. Exceptions:
+You do not **need** to do ANY configuration for most things to work.
+
+!!! Note "When configuration IS needed"
     - to run X11 programs you will have needed to install the XQuartz package. (The following material assumes you have installed it, and rebooted afterwards.)
     - to pause a connection using the `~C` ssh escape sequence, you will receive the error "commandline disabled" unless you either add `EnableEscapeCommandline yes` to your local `~/.ssh/config` (inside a `Host` stanza), or use the option `-o EnableEscapeCommandline=yes` when running `ssh`.
 
