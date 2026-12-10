@@ -160,7 +160,7 @@
   --md-default-fg-color--light: #a29af3;    /* Secondary text / headings (~8.9:1 contrast) */
   --md-typeset-a-color: #1f2328;            /* Link text (~5.1:1 contrast) */
   /* Pygments syntax tokens commonly seen in console/bash blocks */
-  --md-code-bg-color: #2f2f2f;
+  --md-code-bg-color: #1f1f1f;
   --md-code-fg-color: #a9deff;           /* Primary body text (~15.8:1 contrast) */
   --md-code-hl-comment-color: #dddddd;    /* Comments & dimmed output (~7.1:1) */
   --md-code-hl-fg-color: #101010;    /* Comments & dimmed output (~7.1:1) */
