@@ -185,9 +185,10 @@
 .highlight .m {
   color: #dedede; /* Custom gray/muted color for output */
 }
+
 /* Shell Variables */
 .highlight .nv {
-  color: #ffa657; /* Orange for environment/shell variables */
+  color: #ffd687; /* Orange for environment/shell variables */
 }
 .highlight .c,
 .highlight .c1,
@@ -199,6 +200,7 @@
   color: #78c6ff; /* Blue for commands like echo, export, cd */
   font-weight: 600;
 }
+
 /* Set shell title color */
 .highlight.language-shell .filename,
 .highlight.language-Shell .filename,
