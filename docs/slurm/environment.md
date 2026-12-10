@@ -50,11 +50,11 @@ or use the special keyword `ALL` (although one can imagine that possibly going a
 
 **SLURM does not support using variables in the #SBATCH lines within a job script.** However, values passed from the command line have precedence over values defined in the job script. So the job name and output/error files can be passed on the sbatch command line:
 
-```
-A=70
-b='trial-24'
+```console
+$ A=70
+$ b='trial-24'
 
-sbatch --job-name=${A}.${b}.run --output=${A}.${b}.out --export=D=${A},f=${b} script.sh
+$ sbatch --job-name=${A}.${b}.run --output=${A}.${b}.out --export=D=${A},f=${b} script.sh
 ```
 
 Are there any tricks to propagating information between components of a job? I mean setting your own variables in batch job scripts and having them be visible by all of the processes you mean to use them? This [UPenn page](https://hpc.seas.upenn.edu/home/mp-clusters/how-to-use-mp-clusters-slurm/advanced-slurm-options/) in item number 2 suggests creating a shell script that you run within an sbatch file:

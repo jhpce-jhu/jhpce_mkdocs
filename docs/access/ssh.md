@@ -25,10 +25,10 @@ You can also allow the use of SSH keys to help smooth the login process with a p
 
 Here is what a normal ssh connection looks like to login to the jhcpe01.jhsph.edu login node as user "bsmith", coming from his Mac named "Bobs-Mac".
 
-<pre><code>
-[bobsmith@Bobs-Mac ~] $ <b>ssh bsmith@jhpce01.jhsph.edu </b>
-(bsmith@jhpce01.jhsph.edu) Password: <i>Bob types his JHPCE password</i>
-(bsmith@jhpce01.jhsph.edu) Verification code: <i>Bob types the 6-digit code from Google Authenticator</i>
+```console
+[bobsmith@Bobs-Mac ~] $ ssh bsmith@jhpce01.jhsph.edu 
+(bsmith@jhpce01.jhsph.edu) Password: # Bob types his JHPCE password
+(bsmith@jhpce01.jhsph.edu) Verification code: # Bob types the 6-digit code from Google Authenticator
 Last failed login: Mon Apr  7 09:42:08 EDT 2025 from 174.172.134.59 on ssh:notty
 Last login: Mon Apr  7 09:23:33 2025 from 174.172.134.59
 -----------------------------------------------------------
@@ -52,7 +52,7 @@ bsmith       21G                100G
 --------------------------------------
 
 [bsmith@jhpce01 ~]$ 
-</code></pre>
+```
 
 !!! Note
     Please note that {==when typing the "Password" and "Verification Code", the cursor does not move==}.  This is a security mechanism to prevent someone from watching what you are typing.  The computer is seeing what you are typing even if it isn't being displayed back. If you think you made a mistake while typing, entering the key combination ++control+u++ will erase everything so you can start over.
@@ -76,12 +76,12 @@ For command line users, you can use the following steps:
 
 1) Generate your private and public keys on your local system, run "ssh-keygen -t ecdsa".  When asked "Enter file in which to save the key", you should use the default answer. When asked to enter a passphrase, please choose a secure passphrase/password to securely store your keys.
 
-<pre><code>
-[bobsmith@Bobs-Mac ~] $ <b>ssh-keygen -t ecdsa </b>
+```console
+[bobsmith@Bobs-Mac ~] $ ssh-keygen -t ecdsa 
 Generating public/private ecdsa key pair.
 Enter file in which to save the key (/Users/BobSmith/.ssh/id_ecdsa): 
-Enter passphrase (empty for no passphrase): <i>Passphrase Entered</i>
-Enter same passphrase again: <i>Passphrase Entered</i>
+Enter passphrase (empty for no passphrase): # Passphrase Entered
+Enter same passphrase again: # Passphrase Entered
 Your identification has been saved in /Users/BobSmith/.ssh/id_ecdsa
 Your public key has been saved in /Users/BobSmith/.ssh/id_ecdsa.pub
 The key fingerprint is:
@@ -93,28 +93,29 @@ The key's randomart image is:
 |    o .   .  .   |
 |     .   A.o.    |
 +----[SHA256]-----+
-</code></pre>
+```
 
 2) Run "ssh-agent" and "ssh-add" to enable ssh-agent on your local system.  This will enble you to use your keys without having to use your Passphrase every time you use them.  You will need to run these 2 commands each time you reboot your local system.
-<pre><code>
-[bobsmith@Bobs-Mac ~] $ <b>ssh-agent</b>
+```console
+[bobsmith@Bobs-Mac ~] $ ssh-agent
 SSH_AUTH_SOCK=/var/folders/xb/8jxv_1495w7f7ym9w89ksg8m0000gn/T//ssh-IAaQtZb85RG5/agent.63154; export SSH_AUTH_SOCK;
 SSH_AGENT_PID=63155; export SSH_AGENT_PID;
 echo Agent pid 63155;
 
-[bobsmith@Bobs-Mac ~] $ <b>ssh-add </b>
+[bobsmith@Bobs-Mac ~] $ ssh-add 
 Enter passphrase for /Users/bobsmith/.ssh/id_ecdsa: ***Passphrase Entered***
 Identity added: /Users/bobsmith/.ssh/id_ecdsa (bobsmith@Bobs-Mac.local)
-</code></pre>
+```
+
 3) Copy your ssh public key up to the JHPCE cluster.  Please be sure to replace the "bsmith" in the example below with your JHPCE login ID.
-<pre><code>
+```console<
 [bobsmith@Bobs-Mac ~] $ <b>cat ~/.ssh/id_ecdsa.pub | ssh bsmith@jhpce01.jhsph.edu 'cat >> ~/.ssh/authorized_keys'</b>
 (bsmith@jhpce01.jhsph.edu) Password: <i>Enter your JHPCE Password</i>
 (bsmith@jhpce01.jhsph.edu) Verification code: <i>Enter your Google Authenticator Code</i>
 Bobs-Mac$
-</code></pre>
+```
 4) Now you should be able to login without having to use your JHPCE password and verification code.
-<pre><code>
+```console
 [bobsmith@Bobs-Mac ~] $ <b>ssh bsmith@jhpce01.jhsph.edu </b>
 Last failed login: Mon Apr  7 09:42:08 EDT 2025 from 174.172.134.59 on ssh:notty
 Last login: Mon Apr  7 09:23:33 2025 from 174.172.134.59
@@ -124,7 +125,7 @@ applicable JHU and JHSPH network and computer use policies.
 . . .
 
 [bsmith@jhpce01 ~]$ 
-</code></pre>
+```
 
 ### JHPCE Python Tool for SSH Key Setup
 

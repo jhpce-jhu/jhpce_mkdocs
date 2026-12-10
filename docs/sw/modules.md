@@ -17,13 +17,14 @@ The JHPCE cluster uses the [Lmod](https://lmod.readthedocs.io/en/latest/) module
 The naming convention for modules is "software_name/version" (e.g. bowtie/2.5.1). If a module is loaded, it will be followed by `(L)` The default version, if designatedk will be followed by a `(D)`
 
 - list loaded modules in your environment
-<pre><code>[test@compute-107 ~]$ <span style="background-color:yellow">module list</span>
+```console
+[test@compute-107 ~]$ module list
 
 Currently Loaded Modules:
   1) JHPCE_ROCKY9_DEFAULT_ENV   2) JHPCE_tools/3.0
-</code></pre>
+```
 
-``` shell-session
+```console
 [test@compute-107 ~]$ module list
 
 Currently Loaded Modules:
