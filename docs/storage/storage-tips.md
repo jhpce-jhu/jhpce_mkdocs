@@ -200,5 +200,5 @@ is how some commonly used applicaiotn on JHPCE set their temporary location.
 Home directory spaces get backed up nightly, however other project spaces may not.  You should check with your PI to see if your project space is getting backed up.
 
 If not, you should be sure to copy any unique or difficult-to-repoduce
-results to your home directory, or transfer them off of the JHPCE cluster, so that you have a backup of the files.  See [this document](../storage/backups-restores.md) for more information.
+results to your home directory, or transfer them off of the JHPCE cluster, so that you have a backup of the files.  See [this document about backups](../storage/backups-restores.md) for more information.
 

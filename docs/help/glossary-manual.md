@@ -83,10 +83,10 @@ Terms you might wonder about. If you don't find what you're looking for, please 
 : A path which does not start with a forward slash. Your shell (such as bash) interprets this location starting with your *current working directory*. See also: *absolute path*
 
 **Scheduler**
-: A component of a *job scheduler* application which decides which *jobs* to start running, when, and on which *cores* on which *CPUs* on which *nodes*. (Operating systems also contain schedulers, which do the same things for any process or thread, whether or not they are part of a job.) (SLURM CPU allocation process described [here](https://slurm.schedmd.com/cpu_management.html). SLURM has multiple other documents in the Slurm Scheduling section of this [page](https://slurm.schedmd.com/documentation.html).)
+: A component of a *job scheduler* application which decides which *jobs* to start running, when, and on which *cores* on which *CPUs* on which *nodes*. (Operating systems also contain schedulers, which do the same things for any process or thread, whether or not they are part of a job.) (SLURM CPU allocation process described [here](https://slurm.schedmd.com/cpu_management.html). SLURM has multiple other documents in the Slurm Scheduling section of this [ShedMD page](https://slurm.schedmd.com/documentation.html).)
 
 **SSH**
-: Acronym for Secure SHell. Technically a protocol for multiple network services. Usually meant to refer to a program which implements that protocol to provide a *CLI*. See our SSH [document](../access/ssh.md). (Wikipedia [page](https://en.wikipedia.org/wiki/Secure_Shell))
+: Acronym for Secure SHell. Technically a protocol for multiple network services. Usually meant to refer to a program which implements that protocol to provide a *CLI*. See our SSH [document](../access/ssh.md). ([Wikipedia page](https://en.wikipedia.org/wiki/Secure_Shell))
 
 **Thread**
 : The smallest sequence of programmed instructions that can be managed independently. Part of a process (which may have one or more threads). It takes time for the information needed by a thread to run to be loaded into a CPU core. So there is an expense (delay) to switching between threads on the same core. *Hyperthreading* attempts to reduce that cost. (Wikipedia [page](https://en.wikipedia.org/wiki/Thread_(computing)). SLURM [support for cores/threads](https://slurm.schedmd.com/mc_support.html).)

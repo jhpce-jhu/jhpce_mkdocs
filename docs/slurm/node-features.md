@@ -105,7 +105,7 @@ Extensions are listed as "flags" when you look at the output of `less /proc/cpui
 
 Instead of listing all of the extensions as features, we instead use *cpu-type* as defined by the authors of gcc.
 
-The GNU C/C++ compiler suite is the most commonly used one for those languages. See [this page](https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html) for cpu-type details, including which extensions each type represents.
+The GNU C/C++ compiler suite is the most commonly used one for those languages. See [this GNU page](https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html) for cpu-type details, including which extensions each type represents.
 
 This command was run on each node to determine its cpu-type:
 
