@@ -341,7 +341,7 @@ A::GROUP@:tcy
 A::EVERYONE@:tcy
 ```
 
-What does "tcy" mean? How about "rwaDxtTcCy"?  This section contains the answer, with flags grouped by common occurrence. Copied from [this page](https://www.osc.edu/book/export/html/4523).
+What does "tcy" mean? How about "rwaDxtTcCy"?  This section contains the answer, with flags grouped by common occurrence. Copied from [this OSC page](https://www.osc.edu/book/export/html/4523).
 
 ### ALIAS FLAGS
 

@@ -66,7 +66,7 @@ These use information from slurmpic which is archived. Not yet well-implemented 
 
 ## Provided with Slurm
 
-All of the manual pages are [here](https://slurm.schedmd.com/archive/slurm-22.05.9/man_index.html), including those for the configuration files found in /etc/slurm/
+All of the manual pages are [On this SchedMD site](https://slurm.schedmd.com/archive/slurm-22.05.9/man_index.html), including those for the configuration files found in /etc/slurm/
 
 ### Submitting Jobs
 
