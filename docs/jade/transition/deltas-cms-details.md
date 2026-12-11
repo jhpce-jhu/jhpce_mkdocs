@@ -189,7 +189,7 @@ created.
     contained very few SLURM partitions, we expect that very few batch jobs
     explicitly specified "cms".
 
-    {==We have added a modification to your home directory to accomodate the change
+    {==We have added a modification to your home directory to accommodate the change
     in the name of the CMS community's default partition.==} **The file
     `~/.slurm/defaults` contains a line specifying "c-shared" as the default.**
 

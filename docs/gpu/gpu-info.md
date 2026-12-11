@@ -192,7 +192,7 @@ Node feature names are strings the systems administrators have assigned to each 
 
 You can specify a single (or a list of) acceptable GPU models using the "--constrain" argument to sbatch and srun. 
 
-This is especially helpful when you want to select a number of GPU models that would be acceptible to you to use.  For example, one could run the folloing to request a node with either an l40s, tesv100, or titanv.
+This is especially helpful when you want to select a number of GPU models that would be acceptible to you to use.  For example, one could run the following to request a node with either an l40s, tesv100, or titanv.
 
 ```console
 [mmill116@jhpce01 ~]$ srun --pty -p gpu --gpus=1 --constrain="l40s|tesv100|titanv" bash 

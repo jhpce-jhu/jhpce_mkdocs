@@ -92,8 +92,8 @@ here](https://www.gnu.org/software/sed/manual/html_node/Text-search-across-multi
     Freakday Dec 26 19:37:23 EST 2032
     ```
 
-    !!! example "Change multiple occurences per line, case-insensitive"
-        Each program is executed once, so only the first occurence of a match in a
+    !!! example "Change multiple occurrences per line, case-insensitive"
+        Each program is executed once, so only the first occurrences of a match in a
         line is replaced, unless you add a 'g' after the third delimiter character.
         ```console
         % echo "Bob susan franky-frank bobby" | sed -e 's/bob/paper/gi'
@@ -283,7 +283,7 @@ an escape character.
 ??? tip "Escaping special characters"
     The `bash` shell you use gives certain characters special meanings. If you want
     to prevent them from being interpreted in the normal fashion, usually you 
-    preceed that character with a ++backslash++. This is called "escaping" a
+    precede that character with a ++backslash++. This is called "escaping" a
     character.
 
     The ++return++ key is one of those special characters. If you escape that key,

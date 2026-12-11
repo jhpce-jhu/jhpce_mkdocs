@@ -7,7 +7,7 @@ tags:
 ##JADE Overview
 
 The JHPCE Advanced Data Enclave (JADE) is a secured, NIST 800-171 compliant
-High Performance Compute (HPC) cluster managed by the Joint High Perfomance
+High Performance Compute (HPC) cluster managed by the Joint High Performance
 Computing Exchange (JHPCE) organization. 
 
 The JADE cluster is designed to provide researchers with a work environment 

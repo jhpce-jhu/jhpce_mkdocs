@@ -99,7 +99,7 @@ We have several related documents:
 <A ID="tldr"></A>
 ### TL;DR
 
-In the following example, a path `/dcs10/trichard/data/` is accessible by members of the gateway group "cphit". A secondary group, `cphit_acgclustering` will be used to own the files and directories inside the top level of the allocation. The result will be able to accomodate future `cphit_*` groups, whose members may or may not also be members of `cphit_acgclustering`
+In the following example, a path `/dcs10/trichard/data/` is accessible by members of the gateway group "cphit". A secondary group, `cphit_acgclustering` will be used to own the files and directories inside the top level of the allocation. The result will be able to accommodate future `cphit_*` groups, whose members may or may not also be members of `cphit_acgclustering`
 
 Users must be added to to two groups `cphit` and `cphit_acgclustering`
 

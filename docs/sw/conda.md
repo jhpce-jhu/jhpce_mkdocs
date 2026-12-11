@@ -45,7 +45,7 @@ conda install package-name
     ```
  
 ## specifying channels to use
-- Channels are locations where packages are stored. By default, conda searchs for packages in its default channels. You can specify a channel when installing the package (e.g. conda-forge channel)
+- Channels are locations where packages are stored. By default, conda searches for packages in its default channels. You can specify a channel when installing the package (e.g. conda-forge channel)
 ```
 conda install conda-forge::numpy
 ```

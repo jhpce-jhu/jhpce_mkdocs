@@ -114,7 +114,7 @@ The use of [SSH key pairs](../../access/ssh.md#ssh-keys) is not allowed.
 ### Time-based One Time Passwords
 When you SSH into JHPCE, you will be prompted for a “Verification Code:” This is your cue to enter in a one-time password six digit code.
 
-Programs like `Google Authenticator` and `Micrsoft Authenticator` generate a _stream_ of time-based one-time password codes (TOTP). {==These codes are only good for a single use, whether you successfully log in or not.==}  These codes are only good for 30 seconds, adding another layer of difficulty for someone trying to impersonate you.
+Programs like `Google Authenticator` and `Microsoft Authenticator` generate a _stream_ of time-based one-time password codes (TOTP). {==These codes are only good for a single use, whether you successfully log in or not.==}  These codes are only good for 30 seconds, adding another layer of difficulty for someone trying to impersonate you.
 
 These programs are usually used on smartphones, but there are programs available to create them on laptops and desktops. The key with using ANY OTP program is to get it from a trusted source. We will default to mentioning the `Google Authenticator`.
 
