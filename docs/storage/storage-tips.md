@@ -186,7 +186,7 @@ fi
 You should also make sure that your job deletes the files it created in /tmp.
 
 Different applications will have different options for specifying the location
-to use for temptoray files.  While we can't provide an exhausive list, here 
+to use for temptoray files.  While we can't provide an exhaustive list, here 
 is how some commonly used application on JHPCE set their temporary location.
   + In R, the `tmpdir()` setting will dictate where temporary files are stored.
     If you are generating 10s of GB of temporary files, change `tmpdir()` to

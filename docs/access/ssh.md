@@ -95,7 +95,7 @@ The key's randomart image is:
 +----[SHA256]-----+
 ```
 
-2) Run "ssh-agent" and "ssh-add" to enable ssh-agent on your local system.  This will enble you to use your keys without having to use your Passphrase every time you use them.  You will need to run these 2 commands each time you reboot your local system.
+2) Run "ssh-agent" and "ssh-add" to enable ssh-agent on your local system.  This will enable you to use your keys without having to use your Passphrase every time you use them.  You will need to run these 2 commands each time you reboot your local system.
 ```console
 [bobsmith@Bobs-Mac ~] $ ssh-agent
 SSH_AUTH_SOCK=/var/folders/xb/8jxv_1495w7f7ym9w89ksg8m0000gn/T//ssh-IAaQtZb85RG5/agent.63154; export SSH_AUTH_SOCK;
@@ -254,7 +254,7 @@ You do not need ANY per-user config file for things to work, including running X
 
 : The only line you *might* need in your ~/.ssh/config file is this:
 : `XAuthLocation /opt/X11/bin/xauth`
-: if you are told that xauth is missing. This location has been the standard used by XQuartz -- it might change in the future. The file specified needs to be executable and exist at that location. You can test it by running it with the arguemnt `/opt/X11/bin/xauth list`
+: if you are told that xauth is missing. This location has been the standard used by XQuartz -- it might change in the future. The file specified needs to be executable and exist at that location. You can test it by running it with the argument `/opt/X11/bin/xauth list`
 
 **In your ~/.ssh/config file you may find some of the following options useful.** 
 

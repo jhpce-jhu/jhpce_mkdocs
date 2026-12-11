@@ -98,7 +98,7 @@ Only some of the arguments needed are shown in this table.
 
 [^1]: There are 2 versions, one built into bash and a standalone one /usr/bin/umask. The latter has a `-S` option which displays permissions in a more readable fashion. The built-in only works with octal digits. To see the umask manual page which supports -S, use the command `man 1p umask` To use this version of the umask command, you need to specify the full path to it (/usr/bin/umask) instead of `umask`.
 
-(To keep table size down, we used abbrieviations: dir for directories, grp for groups, cmd for command.)
+(To keep table size down, we used abbreviations: dir for directories, grp for groups, cmd for command.)
 
 ## Access Control Lists - ACLs
 

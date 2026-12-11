@@ -248,15 +248,15 @@ These two examples contain tab blocks inside of a detail and an admonition:
         
 
 ## Frontmatter
-The beginning of a document can contain a special section called `frontmatter`. This is important tool to know exists, as the directives placed here can impact how the page is rendered
+The beginning of a document can contain a special section called `Frontmatter`. This is important tool to know exists, as the directives placed here can impact how the page is rendered
 and how the page is dealt with inside the website (you can exclude pages from search results and other such exceptions or page-specific modifications).
 
 [This documentation](https://squidfunk.github.io/mkdocs-material/reference/) is not a
-complete list of frontmatter directives, but it is a start.
+complete list of Frontmatter directives, but it is a start.
 
 You can define the _page's title_ here (otherwise it will be guessed at by considering the first words of a file, such as the first header section (by header I mean denoted with a pound sign).
 
-_[Page tags](features.md#page-tags) are a primary use of frontmatter I think we will use._ 
+_[Page tags](features.md#page-tags) are a primary use of Frontmatter I think we will use._ 
 Tags are a list of keywords which can be used to find pages during searches,
 e.g. "in-progress" or "needs-correcting".
 
@@ -265,7 +265,7 @@ of a page's sections are included in a Table of Contents_. Or
 to not display the page in the websites Table of Contents.
 
 
-An example of changing the page's handling in the website is a frontmatter directive which causes an icon to be displayed next to the page's name in the website's navigation sidebar. 
+An example of changing the page's handling in the website is a Frontmatter directive which causes an icon to be displayed next to the page's name in the website's navigation sidebar. 
 
 Frontmatter consists of a pair of three dashed lines, with directives between
 them. Example:
@@ -283,7 +283,7 @@ hide:
 ```
 
 ## Page Tags
-An example of [frontmatter](features.md#frontmatter) is the code to [add tags](https://squidfunk.github.io/mkdocs-material/setup/setting-up-tags/) to documents. a page which made a list of tags and the pages which used them using a particular string. (On 20251220 I cannot remember if it worked or not. I thought that it did work. But we no longer see the tags on pages, so perhaps whatever change Makr made to hide the tags also prevents the tag-generation code fail.) See comments in `mkdocs.yml`'s navigation section for notes.
+An example of [Frontmatter](features.md#Frontmatter) is the code to [add tags](https://squidfunk.github.io/mkdocs-material/setup/setting-up-tags/) to documents. a page which made a list of tags and the pages which used them using a particular string. (On 20251220 I cannot remember if it worked or not. I thought that it did work. But we no longer see the tags on pages, so perhaps whatever change Makr made to hide the tags also prevents the tag-generation code fail.) See comments in `mkdocs.yml`'s navigation section for notes.
 
 A lot of optional tag-related settings/capabilities seem to be reserved for paying sponsers as of 20240201. See this [page](https://squidfunk.github.io/mkdocs-material/insiders/). Can users search for documents by tags in the search field?
 
@@ -295,7 +295,7 @@ The tag "contains-refs-to-old-site" came to me because some pages, such as the R
 
 The tag "last-revised-YYYYMMDD" could be used on a page which also has "done" or "needs-improvement-later" so you can tell that information by looking at the tags page. As opposed to having to go look at the repository. The [wishlist](wishlist.md) document mentions adding a plugin or extension which allows the last-revised date to be automatically generated and listed at the bottom of each page.
 
-Place lines like this at the very top of the document, before the document title, to add the tags mentioned. Tags are strings but I am hoping to avoid spaces or underscores. (Underscores suck b/c they require the shift key. And you can't always see them depenind on how text renders.)
+Place lines like this at the very top of the document, before the document title, to add the tags mentioned. Tags are strings but I am hoping to avoid spaces or underscores. (Underscores suck b/c they require the shift key. And you can't always see them depending on how text renders.)
 
 Code blocks can be numbered or not by default (given settings in mkdocs.yml). THEY ARE NOW OFF BY DEFAULT. See [this section](features.md#code-block-line-numbers-highlighting) for instructions on {==adding titles==} to code blocks and {==enabling or disabling line numbering==}.
 
@@ -323,7 +323,7 @@ This might be the [core TOC document.](https://squidfunk.github.io/mkdocs-materi
 
 Each page that defines more than one section (using pound signs) will automatically have a TOC displayed in the right sidebar.
 
-Optional directives can be made in the [frontmatter](features.md#frontmatter) section to control how toc's are handled, such as hiding them altogether or specifying a document-specific depth level.)
+Optional directives can be made in the [Frontmatter](features.md#Frontmatter) section to control how toc's are handled, such as hiding them altogether or specifying a document-specific depth level.)
 
 You can also add an automatically-generated Table of Contents to a page by inserting
 at any point "[TOC]".
@@ -336,7 +336,7 @@ Anchor link addresses are generated automatically for each section because of a 
 ## Open URLs in new tabs
 (Adi has configured the server to always open URLs in new tabs.)
 
-JRT thinks there might be plugins which make this easier than what you have to do othwerwise, which is to use HTML instead of the Markdown notation. In normal HTML you add a space and a string to the end of the URL: `target="_blank"`
+JRT thinks there might be plugins which make this easier than what you have to do otherwise, which is to use HTML instead of the Markdown notation. In normal HTML you add a space and a string to the end of the URL: `target="_blank"`
 
 ```
 <a href="https://squidfunk.github.io/mkdocs-material/reference/admonitions/" target="_blank">About admonitions</a>
@@ -455,7 +455,7 @@ Numbering: It seems to be the case that you can use whatever number you want in 
 [^1]: https://squidfunk.github.io/mkdocs-material/reference/footnotes/#adding-footnote-references
 
 ## Glossary
-There's a way to create a document which is automatically updated when people define abbrieviations. See the wishlist document for details. Currently we have a manually written glossary, because that was quicker, and allows for the explanation to be longer than many page authors would probably provide in their individual pages.
+There's a way to create a document which is automatically updated when people define abbreviation. See the wishlist document for details. Currently we have a manually written glossary, because that was quicker, and allows for the explanation to be longer than many page authors would probably provide in their individual pages.
 
 ## Definition List (Indenting blocks of text for a topic)
 You can create an indented block of text using a colon followed by FOUR space characters.
@@ -658,7 +658,7 @@ Python syntax highlighter used by Material for MkDocs.
 
 Text written before learning about the above:
 
-Like in Github you can specify a [programming language keyword](https://github.com/github-linguist/linguist/blob/master/lib/linguist/languages.yml) immediately following the leading three backticks to cause the text to be formatted in that language's notation. 
+Like in github you can specify a [programming language keyword](https://github.com/github-linguist/linguist/blob/master/lib/linguist/languages.yml) immediately following the leading three backticks to cause the text to be formatted in that language's notation. 
 
 There is a directory [full of examples](https://github.com/github-linguist/linguist/tree/master/samples) you can simply click on.
  
@@ -905,7 +905,7 @@ validation:
 The `mkdocs serve` program will spew out a number of warnings and error messages as you change files. Most of them are important but a few of them are going to recur and are harmless. For example warnings about files in the docs/ tree which are not mentioned in the nav bar. Such files are only going to grow in number. Perhaps there is a way to exclude known cases?
 
 
-```Shell title="This error means you have an error in frontmatter YML code somewhere" linenums="0"
+```Shell title="This error means you have an error in Frontmatter YML code somewhere" linenums="0"
 TypeError: '<' not supported between instances of 'NoneType' and 'str'
 ERROR   -  [14:46:28] An error happened during the rebuild. The server will appear
            stuck until build errors are resolved.
@@ -931,12 +931,12 @@ You can install it by download via the web or with Homebrew with `brew install -
 
 ## Page Status Icons
 
-These icons show up in the nav bar. You can add icons to pages in two ways by modifying the [frontmatter](features.md#frontmatter) of a page. These can be nice to signal users that some page is important, or that it was under heavy construction.
+These icons show up in the nav bar. You can add icons to pages in two ways by modifying the [Frontmatter](features.md#Frontmatter) of a page. These can be nice to signal users that some page is important, or that it was under heavy construction.
 
 Basic documentation for this: [https://github.com/squidfunk/mkdocs-material/blob/master/docs/reference/index.md](https://github.com/squidfunk/mkdocs-material/blob/master/docs/reference/index.md)
 
 ### Page Icons
-One is by defining an "icon"in the [frontmatter](features.md#frontmatter) for each document.
+One is by defining an "icon"in the [Frontmatter](features.md#Frontmatter) for each document.
 
 This appears to the left of the page title in the nav bar. I'd rather it be on the right!!!
 
@@ -944,7 +944,7 @@ There are MANY interesting icons you can use.
 
 ### Page Status
 
-One is by defining a "status" in the frontmatter for each document.
+One is by defining a "status" in the Frontmatter for each document.
 But the only three icons available are LAME LAME LAME in both resolution and appeal
 
 You can define a new icon to go with a status, but how to do that in the css file (`docs/stylesheets/extra.css`) isn't clear to me.

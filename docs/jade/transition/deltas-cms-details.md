@@ -58,7 +58,7 @@ created.
 
     ***&lt;dua&gt;*** = for example, 59614 or 55548<br>
     ***&lt;cdua&gt;*** = for example, c59614 or c55548<br>
-    ***&lt;comm&gt;*** = for example, cms or dbgap<br>
+    ***&lt;comm&gt;*** = for example, cms or dbGap<br>
     ***&lt;comm_letter&gt;*** = for example, c or d<br>
     ***&lt;username&gt;*** = for example, c-jli89-10401<br>
     <br>
@@ -80,7 +80,7 @@ created.
     Character       Name
     ----------      ---------- 
     c               cms
-    d               dbgap
+    d               dbGap
     s               sysadmin
     ```
 <!-- ------------------------------------------------------------------------->

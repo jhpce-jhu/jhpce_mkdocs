@@ -1,7 +1,7 @@
 ---
 tags:
   - jade
-  - dbgap
+  - dbGap
 ---
 # THIS IS SIMPLY A PLACEHOLDER PAGE
 

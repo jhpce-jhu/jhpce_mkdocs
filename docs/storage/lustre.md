@@ -10,7 +10,7 @@ The Lustre filesystem is optimized to perform well for batch access to large fil
 
 - Related to this, when using the “ls” command, you should use the “ls --color=none” option, rather than just “ls”.  For “ls” to color code the output, it needs to query the DCL02 server for every file in the directory, and this can take a long time, especially when there are hundreds of files in 1 directory, and the DCL02 server is busy.
 
-- Jobs should not be run  you run jobs out of your /dcl02 space. The scripts that you use to submit your job should be in another location, like your home directory, and run from there, with an appropriate “cd” in the script to go to the /dcl02 direcotry you are using.  Slurm will open a output file for your job in the directory from which the job was submitted, and will need to keep this file handle open for the duration of the job.
+- Jobs should not be run  you run jobs out of your /dcl02 space. The scripts that you use to submit your job should be in another location, like your home directory, and run from there, with an appropriate “cd” in the script to go to the /dcl02 directory you are using.  Slurm will open a output file for your job in the directory from which the job was submitted, and will need to keep this file handle open for the duration of the job.
 
 - The /dcl02 space should not be used for storing small temporary or intermediary files.  If your job is storing temporary files in your /dcl02 space, the performance of your job may suffer.  Rather, you should probably use your 1TB of fastscratch space for these temporary files.  We have instructions for using the fastscratch  space at [this link](fastscratch.md) .
 

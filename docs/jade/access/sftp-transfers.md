@@ -17,8 +17,8 @@ JADE supports multiple communities of users. To date we have been assigning two 
 * 22011 - cms, inbound
 * 22027 - cms, outbound
 
-* 22511 - dbgap, inbound
-* 22527 - dbgap, outbound
+* 22511 - dbGap, inbound
+* 22527 - dbGap, outbound
 
 * 22111 - misc, inbound
 * 22127 - misc, outbound

@@ -1,6 +1,6 @@
 ### Alphafold
 
-The Alphfold software is available as a module on the jhpce cluster.
+The Alphafold software is available as a module on the jhpce cluster.
 
 ```Shell 
 [login31 /users/mmill116/alpha1]$ srun --pty --x11 --mem=100G --cpus-per-task=8 --partition gpu --gpus=1 bash
@@ -66,7 +66,7 @@ In our testing, the GPU version took about 50 minutes to run, and the non-GPU ve
  
 You can use “run_alphafold.sh --help” to see all of the options for running alphafold.
  
-You do also need a fair amount of RAM.  In the above exmaples, we requested
+You do also need a fair amount of RAM.  In the above examples, we requested
 100GB, and in looking at the “sacct” output for these example jobs, 
 only used about 17GB for the non-gpu run and 34GB for the gpu run.
  

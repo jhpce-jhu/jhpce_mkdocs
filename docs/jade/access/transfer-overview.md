@@ -57,7 +57,7 @@ In 2027 we will create a server to be named `jade-transfer01` which will take ov
 
 ### rsync
 [](){#jade-rsync-details}
-`rsync` has been disabled. The binary is not executable by normal users because it can be used to exilfitrate data without any logging being done (and by-passes the CMS community's data moderation process).
+`rsync` has been disabled. The binary is not executable by normal users because it can be used to exfiltrate data without any logging being done (and by-passes the CMS community's data moderation process).
 
 ### scp
 [](){#jade-scp-details}

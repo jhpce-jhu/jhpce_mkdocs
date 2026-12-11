@@ -35,7 +35,7 @@ This cluster will be retired in 2026.
 In 2025 JHPCE staff built a new cluster, JHPCE Advanced Data Enclave (JADE).
 This is a secured, NIST 800-171 compliant HPC facility, which in 2026 replaced
 the C-SUB for the CMS community and began supporting researchers using 
-[database of Genotypes and Phenotypes](https://dbgap.ncbi.nlm.nih.gov/home/) (dbGaP) datasets.
+[database of Genotypes and Phenotypes](https://dbGap.ncbi.nlm.nih.gov/home/) (dbGaP) datasets.
 
 Technical infomation about JADE can be found at [JADE Overview](../jade/jade-overview.md).
 

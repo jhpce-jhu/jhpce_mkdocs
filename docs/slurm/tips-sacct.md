@@ -63,7 +63,7 @@ The [sstat](https://slurm.schedmd.com/archive/slurm-22.05.9/sstat.html) program 
     ```
 More examples can be found throughout this document, as well as [at the end](#examples).
 
-Examples below use angle brackets ++less++ ++greater++  to indicate where you are supposed to replace argumements with your values.
+Examples below use angle brackets ++less++ ++greater++  to indicate where you are supposed to replace arguments with your values.
 
 
 ## **sacct basics**
@@ -93,7 +93,7 @@ Check the [man page](https://slurm.schedmd.com/archive/slurm-22.05.9/sacct.html)
 - `-n`  noheader
 - `-p`  parsable  puts a | between fields and at end of line
 - `-P`  parsable2  does not put a | at end of line
-- `--delimeter` <char> - use that char instead of | for `-p` or `-P`
+- `--delimiter` <char> - use that char instead of | for `-p` or `-P`
 - `--units=[KMGTP]` - display in this unit
 - `-k` *minimum time* - looking for jobs with time limits in a range
 - `-K` *maximum time* - looking for jobs with time limits in a range
@@ -230,7 +230,7 @@ The following fields are probably the ones you'll want. See [this section](https
 
 ### **About Memory Fields**
 
-**Virtual Memory Size (VMSize)** is the total memory size of a job. It includes both memory actually in RAM (the RSS) and parts of executabilities which were not needed to be read in off of disk into RAM. Because, for example, routines in dynamically linked libraries were never called, so those libraries were not loaded. 
+**Virtual Memory Size (VMSize)** is the total memory size of a job. It includes both memory actually in RAM (the RSS) and parts of executables which were not needed to be read in off of disk into RAM. Because, for example, routines in dynamically linked libraries were never called, so those libraries were not loaded. 
 
 **Resident set size (RSS)** is the portion of memory (measured in megabytes) occupied by a job that is held in main memory (RAM). The rest of the memory required by the job exists in the swap space or file system, either because some parts of the occupied memory were paged out, or because some parts of the executable were never loaded.
 
@@ -256,7 +256,7 @@ You can define environment variables in your shell to reduce the complexity of i
 #### **Formatting Dates/Times**
 You can use most variables defined by the STRFTIME(3) system call. [This web page](https://strftime.org) is a starting point, but what SLURM has chosen to implement may not match.
 
-* %a - abbrieviated name of day of the week
+* %a - abbreviated name of day of the week
 * %m - month as decimal, 01 to 12
 * %d - day of month as decimal
 * %H - hour as decimal in 24-hour notation

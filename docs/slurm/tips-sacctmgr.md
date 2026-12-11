@@ -76,7 +76,7 @@ If we wanted to ensure correctness, we would find enabled JHPCE users in FreeIPA
 
 In our main JHPCE cluster, we do not intentionally put our users into specific GROUPS -- they essentially all belong to the `users` ACCOUNT.
 
-In our JADE cluster, we DO set the primary group according to user community, e.g. `j-d-users` for all `dbgap` members.
+In our JADE cluster, we DO set the primary group according to user community, e.g. `j-d-users` for all `dbGap` members.
 
 #### Where GROUP membership matters
 GROUP information is kept in the SLURM user database and in job-accounting records, e.g. each job has an `GroupId`. The only place it is inspected is when jobs are submitted to partitions which use `AllowGroups`.
@@ -106,7 +106,7 @@ sacctmgr -i create user name=$userid cluster=jhpce3 account=jhpce
 
 # How JADE users accounts are created in the sacctmgr database on jade-slurm01
 sacctmgr -i create user name=$userid account=jade-<COMMUNITY> cluster=jade
-    (where <COMMUNITY> is one of the valid community names (e.g. cms, dbgap, misc, nist800-171 and sysadmin))
+    (where <COMMUNITY> is one of the valid community names (e.g. cms, dbGap, misc, nist800-171 and sysadmin))
 ```
 
 #### Associations

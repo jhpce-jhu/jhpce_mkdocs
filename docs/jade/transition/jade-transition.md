@@ -36,7 +36,7 @@ have on the other clusters.
 - Access to the jade01 login node will only be available via the SAFE desktop. This 
 additional access requirement is in place to meet the requiremnts from NIH as well as the JHU Data Security group.
 - Data will be structure by DUA number, so the path to your data on JADE will
-be /data/dbgap/d$DUA
+be /data/dbGap/d$DUA
 - TODO - sftp ports
 
 ### Information specific to the CMS user community
@@ -47,7 +47,7 @@ be /data/dbgap/d$DUA
 
 - Open On Demand (OOD) - We are working on standing up an Open On Demand system for the JADE cluster.  This will enable access to various web-based applications, including an interactive shell environemnt, on JADE through a web interface.  This should eliminate the need to login to SAFE desktop in order to meet the DUA and JHU security requirements.
 - Globus for file transfers - We are working on standing up a separate Globus transfer
-node to facilitate data transfes to and from the JADE cluster.
+node to facilitate data transfers to and from the JADE cluster.
 
 # Health Policy & Management (HPM) Component of JADE for CMS data users
 
@@ -94,7 +94,7 @@ Please keep that in mind when reading JHPCE documentation or asking for help via
 ### Differences
 - Different user accounts (all C-SUB have the form of `c-<JHEDID>-<DUA-NUMBER>`)
 - Different login node (C-SUB: jhpcecms01.jhsph.edu, only accessible from JH networks (including the VPN))
-- Different SLURM server, partitions and nodes (cluster name is "cms" instead of "jhpce3"). So job acounting records differ. Default partition for jobs in "jhpce3" is "shared" while in "cms" it is "cms".
+- Different SLURM server, partitions and nodes (cluster name is "cms" instead of "jhpce3"). So job accounting records differ. Default partition for jobs in "jhpce3" is "shared" while in "cms" it is "cms".
 - File transfer in and out is VERY different (see C-SUB orientation pdf)
 - Home directory locations (under `/users/<DUA-NUMBER>/` instead of just `/users/`)
 - Common group-writable file sharing areas among DUA members (e.g. /users/55548/shared/)

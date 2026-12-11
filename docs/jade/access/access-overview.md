@@ -8,7 +8,7 @@ title: "Access JADE Overview"
 
 # Accessing the JADE Cluster: Overview
 
-JADE serves multiple user communities, each of which can have their own requirements when it comes to logging in, protecting files, or running SLURM jobs. {==The dbGAP & nist800171 users must, when using SSH or SFTP, connect to JADE from the [SAFE or SAFER Desktops](../../access/safe-safer-desktops.md).==} Why? The NIST 800-171 security standard includes numerous elements which are present in those platforms but which are challenging to replicate in JADE.
+JADE serves multiple user communities, each of which can have their own requirements when it comes to logging in, protecting files, or running SLURM jobs. {==The dbGap & nist800171 users must, when using SSH or SFTP, connect to JADE from the [SAFE or SAFER Desktops](../../access/safe-safer-desktops.md).==} Why? The NIST 800-171 security standard includes numerous elements which are present in those platforms but which are challenging to replicate in JADE.
 
 JADE can only be accessed from Hopkins networks (including the Hopkins VPN).
 

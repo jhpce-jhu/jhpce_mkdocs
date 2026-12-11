@@ -48,7 +48,7 @@ Once you select the `jhpce#globus01` endpoint, you will be prompted to enter you
 [![](images/Screen-Shot-2019-04-26-at-12.42.23-PM.png)](images/Screen-Shot-2019-04-26-at-12.42.23-PM.png "images/Screen-Shot-2019-04-26-at-12.42.23-PM.png")
 
 
-And once you login you will be shown a flie list of your home directory on the JHCPE cluster.
+And once you login you will be shown a file list of your home directory on the JHCPE cluster.
 
 
 [![](images/Screen-Shot-2019-04-26-at-12.42.51-PM.png)](images/Screen-Shot-2019-04-26-at-12.42.51-PM.png "images/Screen-Shot-2019-04-26-at-12.42.51-PM.png")

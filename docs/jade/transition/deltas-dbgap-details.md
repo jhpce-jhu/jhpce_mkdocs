@@ -4,7 +4,7 @@ tags:
   - in-progress
   - jade
   - transition
-  - dbgap
+  - dbGap
 title: Differences between JHPCE and JADE for dbGaP users
 ---
 # Guide to differences between JHPCE and JADE for dbGaP users
@@ -32,12 +32,12 @@ that topic impacting the typical user.
 
     ***&lt;dua&gt;*** = for example, 17293 or 15209<br>
     ***&lt;cdua&gt;*** = for example, d17293 or d41021<br>
-    ***&lt;comm&gt;*** = for example, dbgap or cms<br>
+    ***&lt;comm&gt;*** = for example, dbGap or cms<br>
     ***&lt;comm_letter&gt;*** = for example, d or c<br>
     ***&lt;username&gt;*** = for example, d-jli89-10201<br>
     <br>
     E.g. `/users/<comm>/<cdua>/<username>/`<br>
-         `/users/dbgap/d17293/d-wshi13-17293/`
+         `/users/dbGap/d17293/d-wshi13-17293/`
 
 <!-- ------------------------------------------------------------------------->
 ??? tip "User Communities on JADE"
@@ -46,14 +46,14 @@ that topic impacting the typical user.
     There are three communities (so far) in JADE. Each one has a unique name
     and a single character equivalent. You will see both appear in cluster
     configuration, such as the first letter of a username (`c-jhedid-dua`),
-    in paths to files (`/data/dbgap/`) and in names of SLURM partitions
+    in paths to files (`/data/dbGap/`) and in names of SLURM partitions
     (`d-shared`).
 
     ```Shell
     Character       Name
     ----------      ---------- 
     c               cms
-    d               dbgap
+    d               dbGap
     s               sysadmin
     ```
 
@@ -102,7 +102,7 @@ that topic impacting the typical user.
            E.g. /users/tunison
 
     JADE:  /users/<comm>/<cdua>/<username><br>
-           E.g. /users/dbgap/d17293/d-steward1-17293
+           E.g. /users/dbGap/d17293/d-steward1-17293
 
     Consider replacing any explicit paths to your home directory in files such
     as SLURM batch job scripts with the tilde (++tilde++) symbol.
@@ -118,7 +118,7 @@ that topic impacting the typical user.
     Files downloaded from dbGaP are considered Controlled
     Unclassified Information (CUI). In JADE those files will live in 
     consistently-named places which follow the convention of:<br>
-    `/data/dbgap/d<dua>/cui/`
+    `/data/dbGap/d<dua>/cui/`
     The file system is meant to be mostly static, with files users generate
     being kept elsewhere. Files and directories in that location will be 
     writable by a "data steward" account, used by one or two group members
@@ -209,7 +209,7 @@ that topic impacting the typical user.
     In JADE, each community now has its own default partition. The DBGAP default is
     named "**d-shared**". (There currently are no PI-owned dbGaP partitions.)
 
-    {==When creating dbgap home directories, we have added to your home directory
+    {==When creating dbGap home directories, we have added to your home directory
     the file `~/.slurm/defaults`. It contains a line specifying "d-shared" as
     the default partition. That allows you to continue not having to specify a
     specific partition.==}
@@ -239,7 +239,7 @@ that topic impacting the typical user.
 ??? info "Mailing lists"
     {==We have defined mailing list to reach all DBGAP users in the cluster.==}
 
-    JADE: jade-dbgap-users@lists.jh.edu
+    JADE: jade-dbGap-users@lists.jh.edu
 
     This is a moderated list. DBGAP users are also members of the
     jhpceuser@lists.jh.edu mailing list.

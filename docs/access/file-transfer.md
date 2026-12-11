@@ -26,7 +26,7 @@ A number of options exist for transfering files to-and-fro between JHPCE and you
 
 ### SFTP - Secure File Transfer Program (or Protocol)
 
-The most common method for transferring files to and from JHPCE is with sftp.  The sftp command is part of the ssh suite of programs used for interacting securely with remote systems.  The sftp command allows you to transfer files to and from JHPCE over a secure encypted channel.
+The most common method for transferring files to and from JHPCE is with sftp.  The sftp command is part of the ssh suite of programs used for interacting securely with remote systems.  The sftp command allows you to transfer files to and from JHPCE over a secure encrypted channel.
 
 We stronly recommend setting up [SSH public key pairs](ssh.md#ssh-keys) (as long as you provide a strong passphrase to encrypt them with). Without keys, you will be prompted for your verification code and password for each file you transfer. You can save these public keys both in your home directory and, in graphical programs, choosing the correct preferences.
 
@@ -197,7 +197,7 @@ Globus is a web-based interface for transferring files. We have a Globus endpoin
 
 The above examples are for initiating transfers from a location outside of the JHPCE cluster.  If though
 you are already on the cluster, and need to pull data from an external site, there are a number of methods for
-doing this.  For all of these methods, you will need to first utilize the JHPCE transfer node via eiher srun or sbatch
+doing this.  For all of these methods, you will need to first utilize the JHPCE transfer node via either srun or sbatch
 with the "--partition transfer" [partition](../slurm/partitions.md) option.
 
 ### SFTP - Interactive use of the transfer partition

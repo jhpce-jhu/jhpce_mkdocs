@@ -28,7 +28,7 @@ Note that tablesort provides alternative comparison implementations like numbers
 For things like planned outages.
 Update `/overrides/main.html` file and replace the message with any custom one. Site needs to be rebuild afterwards for the announcement to propagate to live.
 
-To hide the announcement (or any overriden block) use `-%` at the top block definition and `%-` at definitioan closing.
+To hide the announcement (or any overriden block) use `-%` at the top block definition and `%-` at definition closing.
 ```
 {% block announce -%}
 {%- endblock %}
@@ -42,7 +42,7 @@ To adjust colors modify `docs/stylesheets/extra.css` and adjust the `.md-banner`
 ```
 ## Open URLs in new tabs
 (Adi has enabled)
-I think there might be plugins which make this easier than what you have to do othwerwise, which is to use HTML instead of the Markdown notation. In normal HTML you add a space and a string to the end of the URL: `target="_blank"`
+I think there might be plugins which make this easier than what you have to do otherwise, which is to use HTML instead of the Markdown notation. In normal HTML you add a space and a string to the end of the URL: `target="_blank"`
 
 ```
 <a href="https://squidfunk.github.io/mkdocs-material/reference/admonitions/" target="_blank">About admonitions</a>

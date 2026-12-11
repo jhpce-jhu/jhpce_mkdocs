@@ -37,7 +37,7 @@ Job partitions like `shared` have two QOS-related attributes:
 
 2. AllowQoS - By default, this value is set to ALL. If set to a comma-separated list, then only those can be used or requested by users. The `interactive` partition has `AllowQos=normal,interactive-default`
 
-You can see the _configuration_ of a partition with the scontrol command. ([Vendor's scontrol manual page](https://slurm.schedmd.com/archive/slurm-22.05.9/scontrol.html). Our [local scontrol tips](../slurm/tips-scontrol.md) page.) Here is a command which will show you the QOS attributes on an exmple partition named *partitionname*
+You can see the _configuration_ of a partition with the scontrol command. ([Vendor's scontrol manual page](https://slurm.schedmd.com/archive/slurm-22.05.9/scontrol.html). Our [local scontrol tips](../slurm/tips-scontrol.md) page.) Here is a command which will show you the QOS attributes on an example partition named *partitionname*
 
 ```bash linenums="0"
 scontrol show partition partitionname | grep -i qos

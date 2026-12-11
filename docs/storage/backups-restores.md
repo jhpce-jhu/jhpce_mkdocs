@@ -70,7 +70,7 @@ It is common to not know which files are available to restore, and which ones ar
 
 Do **not** try to drill down by simply changing directory with `cd` into a directory tree and then `ls` each level to see what is present!
 
-It is important for you to know that these diretories are actually file systems which are *_created on the fly_* by the operating system kernel. It frequently happens very quickly in your working with these file systems that the operating system gets confused and begins preventing you from accessing some of them. That should not happen, but it does. The error you will see will look like this:
+It is important for you to know that these directories are actually file systems which are *_created on the fly_* by the operating system kernel. It frequently happens very quickly in your working with these file systems that the operating system gets confused and begins preventing you from accessing some of them. That should not happen, but it does. The error you will see will look like this:
 
 ```Shellsession
 cd /users/.zfs/snapshot/

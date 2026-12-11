@@ -11,7 +11,7 @@ tags:
 * PARTITIONS - showing, creating, deleting, updating
 * RESERVATIONS - showing, creating, deleting, updating
 
-All  commands and options are case-insensitive, although node names, partition names, and reservation names are case-sensitive. All  commands  and options can be abbreviated to the extent that the specification is unique. Examples below use angle brackets ++less++ ++greater++  to indicate where you are supposed to replace argumements with your values.
+All  commands and options are case-insensitive, although node names, partition names, and reservation names are case-sensitive. All  commands  and options can be abbreviated to the extent that the specification is unique. Examples below use angle brackets ++less++ ++greater++  to indicate where you are supposed to replace arguments with your values.
 
 !!! tip "Use indices to navigate documentation"
     This JHPCE web page has many subsections. Look at the page's navigation bar to see the overall layout of topics. Similarly, the `scontrol` manual page installed on nodes (visible with `man scontrol`) can be hard to read. We suggest using the SLURM vendor's web version, which has an [Index](https://slurm.schedmd.com/archive/slurm-22.05.9/scontrol.html#index) section at the bottom. The links there are very handy for getting to the right section, and the visual layout is much better. 

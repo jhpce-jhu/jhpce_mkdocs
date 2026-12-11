@@ -11,7 +11,7 @@ The goals of the JHPCE Data Catalog are:
 
 * Provide a central place for JHU generated data
 * Facilitate the collaboration between different JHU Departments
-* Help JHU researchers idenfity data sets that relevant to their work
+* Help JHU researchers identify data sets that relevant to their work
 
 The catalog does not store the data sets but rather provides an index of available ones to help researchers identify data sets pertinent to their work.
 

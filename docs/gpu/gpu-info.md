@@ -192,7 +192,7 @@ Node feature names are strings the systems administrators have assigned to each 
 
 You can specify a single (or a list of) acceptable GPU models using the "--constrain" argument to sbatch and srun. 
 
-This is especially helpful when you want to select a number of GPU models that would be acceptible to you to use.  For example, one could run the following to request a node with either an l40s, tesv100, or titanv.
+This is especially helpful when you want to select a number of GPU models that would be acceptable to you to use.  For example, one could run the following to request a node with either an l40s, tesv100, or titanv.
 
 ```console
 [mmill116@jhpce01 ~]$ srun --pty -p gpu --gpus=1 --constrain="l40s|tesv100|titanv" bash 
@@ -201,7 +201,7 @@ This is especially helpful when you want to select a number of GPU models that w
 #### Helpful SLURM job arguments
 
 One commonly used option when using GPUs in a SLURM environment is the ```--gpu-bind=closest```
-option. This will make sure the core/CPU that is assigned to your job is the closest one to the controling bus that the GPU is on. So if you are trying to get the most out of the performance of your GPU code, this option may be helpful.  There is a really good description of GPU/CORE binding [on this Wiki site from Atlassian](https://pawsey.atlassian.net/wiki/spaces/US/pages/51929056/Example+Slurm+Batch+Scripts+for+Setonix+on+GPU+Compute+Nodes).
+option. This will make sure the core/CPU that is assigned to your job is the closest one to the controlling bus that the GPU is on. So if you are trying to get the most out of the performance of your GPU code, this option may be helpful.  There is a really good description of GPU/CORE binding [on this Wiki site from Atlassian](https://pawsey.atlassian.net/wiki/spaces/US/pages/51929056/Example+Slurm+Batch+Scripts+for+Setonix+on+GPU+Compute+Nodes).
 
 
 ## Examples
@@ -313,7 +313,7 @@ that will be submitted to SLURM. The Python program looks like:
 ```
 
 The script that will be used to submit to SLURM looks like. At this point you
-need to include the LD_LIBRARY_PATH environemnt variable if you will be using
+need to include the LD_LIBRARY_PATH environment variable if you will be using
 the system version of python:
 
 ```console

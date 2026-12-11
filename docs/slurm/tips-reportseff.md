@@ -172,7 +172,7 @@ you can define environment variables as you do with sacct to change your formatt
       -g, --node-and-gpu / -G, --no-node-gpu
                                   Report each GPU for each node. Sets `node`
                                   and adds `GPU` to format automatically.
-      -p, --parsable                  Output will be '|' delmited without a '|' at
+      -p, --parsable                  Output will be '|' delimited without a '|' at
                                   the end.
       --version                       Show the version and exit.
       --help                          Show this message and exit.
@@ -186,7 +186,7 @@ you can define environment variables as you do with sacct to change your formatt
 
 sacct will show all submitted jobs but cannot, of course, provide data for a number of fields until the job has finished. Use the [sstat](https://slurm.schedmd.com/archive/slurm-22.05.9/sstat.html) command to get information about running programs. "Instrumenting" your jobs to gather information about them can include adding one or more `sstat` commands to batch jobs in multiple places.
 
-Examples below use angle brackets ++less++ ++greater++  to indicate where you are supposed to replace argumements with your values.
+Examples below use angle brackets ++less++ ++greater++  to indicate where you are supposed to replace arguments with your values.
 
 
 

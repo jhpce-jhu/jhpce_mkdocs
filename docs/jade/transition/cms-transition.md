@@ -19,7 +19,7 @@ Medicaid Services (CMS) that was implmented on the C-SUB.
 CMS data used on the C-SUB is managed by the Health Analytics Research Platform (HARP) service center,
 
 The JADE cluster also houses data from the Database of Genotypes and Phenotypes (dbGaP)
-organization. So there are two sub-communities sharing JADE, "cms" and "dbgap".
+organization. So there are two sub-communities sharing JADE, "cms" and "dbGap".
 The JADE design process involved ensuring that data for each community (and DUA
 within each community) is visible only to the correct users.
 
@@ -54,7 +54,7 @@ In both clusters the DUA number is a key component of paths.
 
 - Open On Demand (OOD) - We are working on standing up an Open On Demand system for the JADE cluster.  This will enable access to various web-based applications, including an interactive shell environment, on JADE through a web interface.  This should eliminate the need to login to SAFE desktop in order to meet the DUA and JHU security requirements.
 - Globus for file transfers - We are working on standing up a separate Globus transfer
-node to facilitate data transfes to and from the JADE cluster.
+node to facilitate data transfers to and from the JADE cluster.
 
 # MATERIAL BELOW NOT YET REWRITTEN
 **Contact**
@@ -92,7 +92,7 @@ Please keep that in mind when reading JHPCE documentation or asking for help via
 ### Differences
 - Different user accounts (all C-SUB have the form of `c-<JHEDID>-<DUA-NUMBER>`)
 - Different login node (C-SUB: jhpcecms01.jhsph.edu, only accessible from JH networks (including the VPN))
-- Different SLURM server, partitions and nodes (cluster name is "cms" instead of "jhpce3"). So job acounting records differ. Default partition for jobs in "jhpce3" is "shared" while in "cms" it is "cms".
+- Different SLURM server, partitions and nodes (cluster name is "cms" instead of "jhpce3"). So job accounting records differ. Default partition for jobs in "jhpce3" is "shared" while in "cms" it is "cms".
 - File transfer in and out is VERY different (see C-SUB orientation pdf)
 - Home directory locations (under `/users/<DUA-NUMBER>/` instead of just `/users/`)
 - Common group-writable file sharing areas among DUA members (e.g. /users/55548/shared/)

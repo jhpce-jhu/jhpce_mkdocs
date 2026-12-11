@@ -13,7 +13,7 @@ Computing Exchange (JHPCE) organization.
 The JADE cluster is designed to provide researchers with a work environment 
 which meets or exceeds the requirements for handling Controlled Unclassified
 Information (CUI) data. The NIH requires NIST 800-171 compliance for 
-[database of Genotypes and Phenotypes](https://dbgap.ncbi.nlm.nih.gov/home/) (dbGaP) datasets.
+[database of Genotypes and Phenotypes](https://dbGap.ncbi.nlm.nih.gov/home/) (dbGaP) datasets.
 
 The JADE cluster also houses the JHU consolidated [Centers for Medicare and
 Medicaid Services](https://www.cms.gov) (CMS) data managed by the 

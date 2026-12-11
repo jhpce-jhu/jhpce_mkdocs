@@ -1,7 +1,7 @@
 ---
 tags:
   - jade
-  - dbgap
+  - dbGap
   - transition
 ---
 # Overview
@@ -17,5 +17,5 @@ users and groups might want to use.
 
 ## Guide to Differences Between JHPCE & JADE
 
-We have created [a Guide](deltas-dbgap-details.md) document which explores the things you need to know about,
+We have created [a Guide](deltas-dbGap-details.md) document which explores the things you need to know about,
 broken down by topic.

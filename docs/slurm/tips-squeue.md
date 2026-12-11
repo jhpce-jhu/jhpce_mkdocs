@@ -12,7 +12,7 @@ tags:
 
 [squeue](https://slurm.schedmd.com/archive/slurm-22.05.9/squeue.html) is the primary basic SLURM command used to display information about pending and running jobs. By default it shows a limited amount of information. We hope that this page will help you use the command effectively, by, for example, describing how to request more columns using the `-o` and `-O` formatting options. 
 
-SLURM jobs are always in one "state" or another. Each state has a full name and an abbrieviation what you can use instead when using tools such as `squeue`. Here the relevent two states are `RUNNING` (abbrieviation: `R`) and `PENDING` (abbrieviation: `PD`) (upper case is not required, but we use it here for clarity).
+SLURM jobs are always in one "state" or another. Each state has a full name and an abbreviation what you can use instead when using tools such as `squeue`. Here the relevent two states are `RUNNING` (abbreviation: `R`) and `PENDING` (abbreviation: `PD`) (upper case is not required, but we use it here for clarity).
 
 A key piece of information about PENDING jobs is their `Reason`
 
@@ -45,7 +45,7 @@ jobid,partition,job name,user,state,time run,time limit,node count,cpu,memory,no
 ## [EDITING LEFT OFF HERE -- BELOW IS SACCT-SPECIFIC MATERIAL]
 
 
-Examples below use angle brackets ++less++ ++greater++  to indicate where you are supposed to replace argumements with your values.
+Examples below use angle brackets ++less++ ++greater++  to indicate where you are supposed to replace arguments with your values.
     
     
 ## sacct basics
@@ -68,7 +68,7 @@ Check the [man page](https://slurm.schedmd.com/archive/slurm-22.05.9/squeue.html
 - `-n`  noheader
 - `-p`  <partition>  only those in that partition
 - `-P`  parsable2  does not put a | at end of line
-- `--delimeter` <char> - use that char instead of | for `-p` or `-P`
+- `--delimiter` <char> - use that char instead of | for `-p` or `-P`
 - `--units=[KMGTP]` - display in this unit
 - `-k` *minimum time* - looking for jobs with time limits in a range
 - `-K` *maximum time* - looking for jobs with time limits in a range
@@ -105,7 +105,7 @@ SLURM_TIME_FORMAT
 #### Formatting Dates/Times
 You can use most variables defined by the STRFTIME(3) system call. [This web page](https://strftime.org) is a starting point, but what SLURM has chosen to implement may not match.
 
-* %a - abbrieviated name of day of the week
+* %a - abbreviated name of day of the week
 * %m - month as decimal, 01 to 12
 * %d - day of month as decimal
 * %H - hour as decimal in 24-hour notation
@@ -161,6 +161,6 @@ These fields are probably the ones you'll want. See [this section](https://slurm
 - MaxDiskRead - Number bytes read by all tasks in job
 - MaxDiskWrite - Number bytes written by all tasks in job
 
-Virtual Memory Size (VMSize) is the total memory size of a job. It includes both memory actually in RAM (the RSS) and parts of executabilities which were not needed to be read in off of disk into RAM. Because, for example, routines in dynamically linked libraries were never called, so those libraries were not loaded. 
+Virtual Memory Size (VMSize) is the total memory size of a job. It includes both memory actually in RAM (the RSS) and parts of executables which were not needed to be read in off of disk into RAM. Because, for example, routines in dynamically linked libraries were never called, so those libraries were not loaded. 
 
 RSS - resident set size (RSS) is the portion of memory (measured in megabytes) occupied by a job that is held in main memory (RAM). The rest of the memory required by the job exists in the swap space or file system, either because some parts of the occupied memory were paged out, or because some parts of the executable were never loaded.

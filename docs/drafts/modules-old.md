@@ -22,7 +22,7 @@ command at the shell prompt:
 ``` linenums="0"
 module list
 ```
-The naming convention for modules is "software_name/version" (e.g. bowtie/2.5.1). If a module is loaded, it will be followed by `(L)` The default version, if designatedk will be followed by a `(D)`
+The naming convention for modules is "software_name/version" (e.g. bowtie/2.5.1). If a module is loaded, it will be followed by `(L)` The default version, if designated will be followed by a `(D)`
 
 Modules cure the the age-old headaches associated with configuring
 paths, environment variables and different software versions. For
