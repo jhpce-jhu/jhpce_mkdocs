@@ -4,9 +4,9 @@ title: File Transfer - Overview
 ---
 
 # File Transfer To and From the JHPCE Cluster 
-There are 2 general ways to think about transfering data to and from the JHPCE cluster. 
+There are 2 general ways to think about transferring data to and from the JHPCE cluster. 
 
-* The most common way to think about tranferring data is where the transfer is initiated from some place outside of the JHPCE cluster, such as one's laptop or some other HPC system external to the cluster. 
+* The most common way to think about transferring data is where the transfer is initiated from some place outside of the JHPCE cluster, such as one's laptop or some other HPC system external to the cluster. 
 * The second approach to transferring data is where the connection is initiated from within the JHPCE cluster.  In this case one would have already logged into the cluster, and from within the cluster, one needs to reach out to some external location to copy data from that location into the cluster.
 
 In both cases, file transfers should be done through the JHPCE transfer node, and not the login node.  Details about using the transfer node are given below.  Also, in both scenarios, there are a slew ways that data transfer occurs.
@@ -16,13 +16,13 @@ In both cases, file transfers should be done through the JHPCE transfer node, an
     We have a document about [using rsync](../files/copying-files.md) to copy files.
     This tool can be used for both internal copies and for moving files into or out of the cluster.
 
-## Transfering data from outside of JHPCE
+## Transferring data from outside of JHPCE
 
 For transferring files to and from the cluster, you should use the transfer node rather than the login node. The name of the transfer node is `jhpce-transfer01.jhsph.edu` (compared to the primary login node `jhpce01.jhsph.edu`).
 The transfer node is significantly faster, as the transfer node has a 40G Ethernet connection to the high-speed JHU ScienceDMZ  while the login nodes have 10G connections. 
 The use of the transfer node also relieves the login node from having to bear the stress of file transfer traffic, which can put a significant load on the network capacity of the node. Since the login node is used by everyone to access the cluster, data transfers through the login node can slow cluster access down for all users, and this makes users grumpy.
 
-A number of options exist for transfering files to-and-fro between JHPCE and your local host. Which solution you chose depends on your use case.
+A number of options exist for transferring files to-and-fro between JHPCE and your local host. Which solution you chose depends on your use case.
 
 ### SFTP - Secure File Transfer Program (or Protocol)
 
@@ -32,7 +32,7 @@ We stronly recommend setting up [SSH public key pairs](ssh.md#ssh-keys) (as long
 
 #### Text based SFTP usage
 
-By default, sftp is a text-baseed interactive program. The "sftp" progam is installed by default on MacOS, Linux and Windows 11 or later, and is available when running a Terminal (or PowerShell or command prompt) on one's local system.  
+By default, sftp is a text-baseed interactive program. The "sftp" program is installed by default on MacOS, Linux and Windows 11 or later, and is available when running a Terminal (or PowerShell or command prompt) on one's local system.  
  
 To use `sftp`, you would run the command (substituting your JHPCE username for JHPCE-USERID) :
 
@@ -193,7 +193,7 @@ SFTP is an SSH-based protocol that offers a more comprehensive solution for secu
 ### Globus
 Globus is a web-based interface for transferring files. We have a Globus endpoint on the JHPCE cluster. Please see [this document](globus.md).
 
-## Transfering data from inside of JHPCE to the outside world
+## transferring data from inside of JHPCE to the outside world
 
 The above examples are for initiating transfers from a location outside of the JHPCE cluster.  If though
 you are already on the cluster, and need to pull data from an external site, there are a number of methods for

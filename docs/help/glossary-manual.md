@@ -62,7 +62,7 @@ Terms you might wonder about. If you don't find what you're looking for, please 
 **Memory**
 : General term for anything that can store information. You have a memory. Computers use many types of memory. People often mean *RAM* when they say memory. Sometimes they mean hard drive space when they say memory, which is understandable but confusing to those trying to help them. Say "disk space" or "disk storage" instead. Thanks.
 
-**Memory hierachy**
+**Memory hierarchy**
 : A hierarchy of types of *memory* used by a *computer*. Each type has different speed of access, capacity, and cost. Fast memory is expensive and usually provides for limited capacity. Each is therefore usually used for certain purposes. A register inside of a *core* inside of a CPU is the fastest memory, but small. Next is one or more caches inside of a core. Next (cheapest, fastest, most capacious) is *RAM*. After RAM comes hard drives on the same computer. After hard drives on the local computer comes hard drives on file servers which have to pass their information across the network. Next come USB sticks, then floppy disks, then humans typing into keyboards. The closer to a register you can keep the information needed for your program, the faster it can be processed. This distance from the processor is called *locality*.
 
 **Pane**
