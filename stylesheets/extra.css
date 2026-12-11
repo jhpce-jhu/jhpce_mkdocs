@@ -62,6 +62,7 @@
   --md-primary-fg-color--dark: #101092;
   --md-footer-bg-color: #101092;
   --md-footer-bg-color--dark: #000000; /*This is the copyright bar color */
+  --md-code-hl-comment-color: #101010;
 }
 
 /* If you want to set the color of the little rectangle around the copyright
