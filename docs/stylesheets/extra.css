@@ -439,8 +439,8 @@ summary,
 /* Failed when set to 8, but buttons looked huge. Reducing to 2 */
 .md-nav__link {
   justify-content: flex-start;
-  padding-top: 3px;
-  padding-bottom: 3px;
+  padding-top: 0px;
+  padding-bottom: 0px;
 }
 
 /* Standalone links outside of running paragraph text (e.g., lists, cards, tables) */

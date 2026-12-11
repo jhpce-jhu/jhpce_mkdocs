@@ -19,9 +19,9 @@ nav:
       - Acceptable Use Policy: aboutus/acceptable-use-policy.md
       - Security Policy: aboutus/JHPCE_Incident_Response_Policy.md
     - Getting Started:
-      - joinus/index.md
+#      - joinus/index.md
+      - Getting Started: joinus/index.md
       - JHPCE Cluster:
-        - Getting Started Overview: joinus/index.md
         - New user form: joinus/new-users-form.md
         - New PI information and form: 
           - New PI Information: joinus/new-pi.md
@@ -49,7 +49,8 @@ nav:
          - 'Tips & Conventions': ourtools/tips-conventions.md
          - Wishlist: ourtools/wishlist.md
          - Page Tags Index: ourtools/site-tag-list.md
-    - FAQs on JHPCE: help/faq.md
+    - FAQs on JHPCE: 
+      - JHPCE FAQS: help/faq.md
     - Job scheduler (SLURM): 
       - Getting Started: slurm/getting-started.md
       - About Jobs: slurm/about-jobs.md
