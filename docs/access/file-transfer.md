@@ -13,7 +13,7 @@ In both cases, file transfers should be done through the JHPCE transfer node, an
 
 !!! Notice "Transferring files within the cluster"
     Copying files around inside the cluster, between JHPCE file systems, is a different activity.
-    We have a document about [using rsync](../files/copying-files.md) to copy files.
+    We have a document about [using rsync to copy files](../files/copying-files.md).
     This tool can be used for both internal copies and for moving files into or out of the cluster.
 
 ## Transferring data from outside of JHPCE
@@ -416,7 +416,7 @@ Using [Unison](https://en.wikipedia.org/wiki/Unison_(software)), you can keep da
 
 Unison is a synchronization tool. It can be told to update files in both SOURCE and DESTINATION locations according to some rules.
 
-Unison home page is [here](https://github.com/bcpierce00/unison?tab=readme-ov-file#readme) with a [wiki](https://github.com/bcpierce00/unison/wiki) that provides access to documentation and some binaries.
+You can visit [Unison home page](https://github.com/bcpierce00/unison?tab=readme-ov-file#readme) as well as the [Unison GitHub wiki](https://github.com/bcpierce00/unison/wiki) that provides access to documentation and some binaries.
 
 An extensive [tutorial](https://ostechnix.com/how-to-synchronize-files-with-unison-on-linux/) at ostechnix.
 
