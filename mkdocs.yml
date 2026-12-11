@@ -19,8 +19,7 @@ nav:
       - Acceptable Use Policy: aboutus/acceptable-use-policy.md
       - Security Policy: aboutus/JHPCE_Incident_Response_Policy.md
     - Getting Started:
-#      - joinus/index.md
-      - Getting Started: joinus/index.md
+      - General Information: joinus/getting-started.md
       - JHPCE Cluster:
         - New user form: joinus/new-users-form.md
         - New PI information and form: 
