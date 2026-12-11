@@ -54,6 +54,21 @@
   background-color: #101010; /* Header background color */
 }
 
+/* 2026-12-11 - SiteImprove still complaining about "Interactive element does not meet minimum size nor spacing"  */
+/* From Claude - here is the recommended solution */
+/* Make the nav expand/collapse toggles meet WCAG 2.2 SC 2.5.8 (24x24 minimum) */
+.md-nav__container > label.md-nav__link {
+  min-width: 24px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.md-nav__link .md-nav__icon {
+  min-width: 24px;
+  min-height: 24px;
+}
 /* 2026-12-10 - MM Chaged default colors to be a little darker so that the copyright color passes the SiteImprove 
                 requirements */
 :root > * {
