@@ -197,7 +197,7 @@ You can use different terms (**afterany**, **aftercorr**, **afterok**, **afterno
 
 See [this part](https://slurm.schedmd.com/archive/slurm-22.05.9/sbatch.html#OPT_dependency) of the sbatch manual page.
 
-Many clusters have sections describing this technique. [Yale](https://docs.ycrc.yale.edu/clusters-at-yale/job-scheduling/dependency/). CECI has a bunch of [info on workflows](https://support.ceci-hpc.be/doc/_contents/SubmittingJobs/WorkflowManagement.html#introduction) including using additional software to manage job arrays and dependencies.
+Many clusters have sections describing this technique. [Yale](https://docs.ycrc.yale.edu/clusters-at-yale/job-scheduling/dependency/). CECI has a bunch of [info on workflows](https://support.ceci-hpc.be/doc/SubmittingJobs/WorkflowManagement) including using additional software to manage job arrays and dependencies.
 
 ## **Heterogeneous Job Support**
 
