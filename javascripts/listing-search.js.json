@@ -1221,8 +1221,8 @@
     "page_name": "Handy Features",
     "page_url": "/ourtools/features/",
     "text": "![Image title](https://dummyimage.com/600x400/eee/aaa){ align=left }\n",
-    "html": "<pre><span></span><code><span id=\"__span-10-1\"><a href=\"#__codelineno-10-1\" id=\"__codelineno-10-1\" name=\"__codelineno-10-1\"></a>![<span class=\"nt\">Image title</span>](<span class=\"na\">https://dummyimage.com/600x400/eee/aaa</span>){ align=left }\n</span></code></pre>",
-    "language": "markdown"
+    "html": "<pre><span></span><code><span id=\"__span-10-1\"><a href=\"#__codelineno-10-1\" id=\"__codelineno-10-1\" name=\"__codelineno-10-1\"></a>![Image title](https://dummyimage.com/600x400/eee/aaa){ align=left }\n</span></code></pre>",
+    "language": "text"
   },
   {
     "page_name": "Handy Features",
