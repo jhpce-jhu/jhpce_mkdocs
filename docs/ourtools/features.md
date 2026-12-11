@@ -350,7 +350,7 @@ Key information for doing things like aligning, adding captions, ...
 
 There is no center alignment. You can fake it by adding a caption to the image (see example in above page)
 
-```markdown title="Alight to the left or right like this"
+```code title="Alight to the left or right like this"
 ![Image title](https://dummyimage.com/600x400/eee/aaa){ align=left }
 ```
 Hmmm, if Jeffrey tries to use that syntax then the rest of the text in this document is placed to the right of the image, even including the next section ("Keyboard meta keys"). How do you indicate a break between the text that you want wrapped on the right and the rest of the document?
