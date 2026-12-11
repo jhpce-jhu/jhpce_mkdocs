@@ -6975,9 +6975,9 @@ The way it is written is misleading. It is simply a historical convention dating
 <p>Instead, you will need to  add a tunnel from MobaXterm. Other GUI SSH programs will have their own way (or not support tunneling).</p>
 <p>Before setting up the tunnel you may find it helpful to set up an SSH key using the steps at <a href="../../access/ssh/#ssh-keys">this page about ssh</a>   While not a requirement, this will eliminate the need to login using your password and Google Verification Code.  Note that if you are setting up the tunnel for the C-SUB, you will not be able to use SSH keys due to the enhanced security of the C-SUB.</p>
 <p>To start, click on the “Tunneling” icon at the top of MobaXterm, and you should see the window below:</p>
-<p><img alt="" src="../images/Screen-Shot-2019-05-28-at-4.05.48-PM-3.png" /></p>
+<p><img alt="MobaXterm screenshot" src="../images/Screen-Shot-2019-05-28-at-4.05.48-PM-3.png" /></p>
 <p>Click on “New SSH Tunnel”, and you should see:</p>
-<p><img alt="" src="../images/Screen-Shot-2019-05-29-at-11.48.46-AM.png" /></p>
+<p><img alt="SSH tunnel diagram" src="../images/Screen-Shot-2019-05-29-at-11.48.46-AM.png" /></p>
 <p>Enter the following in the window:</p>
 <ul>
 <li>For “Forwarded Port”, enter the port number displayed (this is 12345 in the example)</li>
@@ -6988,12 +6988,12 @@ The way it is written is misleading. It is simply a historical convention dating
 <li>For “SSH Port”, enter “22”</li>
 </ul>
 <p>Then click “Save”, and you’ll be take back to the “MobaSSHTunnel” screen with your new tunnel displayed.</p>
-<p><img alt="" src="../images/Screen-Shot-2019-05-28-at-4.08.55-PM.png" /></p>
-<p>Next, click on the yellow “Key” icon  <a href="../images/yellow_key.png"><img alt="" src="../images/yellow_key.png" /></a> and browse to the location of your private key (the “.ppk” file).  Now start your tunnel by clicking on the Green triangle icon<a href="../images/green_triangle.png"><img alt="" src="../images/green_triangle.png" /></a> in the “Start/Stop” column.</p>
+<p><img alt="screenshot listing newly created SSH tunnel" src="../images/Screen-Shot-2019-05-28-at-4.08.55-PM.png" /></p>
+<p>Next, click on the yellow “Key” icon  <a href="../images/yellow_key.png"><img alt="key icon from mobaXterm" src="../images/yellow_key.png" /></a> and browse to the location of your private key (the “.ppk” file).  Now start your tunnel by clicking on the Green triangle icon<a href="../images/green_triangle.png"><img alt="triangle icon from mobaXterm" src="../images/green_triangle.png" /></a> in the “Start/Stop” column.</p>
 <p>Now that the tunnel is established, you can then access RStudio Server from your laptop/desktop by using a web browser, and connecting to the url, <strong>http://localhost:XXXXX</strong> .  Once connected you will be prompted for your login and password, and you will need to enter you your JHPCE login and password at this point.</p>
-<p><img alt="" src="../images/Screen-Shot-2019-05-28-at-3.01.05-PM.png" /></p>
+<p><img alt="RStudio username and password prompt" src="../images/Screen-Shot-2019-05-28-at-3.01.05-PM.png" /></p>
 <p>Once you enter your login and password, you should see Rstudio running in your browser.</p>
-<p><img alt="" src="../images/Screen-Shot-2019-05-28-at-3.02.11-PM-1.png" /></p>
+<p><img alt="RStudio web browser session example screenshot" src="../images/Screen-Shot-2019-05-28-at-3.02.11-PM-1.png" /></p>
 <h4 id="shutting-down-the-rstudio-server">Shutting down the RStudio Server<a class="headerlink" href="#shutting-down-the-rstudio-server" title="Anchor link to this section for reference">&para;</a></h4>
 <p><a href="" id="rstudioscript-quitting"></a>
 When you have finished using Rstudio Server, you should close the browser tab or window that you are using to run RStudio Server, and then return to the ssh session where you ran the “jhpce-rstudio-server” command.</p>
@@ -7131,7 +7131,7 @@ Here is one example from the <a href="https://iowabiostat.github.io/hpc/12.html"
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 05:07:12 UTC">December 11, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 20:33:09 UTC">December 11, 2026</span>
   </span>
 
     
