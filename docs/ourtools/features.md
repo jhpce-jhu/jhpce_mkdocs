@@ -685,7 +685,7 @@ pass
 
 {==Highlighting==} is extremely useful!!!!
 
-There are tools which make collaborating on revising documents possible. You can also use them for emphasis.Text can be {--deleted--} and replacement text {++added++}. You can show _replacement_ of old text with new text {~~like~>this~~} operation.  {>>Comments can be added inline<<}.
+There are tools which make collaborating on revising documents possible. You can also use them for emphasis.Text can be {--deleted--} and replacement text {++added++}. You can show _replacement_ of old text with new text {~~like~>this~~} operation.  <!-- {>>Comments can be added inline<<}. -->
 
 {==
 
@@ -725,7 +725,9 @@ and ending with
 
 This can also be combined using tildes and greater-than characters. See the markdown source code {~~one~>a single~~}.
 
+<!-- 
 {>>and comments can be added inline<<} by starting with
+-->
 
 ++brace-left++ ++greater++ ++greater++
 
