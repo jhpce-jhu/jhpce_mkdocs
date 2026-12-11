@@ -61,7 +61,7 @@ to code blocks by adding `"title words"` after the opening three backticks and a
 
 ### 2 ways of embedding code blocks:
 - With HTML:
-<pre><code>[test@compute-107 ~]$ <span style="background-color:yellow">module list</span>
+<pre><code>[test@compute-107 ~]$ <span style="background-color:#101010">module list</span>
 
 Currently Loaded Modules:
   1) JHPCE_ROCKY9_DEFAULT_ENV   2) JHPCE_tools/3.0

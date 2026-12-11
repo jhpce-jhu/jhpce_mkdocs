@@ -81,7 +81,7 @@ sftp> <b>put show-example.txt</b>
 Uploading show-example.txt to /users/mmill116/tmp/show-example.txt
 show-example.txt                          100% 4798   182.1KB/s   00:00    
 sftp> <b>ls</b>
-ACL.txt      HLA   shared   <mark>show-example.txt</mark>  x.py   zzz.c
+ACL.txt      HLA   shared   <b>show-example.txt</b>  x.py   zzz.c
 sftp> <b>exit</b>
 MyMac: 
 
