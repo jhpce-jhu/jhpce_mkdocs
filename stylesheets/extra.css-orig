@@ -1,0 +1,541 @@
+/* ==========================================
+   Numerous changes were made to this file & the site in 12/2026.
+   For explanations see
+   https://github.com/jhpce-jhu/jhpce/issues/1180
+   JHPCE Web Site notes for ADA and JHU compliance
+   ========================================== */
+
+.md-grid { 
+  max-width: 100%; 
+} 
+
+.md-main__inner { 
+  margin-top: 0; 
+} 
+
+/* ==========================================
+   BROWSER WIDTH BREAKPOINT REDUCTION (960px --> 720px)
+   Preserves mobile formatting on smaller screens but reduces
+   the width at which Safari begins displays the nav bar.
+   ========================================== */
+@media screen and (min-width: 45rem) {
+  .md-sidebar--primary {
+    display: block;
+    position: alternate;
+  }
+
+  .md-sidebar--secondary {
+    display: block;
+    position: alternate;
+  }
+}
+
+@media (max-width: 767px) {
+  .desktop-only {
+    display: none;
+  }
+}
+
+/* ==========================================
+   COLOR STYLING OPTIONS
+   ========================================== */
+/* .md-footer-meta { 
+  background-color: color(srgb 0.2511 0.3187 0.7114); 
+} */
+
+.md-banner { 
+  background-color: #ffcc00; 
+  color: #cc3300; 
+} 
+
+.mbash { 
+  background-color: black; 
+  color: #00FF88; 
+  font-size: 14px; 
+  font-family: consolas, monospace; 
+  display: inline-block; 
+} 
+
+.md-typeset .highlight span.filename {
+  color: #ffffff;            /* Text color */
+  background-color: #101010; /* Header background color */
+}
+
+/* 2026-12-11 - SiteImprove still complaining about "Interactive element does not meet minimum size nor spacing"  */
+/* From Claude - here is the recommended solution */
+/* Make the nav expand/collapse toggles meet WCAG 2.2 SC 2.5.8 (24x24 minimum) */
+.md-nav__container > label.md-nav__link {
+  min-width: 24px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.md-nav__link .md-nav__icon {
+  min-width: 24px;
+  min-height: 24px;
+}
+/* 2026-12-10 - MM Chaged default colors to be a little darker so that the copyright color passes the SiteImprove 
+                requirements */
+:root > * {
+  --md-primary-fg-color: #101092;
+  --md-primary-fg-color--light: #101092;
+  --md-primary-fg-color--dark: #101092;
+  --md-footer-bg-color: #101092;
+  --md-footer-bg-color--dark: #000000; /*This is the copyright bar color */
+}
+
+/* If you want to set the color of the little rectangle around the copyright
+to something other than --md-footer-bg-color--dark, set it here */
+/*
+.md-copyright {
+  background-color: #010101;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+} 
+*/
+
+/* 2026-12-09 - Changed from 004fff to 00449E to meet "Color contrast does not meet enhanced requirement" requirement */
+.md-content { 
+  --md-typeset-a-color: #00449E; 
+}
+
+/* ==========================================
+   BEGIN - SETTINGS BEFORE 20261104 (PRESERVED)
+   ========================================== */
+
+/* 
+.md-grid {
+  max-width: none;
+}
+
+.md-main__inner {
+  margin-top: none;
+}
+
+.md-footer-meta {
+  background-color: color(srgb 0.2511 0.3187 0.7114);
+}
+
+.md-banner {
+  background-color: #ffcc00;
+  color: #cc3300;
+}
+
+.mbash {
+  background-color: black;
+  color: #00FF88;
+  font-size: 14px ;
+  font-family: consolas, monospace;
+  display: inline-block;
+} 
+
+.md-content {
+  --md-typeset-a-color: #004fff;
+}
+*/
+
+/* ==========================================
+   END - ORIGINAL SETTINGS (PRESERVED)
+   ========================================== */
+
+/* 2026-12-08 - MM - Added scaling for JHU Logo */
+.md-header__button.md-logo {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  height: 30%;
+  width: 30%;
+}
+
+/* 2026-12-09 - MM - Add hover link coloring to address "Links are not clearly identifiable" */
+
+.md-typeset a {
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.md-typeset a:hover {
+  color: #ff4081; /* Custom hover text color */
+  text-decoration: underline; /* Add underline on hover */
+  background-color: rgba(255, 64, 129, 0.1); /* Optional highlight */
+}
+
+/* MM - 2026-12-09 - Add underline to all links - for "Links are not clearly identifiable" */
+.md-typeset a {
+  text-decoration: underline;
+}
+
+/* Optional: Exclude buttons, header anchors, or footnotes from being underlined */
+.md-typeset a.md-button,
+.md-typeset a.headerlink,
+.md-typeset a.footnote-ref,
+.md-typeset a.footnote-backref {
+  text-decoration: none;
+}
+
+/* MM - 2026-12-09 - Bold all links to meet "Links are not clearly identifiable" */
+.md-typeset a {
+  font-weight: bold;
+}
+
+/* MM - 2026-12-09 - Adding default forground and background colors for 
+                     dark and light options to meet Color contrast does not meet enhanced requirement  */
+/* INcrease code color contrast to resolve "Color contrast does not meet enhanced requirement" */
+/* Darker code block & inline code colors for Light Mode (WCAG AA compliant against #f5f5f5) */
+
+.md-typeset pre > code {
+  font-size: 0.8rem; /* Default is ~0.85em */
+}
+
+/* Target bash/shell code blocks specifically */
+.language-bash .highlight,
+.language-sh .highlight,
+.language-shell .highlight,
+.language-console .highlight {
+  /* Background and base text */
+  --md-code-bg-color: #000000;
+  --md-code-fg-color: #ffffff; /* 21:1 contrast */
+
+  /* Comments (e.g., # This is a comment) */
+  --md-code-hl-comment-color: #a3a3a3; /* 8.3:1 contrast */
+
+  /* Keywords & Built-ins (e.g., if, then, echo, cd, sudo) */
+  --md-code-hl-keyword-color: #66b2ff; /* 9.3:1 contrast */
+  --md-code-hl-function-color: #66b2ff; /* 9.3:1 contrast */
+
+  /* Strings (e.g., "hello world", 'path/to/file') */
+  --md-code-hl-string-color: #66ff99; /* 15.6:1 contrast */
+
+  /* Variables & Parameters (e.g., $VAR, --flag) */
+  --md-code-hl-variable-color: #ffcc66; /* 13.5:1 contrast */
+  --md-code-hl-name-color: #ffffff; /* 21:1 contrast */
+
+  /* Numbers & Constants */
+  --md-code-hl-number-color: #ff99cc; /* 10.6:1 contrast */
+
+  /* Operators & Punctuation (e.g., |, &&, >, =) */
+  --md-code-hl-operator-color: #ffd633; /* 14.3:1 contrast */
+  --md-code-hl-punctuation-color: #e0e0e0; /* 16.1:1 contrast */
+
+  /* Highlighted lines (if using hl_lines) */
+  --md-code-hl-color: rgba(255, 255, 255, 0.15);
+}
+
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #ffffff;
+  --md-default-fg-color: #000000;           /* Primary body text (~15.8:1 contrast) */
+  --md-default-fg-color--light: #000000;    /* Secondary text / headings (~8.9:1 contrast) */
+  --md-typeset-a-color: #1f2328;            /* Link text (~5.1:1 contrast) */
+  /* Pygments syntax tokens commonly seen in console/bash blocks */
+  --md-code-bg-color: #1f1f1f;
+  --md-code-fg-color: #a9deff;           /* Primary body text (~15.8:1 contrast) */
+  --md-code-hl-comment-color: #101010;    /* Comments & dimmed output (~7.1:1) */
+  --md-code-hl-fg-color: #101010;    /* Comments & dimmed output (~7.1:1) */
+  --md-code-hl-punctuation-color: #262626;/* Prompts like $ or # (~13.8:1) */
+  --md-code-hl-generic-color: #262626;    /* Generic console output (~13.8:1) */
+  --md-code-hl-string-color: #9bf3f4;     /* Strings & paths (~7.3:1) */
+  --md-code-hl-keyword-color: #741b47;    /* Commands & keywords (~9.8:1) */
+  --md-code-hl-number-color: #134f5c;     /* Numbers & flags (~8.3:1) */
+  --md-code-hl-variable-color: #351c75;   /* Environment variables (~11.4:1) */
+}
+
+/* Prompt symbol ($ or #) */
+.highlight .gp {
+  color: #c8aaf9; /* Purple prompt */
+  font-weight: bold;
+}
+/* Command output text */
+.highlight .go {
+  color: #dedede; /* Custom gray/muted color for output */
+}
+/* Numeric output text */
+.highlight .m,
+.highlight .mi {
+  color: #dedede; /* Custom gray/muted color for output */
+}
+
+/* Operators - purple */
+.highlight .o,
+.highlight .p {
+  color: #ffbbff;
+}
+
+/* Shell Variables */
+.highlight .nv {
+  color: #ffe697; /* Orange for environment/shell variables */
+}
+.highlight .c,
+.highlight .c1,
+.highlight .cm {
+  color: #dddddd; /* Whiteish for comments. */
+  font-weight: 600;
+}
+.highlight .nb {
+  color: #78c6ff; /* Blue for commands like echo, export, cd */
+  font-weight: 600;
+}
+
+/* Set shell title color */
+.highlight.language-shell .filename,
+.highlight.language-Shell .filename,
+.highlight.language-bash .filename,
+.highlight.language-sh .filename,
+.md-typeset .shell-title .filename,
+.md-typeset .language-shell .filename,
+.md-typeset .language-bash .filename,
+.md-typeset .language-sh .filename {
+  background-color: #202020; /* Custom background color */
+  color: #eeeeee;            /* Custom text color */
+  border-bottom: 1px solid #4f5b66;
+}
+
+/* Single backticks inline code */
+.md-typeset :not(pre) > code {
+  color: #000000;
+  background-color: #ffffff;
+  font-weight: 600;
+}
+/* Single-backtick inline code in Dark Theme */
+[data-md-color-scheme="slate"] .md-typeset :not(pre) > code {
+  color: #ffa657;            /* Text color */
+  background-color: #2b2118; /* Background color */
+}
+/* Color specifically for custom copyright text */
+.md-copyright__highlight {
+  color: #ffffff;
+}
+
+
+
+/* Dark Mode Overrides */
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #121212;           /* Deep dark background */
+  --md-default-fg-color: #e6edf3;           /* Primary body text (~15.2:1 contrast) */
+  --md-default-fg-color--light: #adbac7;    /* Secondary text / headings (~9.4:1 contrast) */
+  --md-typeset-a-color: #7299e1;            /* Desaturated link blue (~6.8:1 contrast) */
+}
+
+/*Below large chunk sets ADA compliant colors for code section */
+
+.highlight pre, 
+.highlight code {
+  background-color: #000000 !important;
+  color: #ffffff;
+}
+
+/* Optional: Subtle border so black code blocks stand out from dark page backgrounds */
+.highlight {
+  border: 1px solid #444444;
+  border-radius: 4px;
+}
+
+/* C++ Syntax Highlighting (WCAG AAA Compliant >= 7:1 contrast on #000000) */
+
+/* Comments (Gray - 7.0:1 contrast) */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs {
+  color: #949494; 
+  font-style: italic;
+}
+
+/* Preprocessor directives like #include, #define (Bright Magenta/Pink - 8.2:1 contrast) */
+.highlight .cp, .highlight .cpf {
+  color: #ff79c6;
+  font-weight: bold;
+}
+
+/* Keywords like if, else, return, class, const, virtual (Cyan - 13.5:1 contrast) */
+.highlight .k, .highlight .kc, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr {
+  color: #5ce1e6;
+  font-weight: bold;
+}
+
+/* Built-in Types like int, void, bool, char, auto (Sky Blue - 10.4:1 contrast) */
+.highlight .kt {
+  color: #7cc4fa;
+}
+
+/* Strings and Character literals (Warm Yellow - 16.5:1 contrast) */
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sc, .highlight .se {
+  color: #f9e267;
+}
+
+/* Numbers: int, float, hex (Mint Green - 13.8:1 contrast) */
+.highlight .m, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .mo {
+  color: #69f0ae;
+}
+
+/* Function & Class Names (Soft Orange - 10.8:1 contrast) */
+.highlight .nf, .highlight .nc, .highlight .nn {
+  color: #ffb86c;
+}
+
+/* Operators and Punctuation (Pure White - 21:1 contrast) */
+.highlight .o, .highlight .p {
+  color: #ffffff;
+}
+
+/* Line Numbers (if enabled) */
+.highlighttable .linenos {
+  background-color: #000000 !important;
+  color: #949494 !important;
+  border-right: 1px solid #333333;
+}
+
+/* End of the section for code section coloring */
+
+/* MM - 2026-12-10 - Added section to resolve "s it clear which page element has focus from the keyboard?" issue */
+
+*:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color, #005fcc) !important;
+  outline-offset: 2px !important;
+}
+
+/* Ensure MkDocs Material specific controls retain clear outlines */
+.md-header__button:focus-visible,
+.md-nav__link:focus-visible,
+.md-search__input:focus-visible,
+.md-tabs__link:focus-visible,
+.md-content a:focus-visible,
+.md-typeset summary:focus-visible {
+  outline: 2px solid currentColor !important;
+  outline-offset: 2px !important;
+  border-radius: 2px;
+}
+
+/* Below lines were an attemt to address the "Interactive element does not meet enhanced size"  Regardless of what was done, it still failed the SiteImprove metric */
+
+/* Enforce 44x44px enhanced target size on buttons, form controls, and UI icons  12/09/2026*/
+
+input,
+select,
+summary,
+.md-icon,
+.md-header__button,
+.md-nav__link,
+.md-nav__container,
+.md-tabs__link,
+.md-footer__link,
+.md-top,
+.md-clipboard,
+.headerlink {
+  min-width: 44px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  display: flex;
+}
+
+.md-nav__container > .md-nav__icon,
+.md-nav__container > label.md-nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+}
+
+/* Keep left-aligned text in sidebar navigation links while preserving 44px height */
+/* Failed when set to 8, but buttons looked huge. Reducing to 2 */
+.md-nav__link {
+  justify-content: flex-start;
+  padding-top: 0px;
+  padding-bottom: 0px;
+}
+
+/* Standalone links outside of running paragraph text (e.g., lists, cards, tables) */
+.md-typeset li > a:only-child,
+.md-typeset td > a:only-child,
+.md-button {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Trying to set font size to see if that passes */
+/*html {
+  font-size: 137.5%; /* Increases overall UI and text scale */
+/*}  */
+
+/* nav a, 
+.navbar-nav .nav-link .nav-item .nav-container .nav-title .nav-icon .nav-list {
+  font-size: 24px;
+} */
+
+.md-nav--primary .md-nav__link {
+  font-size: 0.75rem;  /* default is about 0.7rem */
+}
+
+.md-sidebar--primary .md-nav__item {
+  font-size: 0.75rem;  /* default is about 0.7rem */
+}
+
+
+.center-table {
+  text-align: center;
+}
+
+/* Prevents cell text from being forced to center unless explicitly set in Markdown */
+.md-typeset .center-table :is(td, th):not([align]) {
+  text-align: initial;
+}
+/* ==================================================
+   20261104 JRT revised this file. The orig file contents are at the bottom
+       and commented out to preserve them for comparison.
+
+       Materials for MkDocs has embedded design decisions relating to displaying
+       the same info in diff ways depending on things like browser window size.
+       Some of the settings in this file impact how those decisions are
+       implemented.
+
+       Chromium-based browsers e.g. Chrome & Brave behave differently from
+       Safari in many cases.
+
+       Motivation for mdifications: help Safari users to see
+         + left nav bar and
+         + right per-page TOC sections
+       for most widths of browsers on devices that aren't mobile ones.
+
+       In particular, the previous definition
+         .md-grid { max-width: none; }
+       meant that Safari users NEVER saw the nav bar unless in full-screen mode.
+
+       One of the consequences was that visiting Mark's pages accessed via
+       the first entries (left-most) nav bar entries resulted in Safari users
+       practically-speaking NEVER being shown any evidence of the other pages
+       available in those sections, even when using very wide (e.g. 2000+ pixels)
+       windows. What users see for those left-most entries depends on whether
+       a user clicks on the (words of the link) versus (the ">" single character
+       to the right of the words of the link). That is still true, but now
+       there is a better chance of them learning what other pages are available.
+
+   ================================================== */
+
+/* ==========================================
+   BROWSER WIDTH-RELATED VARIABLES
+   ==========================================
+
+   By default, Material for MkDocs wraps your documentation in a center-aligned
+   box that maxes out at 1220px wide (76.25rem). On a large monitor, any screen
+   real estate beyond 1220px is filled with empty, blank margins on the left and
+   right.
+*/
+
+/*  Previously:
+.md-grid { max-width: none; } 
+.md-main__inner { margin-top: none; } 
+
+JRT thinks that those changes were added to this file to help wider tables
+be displayed in usable ways (less-good ways include tables requiring users
+to use scroll bars and cell contents being rendered one character per line).
+THAT MAY NOW BE MORE LIKELY TO HAPPEN because I undid the prev settings.
+*/
+

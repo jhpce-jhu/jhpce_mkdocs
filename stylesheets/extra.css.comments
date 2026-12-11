@@ -1,0 +1,278 @@
+extra.css.comments
+==================
+Long comment blocks, commented-out CSS, and retired rules removed from
+extra.css during the 2026-12-11 cleanup. The tags [A]..[H] match the tags
+in the section headers of extra.css.
+
+Nothing in this file is loaded by the site.
+
+
+----------------------------------------------------------------------
+[A] 20261104 JRT revision notes  (applies to section 2, page layout)
+----------------------------------------------------------------------
+
+/* ==================================================
+   20261104 JRT revised this file. The orig file contents are at the bottom
+       and commented out to preserve them for comparison.
+
+       Materials for MkDocs has embedded design decisions relating to displaying
+       the same info in diff ways depending on things like browser window size.
+       Some of the settings in this file impact how those decisions are
+       implemented.
+
+       Chromium-based browsers e.g. Chrome & Brave behave differently from
+       Safari in many cases.
+
+       Motivation for mdifications: help Safari users to see
+         + left nav bar and
+         + right per-page TOC sections
+       for most widths of browsers on devices that aren't mobile ones.
+
+       In particular, the previous definition
+         .md-grid { max-width: none; }
+       meant that Safari users NEVER saw the nav bar unless in full-screen mode.
+
+       One of the consequences was that visiting Mark's pages accessed via
+       the first entries (left-most) nav bar entries resulted in Safari users
+       practically-speaking NEVER being shown any evidence of the other pages
+       available in those sections, even when using very wide (e.g. 2000+ pixels)
+       windows. What users see for those left-most entries depends on whether
+       a user clicks on the (words of the link) versus (the ">" single character
+       to the right of the words of the link). That is still true, but now
+       there is a better chance of them learning what other pages are available.
+
+   ================================================== */
+
+
+----------------------------------------------------------------------
+[B] Browser width-related variables  (section 2)
+----------------------------------------------------------------------
+
+/* ==========================================
+   BROWSER WIDTH-RELATED VARIABLES
+   ==========================================
+
+   By default, Material for MkDocs wraps your documentation in a center-aligned
+   box that maxes out at 1220px wide (76.25rem). On a large monitor, any screen
+   real estate beyond 1220px is filled with empty, blank margins on the left and
+   right.
+*/
+
+/* ==========================================
+   BROWSER WIDTH BREAKPOINT REDUCTION (960px --> 720px)
+   Preserves mobile formatting on smaller screens but reduces
+   the width at which Safari begins displays the nav bar.
+   ========================================== */
+
+
+----------------------------------------------------------------------
+[C] "Previously" note  (section 2)
+----------------------------------------------------------------------
+
+/*  Previously:
+.md-grid { max-width: none; } 
+.md-main__inner { margin-top: none; } 
+
+JRT thinks that those changes were added to this file to help wider tables
+be displayed in usable ways (less-good ways include tables requiring users
+to use scroll bars and cell contents being rendered one character per line).
+THAT MAY NOW BE MORE LIKELY TO HAPPEN because I undid the prev settings.
+*/
+
+
+----------------------------------------------------------------------
+[D] Settings before 20261104  (section 3, theme colors)
+----------------------------------------------------------------------
+
+/* ==========================================
+   BEGIN - SETTINGS BEFORE 20261104 (PRESERVED)
+   ========================================== */
+
+/* 
+.md-grid {
+  max-width: none;
+}
+
+.md-main__inner {
+  margin-top: none;
+}
+
+.md-footer-meta {
+  background-color: color(srgb 0.2511 0.3187 0.7114);
+}
+
+.md-banner {
+  background-color: #ffcc00;
+  color: #cc3300;
+}
+
+.mbash {
+  background-color: black;
+  color: #00FF88;
+  font-size: 14px ;
+  font-family: consolas, monospace;
+  display: inline-block;
+} 
+
+.md-content {
+  --md-typeset-a-color: #004fff;
+}
+*/
+
+/* ==========================================
+   END - ORIGINAL SETTINGS (PRESERVED)
+   ========================================== */
+
+
+----------------------------------------------------------------------
+[E] Other commented-out color rules  (section 3)
+----------------------------------------------------------------------
+
+/* ==========================================
+   COLOR STYLING OPTIONS
+   ========================================== */
+/* .md-footer-meta { 
+  background-color: color(srgb 0.2511 0.3187 0.7114); 
+} */
+
+/* If you want to set the color of the little rectangle around the copyright
+to something other than --md-footer-bg-color--dark, set it here */
+/*
+.md-copyright {
+  background-color: #010101;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+} 
+*/
+
+
+----------------------------------------------------------------------
+[F] Target-size experiments  (section 8)
+----------------------------------------------------------------------
+
+/* 2026-12-11 - SiteImprove still complaining about "Interactive element does not meet minimum size nor spacing"  */
+/* From Claude - here is the recommended solution */
+/* Make the nav expand/collapse toggles meet WCAG 2.2 SC 2.5.8 (24x24 minimum) */
+
+/* Below lines were an attemt to address the "Interactive element does not meet enhanced size"  Regardless of what was done, it still failed the SiteImprove metric */
+
+/* Enforce 44x44px enhanced target size on buttons, form controls, and UI icons  12/09/2026*/
+   (NOTE: the rule that followed actually sets min-height: 24px, not 44px.)
+
+/* Keep left-aligned text in sidebar navigation links while preserving 44px height */
+/* Failed when set to 8, but buttons looked huge. Reducing to 2 */
+   (NOTE: the rule that followed actually sets padding-top/bottom to 0.)
+
+/* Trying to set font size to see if that passes */
+/*html {
+  font-size: 137.5%; /* Increases overall UI and text scale */
+/*}  */
+
+/* nav a, 
+.navbar-nav .nav-link .nav-item .nav-container .nav-title .nav-icon .nav-list {
+  font-size: 24px;
+} */
+
+
+----------------------------------------------------------------------
+[G] Retired code-block rules (these were CODE, not comments)
+----------------------------------------------------------------------
+
+Removed because the selectors could never match. Material renders
+<div class="language-bash highlight">, i.e. both classes on the SAME element,
+so the descendant selector ".language-bash .highlight" matched nothing.
+(The correct form is ".highlight.language-bash".)  If you ever want shell
+blocks to have a pure black background and this palette, it can be revived
+by rewriting the selectors that way.
+
+/* Target bash/shell code blocks specifically */
+.language-bash .highlight,
+.language-sh .highlight,
+.language-shell .highlight,
+.language-console .highlight {
+  /* Background and base text */
+  --md-code-bg-color: #000000;
+  --md-code-fg-color: #ffffff; /* 21:1 contrast */
+
+  /* Comments (e.g., # This is a comment) */
+  --md-code-hl-comment-color: #a3a3a3; /* 8.3:1 contrast */
+
+  /* Keywords & Built-ins (e.g., if, then, echo, cd, sudo) */
+  --md-code-hl-keyword-color: #66b2ff; /* 9.3:1 contrast */
+  --md-code-hl-function-color: #66b2ff; /* 9.3:1 contrast */
+
+  /* Strings (e.g., "hello world", 'path/to/file') */
+  --md-code-hl-string-color: #66ff99; /* 15.6:1 contrast */
+
+  /* Variables & Parameters (e.g., $VAR, --flag) */
+  --md-code-hl-variable-color: #ffcc66; /* 13.5:1 contrast */
+  --md-code-hl-name-color: #ffffff; /* 21:1 contrast */
+
+  /* Numbers & Constants */
+  --md-code-hl-number-color: #ff99cc; /* 10.6:1 contrast */
+
+  /* Operators & Punctuation (e.g., |, &&, >, =) */
+  --md-code-hl-operator-color: #ffd633; /* 14.3:1 contrast */
+  --md-code-hl-punctuation-color: #e0e0e0; /* 16.1:1 contrast */
+
+  /* Highlighted lines (if using hl_lines) */
+  --md-code-hl-color: rgba(255, 255, 255, 0.15);
+}
+
+Retired because these values are dark colors on a dark (#1f1f1f) code
+background, which made most tokens nearly invisible (this was the likely
+cause of "all code is one color"). Replaced by the light palette in
+section 6a of extra.css.
+
+[data-md-color-scheme="default"] {
+  /* Pygments syntax tokens commonly seen in console/bash blocks */
+  --md-code-bg-color: #1f1f1f;
+  --md-code-fg-color: #a9deff;
+  --md-code-hl-comment-color: #101010;
+  --md-code-hl-fg-color: #101010;       (not a real Material variable)
+  --md-code-hl-punctuation-color: #262626;
+  --md-code-hl-generic-color: #262626;
+  --md-code-hl-string-color: #9bf3f4;
+  --md-code-hl-keyword-color: #741b47;
+  --md-code-hl-number-color: #134f5c;
+  --md-code-hl-variable-color: #351c75;
+}
+
+/*Below large chunk sets ADA compliant colors for code section */
+
+/*
+.highlight pre, 
+.highlight code {
+  background-color: #000000 !important;
+  color: #ffffff;
+}
+*/
+
+/* Optional: Subtle border so black code blocks stand out from dark page backgrounds */
+   (the rule itself is still in extra.css, section 6b)
+
+/* C++ Syntax Highlighting (WCAG AAA Compliant >= 7:1 contrast on #000000) */
+/* Comments (Gray - 7.0:1 contrast) */          -> now #b3b3b3 (see section 6a)
+/* Preprocessor directives like #include, #define (Bright Magenta/Pink - 8.2:1 contrast) */
+/* Keywords like if, else, return, class, const, virtual (Cyan - 13.5:1 contrast) */
+/* Built-in Types like int, void, bool, char, auto (Sky Blue - 10.4:1 contrast) */
+/* Strings and Character literals (Warm Yellow - 16.5:1 contrast) */
+/* Numbers: int, float, hex (Mint Green - 13.8:1 contrast) */
+/* Function & Class Names (Soft Orange - 10.8:1 contrast) */
+/* Operators and Punctuation (Pure White - 21:1 contrast) */
+/* Line Numbers (if enabled) */
+/* End of the section for code section coloring */
+
+
+----------------------------------------------------------------------
+[H] Invalid / redundant declarations dropped
+----------------------------------------------------------------------
+
+- "position: alternate;" inside the 45rem media query (not a valid CSS
+  value; browsers ignored it).
+- "display: inline-flex;" immediately followed by "display: flex;" in the
+  44px target-size rule (the second always won).
+- Duplicate ".md-nav__container > label.md-nav__link" rule (appeared twice
+  with identical properties).
+- Separate .md-typeset a rules for transition / underline / bold were
+  merged into one rule.
