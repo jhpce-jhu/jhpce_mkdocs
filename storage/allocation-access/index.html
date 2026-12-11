@@ -6379,7 +6379,7 @@
 <h3 id="the-problem">The problem<a class="headerlink" href="#the-problem" title="Anchor link to this section for reference">&para;</a></h3>
 <p>In the default set up, there is a single group involved ("bobgrp"). Users must be "bobgrp" members to access <strong>anything</strong> in the allocation. If only a subset of bobgrp should be able to access an object the only option is to define Access Control Lists. We describe ACL's and their usage <a href="../../files/acl/">here</a>. ACL's can be tricky to manage.</p>
 <p>What happens when the PI starts a new project "genes", wants to use their existing allocation, but "genes" researchers should not be able to access the material owned by "bobgrp"?</p>
-<p>The only solution is to reorganize the allocation's lay out. Which, if paths to the objects have been embedded in, say, sbatch shell scripts, means those have to be modified. There may be years and years of references to consider accomodating.</p>
+<p>The only solution is to reorganize the allocation's lay out. Which, if paths to the objects have been embedded in, say, sbatch shell scripts, means those have to be modified. There may be years and years of references to consider accommodating.</p>
 <p>In some cases symbolic links can be used to allow previous paths to continue functioning but with new directories with different permissions/ownsership.</p>
 <h3 id="the-solution-gateway-groups">The solution - gateway groups<a class="headerlink" href="#the-solution-gateway-groups" title="Anchor link to this section for reference">&para;</a></h3>
 <p>If such scenarios are anticipated, we recommend requesting that we create a <strong>"gateway group"</strong> which allows access <strong>into</strong> the allocation, and then one or more secondary groups which are used to control access to the objects at levels inside <code>/dcs10/bob/data/</code></p>
@@ -6440,7 +6440,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="April 23, 2026 23:14:49 UTC">April 23, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 05:07:12 UTC">December 11, 2026</span>
   </span>
 
     

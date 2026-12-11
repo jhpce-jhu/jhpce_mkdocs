@@ -6875,7 +6875,7 @@ Depending on which cluster you are using, run one of the following two scripts a
 <p>At a high level, the steps are:</p>
 <ol>
 <li>logging into the cluster (using a specific ssh option),</li>
-<li>launching an interactive SLURM job to a compute node (allocating enough memory &amp; CPU cores to be able to accomodate the data you are about to process),</li>
+<li>launching an interactive SLURM job to a compute node (allocating enough memory &amp; CPU cores to be able to accommodate the data you are about to process),</li>
 <li>running the <code>jhpce-rstudio-server</code> script.</li>
 <li>The script will tell you the name of the compute node that SLURM allocated to your job, and the remote web server's TCP/IP port number that is listening on that node for your connection.</li>
 <li>You use that info to add a tunnel to the ssh session.</li>
@@ -7016,7 +7016,7 @@ to reinstall any R packages.</p>
 We have a wide variety of CPU architecture across the cluster, so you probably don't want to add to STDFLAGS <code>-march=</code> and <code>-mtune=</code> arguments.</p>
 <h3 id="positron-from-lieber">Positron - From Lieber<a class="headerlink" href="#positron-from-lieber" title="Anchor link to this section for reference">&para;</a></h3>
 <p>If you would like to use Positron on the JHPCE cluster, please refer to the
-documentaion that the Lieber group has put together at this
+documentation that the Lieber group has put together at this
 <a href="https://docs.google.com/document/d/1lGbZfl-FjrzQXnVsJKIEMTN8ecnFNzE0M0zKFNnVCCA/edit?tab=t.0#heading=h.vw66t5j2xvrq">Google Doc</a></p>
 <p>The Lieber group has also put together a <a href="https://www.youtube.com/watch?v=CnmaJG8VPp8&amp;list=PLNNI62fcZPdB3G8Nl87gUlAQTEe2EH5K4&amp;index=20">Youtube Video</a>
 which goes through the Positron setup.</p>
@@ -7040,7 +7040,7 @@ Here is one example from the <a href="https://iowabiostat.github.io/hpc/12.html"
 <p>Q) Why not just set up a dedicated web server to run RStudio Server like I had back at ZZZZ?</p>
 <p>A) RStudio Server does not play well with clusters.  For us to run a dedicated RStudio Server server, we would need to purchase a fairly large system with lots of RAM and CPU power.  This was considered, but in the end was deemed cost prohibitive, and it didn’t allow the use of the JHPCE clusters' distributed resources to run R programs.  This solution allows the nice web-based RStudio Server to be used, while making use of the existing CPU and RAM resources available on the cluster.</p>
 <p>Q) My program can’t run because it needs XXX package!</p>
-<p>A) The R that is run within the RStudio Server is completely separate  from the default version of R that is used on the JHPCE cluster, therefor you may need to install packages using the install.packages() function, or through the RStudio Server GUI .</p>
+<p>A) The R that is run within the RStudio Server is completely separate  from the default version of R that is used on the JHPCE cluster, therefore you may need to install packages using the install.packages() function, or through the RStudio Server GUI .</p>
 <p>Q) I forgot to cleanly disconnect from the RStudio Server/My session got disconnected.</p>
 <p>A) This should be fine.  Your interactive srun session will eventually time out and will kill the RStudio Server that was running.  You may get warning messages about ports being in use – if so, please wait a few minutes and try again.</p>
 <p>Q) When I try to add the port forward, I get an error message about “Port is in use”.  How do I fix this?</p>
@@ -7066,7 +7066,7 @@ Here is one example from the <a href="https://iowabiostat.github.io/hpc/12.html"
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 03:21:58 UTC">December 10, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 05:07:12 UTC">December 11, 2026</span>
   </span>
 
     
