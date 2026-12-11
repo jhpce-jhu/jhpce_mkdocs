@@ -41,7 +41,7 @@ units-2.23/units.txt
 ```
 !!! Note "Note"  
     The first thing to do is carefully read the `README` and `INSTALL` text files (use the `less` command). These contain important information on how to compile and the run the software.  
-    Since you do not have root privilege to install the software on system area, you will need to specify the installation directory using `--prefix=/path/to/your/softwre`.  
+    Since you do not have root privilege to install the software on system area, you will need to specify the installation directory using `--prefix=/path/to/your/software`.  
  
 ### Step 4: Build and install
 ```

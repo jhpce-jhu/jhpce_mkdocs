@@ -125,7 +125,7 @@ rsync -avhAXH --progress --numeric-ids --sparse --one-file-system --stats --dele
 
 Rsync is _very_ flexible. The manual page is long. Here are some useful arguments to know about, organized somewhat by purpose. 
 
-Most flags have two forms you can choose between, a short one consisting of a single character, or a readable form preceeded by two hyphens, and typically followed by an equals sign and a value.
+Most flags have two forms you can choose between, a short one consisting of a single character, or a readable form preceded by two hyphens, and typically followed by an equals sign and a value.
 ```
 --archive, -a            archive mode; equals -rlptgoD (no -H,-A,-X)
 

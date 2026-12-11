@@ -53,7 +53,7 @@ In the default set up, there is a single group involved ("bobgrp"). Users must b
 
 What happens when the PI starts a new project "genes", wants to use their existing allocation, but "genes" researchers should not be able to access the material owned by "bobgrp"?
 
-The only solution is to reorganize the allocation's lay out. Which, if paths to the objects have been embedded in, say, sbatch shell scripts, means those have to be modified. There may be years and years of references to consider accomodating.
+The only solution is to reorganize the allocation's lay out. Which, if paths to the objects have been embedded in, say, sbatch shell scripts, means those have to be modified. There may be years and years of references to consider accommodating.
 
 In some cases symbolic links can be used to allow previous paths to continue functioning but with new directories with different permissions/ownsership.
 

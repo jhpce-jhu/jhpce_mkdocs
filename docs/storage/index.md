@@ -68,7 +68,7 @@ you will be working with, or applications that you need to run.  In a Linux
 shell, your home directory can be referred to by ~ or $HOME
 
 All home directories have a 100 GB quota.  You can see how much space you
-are using by running the "hquota" command.  This informaiton is also shown
+are using by running the "hquota" command.  This information is also shown
 to you each time you login to the cluster.
 If you are finding that you need more space than the 100GB provided, please
 email us at bitsupport@lists.jhu.edu. We will work with you to find additional
@@ -103,7 +103,7 @@ Our last large storage build was in mid-2026, for the DCS11 storage array.
     have redundant disks to protect against disk failure, but that is not
     the same as a backup.)
 
-As of 2026-06-26, the currect project storage arrays in places are:
+As of 2026-06-26, the current project storage arrays in places are:
 <div class="heatMap">
 <TABLE align="left">
 <TR><TH>Storage Name</TH><TH>Year Built</TH><TH># of Disks</TH><TH>Disk Size</TH><TH># of JBODs</TH><TH>Useable Space</TH><TH>Cost</TH><TH>Cost per TB</TH></TR>
@@ -157,7 +157,7 @@ See [this document](backups-restores.md) for more information.
 Encrypted filesystem are used to
 provide “Encryption At Rest”, meaning that the data on disk will be safely
 stored in an encrypted format, and only available in an unencrypted
-state when the data is accessed by an approved user. This may be desireable
+state when the data is accessed by an approved user. This may be desirable
 when working with more sensitive data sources, or where Data Use Agreements
 require “Encryption At Rest”.
 

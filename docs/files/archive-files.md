@@ -84,7 +84,7 @@ If you are concerned that you might make mistakes during this process, consider:
 * creating a scratch archive of the original material so you can fall back to it if needed,
 * making one containing only the most essential files if you do not have the storage space for one containing everything 
 
-While doing prepatory work, consider what commands or command options you can use to check what will happen *before* implementing changes such as file deletions. 
+While doing predatory work, consider what commands or command options you can use to check what will happen *before* implementing changes such as file deletions. 
 
 A helpful technique can be moving files aside into temporary trash directories before deleting them. If things work as desired, you can then delete the trash directories. You can also rename files instead of deleting them -- e.g. add a DEL suffix.
 
@@ -121,7 +121,7 @@ tar -tzf compressed-archive.tgz | less
 tar -xvzf compressed-archive.tgz
 ```
 
-Extract multiple files from an archive. You need to first examine the contents of the archive and look for occurences of the names you want to extract -- there may be multiple items which match. You may need to provide partial paths to indicate which copy of the file you want.
+Extract multiple files from an archive. You need to first examine the contents of the archive and look for occurrences of the names you want to extract -- there may be multiple items which match. You may need to provide partial paths to indicate which copy of the file you want.
 
 ```
 tar -tf somearchive.tar > mylisting.txt

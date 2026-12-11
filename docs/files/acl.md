@@ -298,7 +298,7 @@ A::EVERYONE@:rtcy
 
 You can use the `-R` flag to `nfs4_setfacl` to apply your changes recursively.
 
-Sometimes you want to set a rule only on files or on directories. You can use the `find` command to generate lists of each type of object which are then passed to the `xargs` command, which runs the command it is given on each object. By default `find` starts at the path you give it and, if it is a directory, descends into it recursively.  Note that this example adds arguements to `find` and `xargs` which handle the case where files or directory names contain evil, no-good, awful characters like white space, quote marks, or backslashes:
+Sometimes you want to set a rule only on files or on directories. You can use the `find` command to generate lists of each type of object which are then passed to the `xargs` command, which runs the command it is given on each object. By default `find` starts at the path you give it and, if it is a directory, descends into it recursively.  Note that this example adds arguments to `find` and `xargs` which handle the case where files or directory names contain evil, no-good, awful characters like white space, quote marks, or backslashes:
 
 ```Shell
 cd into-the-top-of-the-directory-tree

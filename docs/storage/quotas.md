@@ -43,7 +43,7 @@ Therefore it can take a number of days[^2] for files you have changed in the pas
 
 As you can imagine, the rate of change and size of files involved determines the amount of space held in snapshots.
 
-If you find yourself in the position where you have run into your disk quota limit, have deleted significant amounts of files but are still impacted by your snapshot'ed files, please email us at bitsupport with the details. We will give you a temporary increase in disk quota to accomodate the snapshot "overhang"
+If you find yourself in the position where you have run into your disk quota limit, have deleted significant amounts of files but are still impacted by your snapshot'ed files, please email us at bitsupport with the details. We will give you a temporary increase in disk quota to accommodate the snapshot "overhang".
 
 
 ## Fastscratch

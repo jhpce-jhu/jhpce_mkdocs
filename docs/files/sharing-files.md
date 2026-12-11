@@ -150,7 +150,7 @@ find . -type d | xargs chmod u+rwx,g+rwx,g+s,o-rwx
 find . -type f | xargs chmod u+rwx,g+rw,o-rwx
 ```
 
-This version adds arguements to `find` and `xargs` which handle the case where files or directory names contain evil, no-good, awful characters like white space, quote marks, or backslashes. macOS and Windows encourage the use of such characters in filenames. Using them in UNIX only creates an endless set of challenges for yourself.
+This version adds arguments to `find` and `xargs` which handle the case where files or directory names contain evil, no-good, awful characters like white space, quote marks, or backslashes. macOS and Windows encourage the use of such characters in filenames. Using them in UNIX only creates an endless set of challenges for yourself.
 
 ```Shell
 cd into-the-top-of-the-directory-tree

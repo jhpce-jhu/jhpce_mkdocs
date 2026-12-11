@@ -89,7 +89,7 @@ efficiently.
 
 As mentioned above, we have compression enabled on the storage arrays on the
 JHPCE cluster.  An extreme example of compression at work can be seen if we
-create a file of all zeros, which is very easliy compressible, vs a file of 
+create a file of all zeros, which is very easily compressible, vs a file of 
 random data, which is not easily compressible.
 ```
 [compute-048 /users/mmill116]$ dd if=/dev/zero of=$MYSCRATCH/zero-file bs=1M count=10000
@@ -187,7 +187,7 @@ You should also make sure that your job deletes the files it created in /tmp.
 
 Different applications will have different options for specifying the location
 to use for temptoray files.  While we can't provide an exhausive list, here 
-is how some commonly used applicaiotn on JHPCE set their temporary location.
+is how some commonly used application on JHPCE set their temporary location.
   + In R, the `tmpdir()` setting will dictate where temporary files are stored.
     If you are generating 10s of GB of temporary files, change `tmpdir()` to
 `fastscratch`.

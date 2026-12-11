@@ -221,7 +221,7 @@ The need to work with the SSH tunnel is what makes this task more complicated th
 At a high level, the steps are:
 
 1. logging into the cluster (using a specific ssh option),
-2. launching an interactive SLURM job to a compute node (allocating enough memory & CPU cores to be able to accomodate the data you are about to process),
+2. launching an interactive SLURM job to a compute node (allocating enough memory & CPU cores to be able to accommodate the data you are about to process),
 3. running the `jhpce-rstudio-server` script.
 4. The script will tell you the name of the compute node that SLURM allocated to your job, and the remote web server's TCP/IP port number that is listening on that node for your connection.
 5. You use that info to add a tunnel to the ssh session.
@@ -401,7 +401,7 @@ We have a wide variety of CPU architecture across the cluster, so you probably d
 ### Positron - From Lieber
 
 If you would like to use Positron on the JHPCE cluster, please refer to the
-documentaion that the Lieber group has put together at this
+documentation that the Lieber group has put together at this
 [Google Doc]( https://docs.google.com/document/d/1lGbZfl-FjrzQXnVsJKIEMTN8ecnFNzE0M0zKFNnVCCA/edit?tab=t.0#heading=h.vw66t5j2xvrq)
 
 The Lieber group has also put together a [Youtube Video]( https://www.youtube.com/watch?v=CnmaJG8VPp8&list=PLNNI62fcZPdB3G8Nl87gUlAQTEe2EH5K4&index=20)
@@ -444,7 +444,7 @@ A) RStudio Server does not play well with clusters.  For us to run a dedicated R
 
 Q) My program can’t run because it needs XXX package!
 
-A) The R that is run within the RStudio Server is completely separate  from the default version of R that is used on the JHPCE cluster, therefor you may need to install packages using the install.packages() function, or through the RStudio Server GUI .
+A) The R that is run within the RStudio Server is completely separate  from the default version of R that is used on the JHPCE cluster, therefore you may need to install packages using the install.packages() function, or through the RStudio Server GUI .
 
 Q) I forgot to cleanly disconnect from the RStudio Server/My session got disconnected.
 
