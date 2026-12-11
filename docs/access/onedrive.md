@@ -34,15 +34,15 @@ When prompted to “make a new remote”, enter “n” for “new remote”.
 When prompted for a name, enter something descriptive, like “OneDrive”.
 Next, you will be presented with a long list of storage types.
 
-![](images/rclone3.png)
+![rclone config screenshot](images/rclone3.png)
 
 . . .
 
-![](images/Screen-Shot-2021-03-24-at-10.06.13-AM.png)
+![rclone stirage types list 1](images/Screen-Shot-2021-03-24-at-10.06.13-AM.png)
 
 . . .
 
-![](images/Screen-Shot-2021-03-24-at-10.06.42-AM.png)
+![rclone stirage types list 2](images/Screen-Shot-2021-03-24-at-10.06.42-AM.png)
 
 When prompted for the type of storage to use, enter “onedrive”.
 When prompted for “Oauth Client ID”, just hit enter.
@@ -51,29 +51,29 @@ When prompted to “Edit advanced config”, just hit enter to use the default �
 When prompted to “Use auto config?”, enter “y”.
 At this point you’ll see a URL with “http://127.0.0.1” in the address, and get a message “Waiting for code…”
 
-![](images/Screen-Shot-2021-03-24-at-10.12.16-AM.png)
+![rclone localhost screenshot](images/Screen-Shot-2021-03-24-at-10.12.16-AM.png)
 
 Also at this point, the Chromium browser should open a new tab, and start going to the http://127.0.0.1 address, which should redirect you to the Microsoft login page.
 
-![](images/Screen-Shot-2021-03-24-at-10.24.30-AM.png)
+![Microsoft sign in screenshot](images/Screen-Shot-2021-03-24-at-10.24.30-AM.png)
 
 From here, you should enter “JHEDID@jh.edu”. Where of course you specify your own JHEDID. You will then be sent to the familiar “Johns Hopkins” JHED Login screen, where you should enter your JHED password.
 
-![](images/rclone4.png)
+![Johns Hopkins JHED login](images/rclone4.png)
 
 When prompted to “Save your login”, you should select “Don’t Save”.
 You should then see in the web browser display, a “Success!” message, and in your “srun” session, you should see the message “Got code”, and then a selection of OneDrive site options. You should select option “1” for “onedrive”.
 
-![](images/Screen-Shot-2021-03-24-at-10.31.42-AM.png)
+![rclone successful configured screenshot](images/Screen-Shot-2021-03-24-at-10.31.42-AM.png)
 
 Next, you should see a message where you can select which drive to use. There should only be one drive, so select “0”.
 You will also get a confirmation message, and you should select “y”.
 
-![](images/Screen-Shot-2021-03-24-at-10.36.21-AM.png)
+![rclone drive selection screenshot](images/Screen-Shot-2021-03-24-at-10.36.21-AM.png)
 
 At this point a summary of the configuration will be displayed, and you should select “y” to accept the configuration. Finally, you can enter “q” to quit the config process, and you can also close the web browser.
 
-![](images/rclone5.png)
+![rclone summary configuration screenshot](images/rclone5.png)
 
 At this point your OneDrive connection has been configured, and you can start to access your OneDrive.
 
