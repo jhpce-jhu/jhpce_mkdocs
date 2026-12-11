@@ -2925,15 +2925,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#transfering-data-from-outside-of-jhpce" class="md-nav__link">
+  <a href="#transferring-data-from-outside-of-jhpce" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Transfering data from outside of JHPCE
+        Transferring data from outside of JHPCE
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Transfering data from outside of JHPCE">
+    <nav class="md-nav" aria-label="Transferring data from outside of JHPCE">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3120,15 +3120,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#transfering-data-from-inside-of-jhpce-to-the-outside-world" class="md-nav__link">
+  <a href="#transferring-data-from-inside-of-jhpce-to-the-outside-world" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Transfering data from inside of JHPCE to the outside world
+        transferring data from inside of JHPCE to the outside world
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Transfering data from inside of JHPCE to the outside world">
+    <nav class="md-nav" aria-label="transferring data from inside of JHPCE to the outside world">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -6478,15 +6478,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#transfering-data-from-outside-of-jhpce" class="md-nav__link">
+  <a href="#transferring-data-from-outside-of-jhpce" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Transfering data from outside of JHPCE
+        Transferring data from outside of JHPCE
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Transfering data from outside of JHPCE">
+    <nav class="md-nav" aria-label="Transferring data from outside of JHPCE">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -6673,15 +6673,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#transfering-data-from-inside-of-jhpce-to-the-outside-world" class="md-nav__link">
+  <a href="#transferring-data-from-inside-of-jhpce-to-the-outside-world" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Transfering data from inside of JHPCE to the outside world
+        transferring data from inside of JHPCE to the outside world
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Transfering data from inside of JHPCE to the outside world">
+    <nav class="md-nav" aria-label="transferring data from inside of JHPCE to the outside world">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -6817,9 +6817,9 @@
 
 
 <h1 id="file-transfer-to-and-from-the-jhpce-cluster">File Transfer To and From the JHPCE Cluster<a class="headerlink" href="#file-transfer-to-and-from-the-jhpce-cluster" title="Anchor link to this section for reference">&para;</a></h1>
-<p>There are 2 general ways to think about transfering data to and from the JHPCE cluster. </p>
+<p>There are 2 general ways to think about transferring data to and from the JHPCE cluster. </p>
 <ul>
-<li>The most common way to think about tranferring data is where the transfer is initiated from some place outside of the JHPCE cluster, such as one's laptop or some other HPC system external to the cluster. </li>
+<li>The most common way to think about transferring data is where the transfer is initiated from some place outside of the JHPCE cluster, such as one's laptop or some other HPC system external to the cluster. </li>
 <li>The second approach to transferring data is where the connection is initiated from within the JHPCE cluster.  In this case one would have already logged into the cluster, and from within the cluster, one needs to reach out to some external location to copy data from that location into the cluster.</li>
 </ul>
 <p>In both cases, file transfers should be done through the JHPCE transfer node, and not the login node.  Details about using the transfer node are given below.  Also, in both scenarios, there are a slew ways that data transfer occurs.</p>
@@ -6829,16 +6829,16 @@
 We have a document about <a href="../../files/copying-files/">using rsync</a> to copy files.
 This tool can be used for both internal copies and for moving files into or out of the cluster.</p>
 </div>
-<h2 id="transfering-data-from-outside-of-jhpce">Transfering data from outside of JHPCE<a class="headerlink" href="#transfering-data-from-outside-of-jhpce" title="Anchor link to this section for reference">&para;</a></h2>
+<h2 id="transferring-data-from-outside-of-jhpce">Transferring data from outside of JHPCE<a class="headerlink" href="#transferring-data-from-outside-of-jhpce" title="Anchor link to this section for reference">&para;</a></h2>
 <p>For transferring files to and from the cluster, you should use the transfer node rather than the login node. The name of the transfer node is <code>jhpce-transfer01.jhsph.edu</code> (compared to the primary login node <code>jhpce01.jhsph.edu</code>).
 The transfer node is significantly faster, as the transfer node has a 40G Ethernet connection to the high-speed JHU ScienceDMZ  while the login nodes have 10G connections. 
 The use of the transfer node also relieves the login node from having to bear the stress of file transfer traffic, which can put a significant load on the network capacity of the node. Since the login node is used by everyone to access the cluster, data transfers through the login node can slow cluster access down for all users, and this makes users grumpy.</p>
-<p>A number of options exist for transfering files to-and-fro between JHPCE and your local host. Which solution you chose depends on your use case.</p>
+<p>A number of options exist for transferring files to-and-fro between JHPCE and your local host. Which solution you chose depends on your use case.</p>
 <h3 id="sftp-secure-file-transfer-program-or-protocol">SFTP - Secure File Transfer Program (or Protocol)<a class="headerlink" href="#sftp-secure-file-transfer-program-or-protocol" title="Anchor link to this section for reference">&para;</a></h3>
 <p>The most common method for transferring files to and from JHPCE is with sftp.  The sftp command is part of the ssh suite of programs used for interacting securely with remote systems.  The sftp command allows you to transfer files to and from JHPCE over a secure encrypted channel.</p>
 <p>We stronly recommend setting up <a href="../ssh/#ssh-keys">SSH public key pairs</a> (as long as you provide a strong passphrase to encrypt them with). Without keys, you will be prompted for your verification code and password for each file you transfer. You can save these public keys both in your home directory and, in graphical programs, choosing the correct preferences.</p>
 <h4 id="text-based-sftp-usage">Text based SFTP usage<a class="headerlink" href="#text-based-sftp-usage" title="Anchor link to this section for reference">&para;</a></h4>
-<p>By default, sftp is a text-baseed interactive program. The "sftp" progam is installed by default on MacOS, Linux and Windows 11 or later, and is available when running a Terminal (or PowerShell or command prompt) on one's local system.  </p>
+<p>By default, sftp is a text-baseed interactive program. The "sftp" program is installed by default on MacOS, Linux and Windows 11 or later, and is available when running a Terminal (or PowerShell or command prompt) on one's local system.  </p>
 <p>To use <code>sftp</code>, you would run the command (substituting your JHPCE username for JHPCE-USERID) :</p>
 <p><div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sftp JHPCE-USERID@jhpce-transfer01.jhsph.edu
 </span></code></pre></div>
@@ -6997,7 +6997,7 @@ local filename.</p>
 <h3 id="rsync">Rsync<a class="headerlink" href="#rsync" title="Anchor link to this section for reference">&para;</a></h3>
 <h3 id="globus">Globus<a class="headerlink" href="#globus" title="Anchor link to this section for reference">&para;</a></h3>
 <p>Globus is a web-based interface for transferring files. We have a Globus endpoint on the JHPCE cluster. Please see <a href="../globus/">this document</a>.</p>
-<h2 id="transfering-data-from-inside-of-jhpce-to-the-outside-world">Transfering data from inside of JHPCE to the outside world<a class="headerlink" href="#transfering-data-from-inside-of-jhpce-to-the-outside-world" title="Anchor link to this section for reference">&para;</a></h2>
+<h2 id="transferring-data-from-inside-of-jhpce-to-the-outside-world">transferring data from inside of JHPCE to the outside world<a class="headerlink" href="#transferring-data-from-inside-of-jhpce-to-the-outside-world" title="Anchor link to this section for reference">&para;</a></h2>
 <p>The above examples are for initiating transfers from a location outside of the JHPCE cluster.  If though
 you are already on the cluster, and need to pull data from an external site, there are a number of methods for
 doing this.  For all of these methods, you will need to first utilize the JHPCE transfer node via either srun or sbatch
@@ -7333,7 +7333,7 @@ Here is an example of using ftp:</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 14:32:06 UTC">December 11, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 15:58:26 UTC">December 11, 2026</span>
   </span>
 
     
