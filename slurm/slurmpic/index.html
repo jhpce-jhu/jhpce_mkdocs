@@ -6563,7 +6563,7 @@
 <li>Specific partitions can be displayed using: <code>slurmpic -p &lt;partition_name&gt;</code></li>
 <li>All of the nodes in all of the GPU partitions can be displayed with <code>slurmpic -g</code>.</li>
 <li>Individual GPU-containing partitions can be shown with <code>slurmpic -g -p &lt;partition_name&gt;</code></li>
-<li>You will not see hidden or restricted partitions you cannot submit to, unless you specify <code>-a</code>. Partitions can be hidden from view because of their configuration in two ways: They can be defined as hidden (which we haven't done so far). Partitions can also be configured with an "AllowedGroups" parameter. That restricts usage to members of the specified UNIX user group members. It also hides the partition's nodes in the default output of SLURM commands. The <code>sinfo -a</code> option is documented to toggle the visability.</li>
+<li>You will not see hidden or restricted partitions you cannot submit to, unless you specify <code>-a</code>. Partitions can be hidden from view because of their configuration in two ways: They can be defined as hidden (which we haven't done so far). Partitions can also be configured with an "AllowedGroups" parameter. That restricts usage to members of the specified UNIX user group members. It also hides the partition's nodes in the default output of SLURM commands. The <code>sinfo -a</code> option is documented to toggle the visibility.</li>
 </ul>
 <h2 id="about-the-displayed-summary-statistics">About the displayed summary statistics:<a class="headerlink" href="#about-the-displayed-summary-statistics" title="Anchor link to this section for reference">&para;</a></h2>
 <ul>
@@ -6615,7 +6615,7 @@ Red: Almost all or all cores are being used.<br></p>
 <h3 id="freemem">FREEMEM<a class="headerlink" href="#freemem" title="Anchor link to this section for reference">&para;</a></h3>
 <p>Green, yellow or red depending on the amount of currently unused RAM available for new jobs.</p>
 <h3 id="gap">GAP<a class="headerlink" href="#gap" title="Anchor link to this section for reference">&para;</a></h3>
-<p>Various colors which attempt to indicate the scale of over-allocation of RAM by users. This was implemented to provide some informatiom about the scale of over-allocation, so systems administrators could choose courses of action. Such as creating scripts which emailed users who used "much too much" RAM recently. These values are very approximate. For example, FREEMEM is what SLURM thinks is usable, not what the OS does. SYSFREEMEM depends on how much RAM is being used by the OS for caching data such as recently-used files.</p>
+<p>Various colors which attempt to indicate the scale of over-allocation of RAM by users. This was implemented to provide some information about the scale of over-allocation, so systems administrators could choose courses of action. Such as creating scripts which emailed users who used "much too much" RAM recently. These values are very approximate. For example, FREEMEM is what SLURM thinks is usable, not what the OS does. SYSFREEMEM depends on how much RAM is being used by the OS for caching data such as recently-used files.</p>
 <h3 id="not-colorized">Not colorized<a class="headerlink" href="#not-colorized" title="Anchor link to this section for reference">&para;</a></h3>
 <p>We have not, to date, colorized these fields:</p>
 <ul>
@@ -6667,7 +6667,7 @@ slurm-hist-shared-mem</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 21, 2026 03:10:39 UTC">October 21, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 16:04:49 UTC">December 11, 2026</span>
   </span>
 
     
