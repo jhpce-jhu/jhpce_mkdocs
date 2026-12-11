@@ -74,7 +74,7 @@ plugins:
 ```
 Blog is a plugin.
 https://squidfunk.github.io/mkdocs-material/setup/setting-up-a-blog/
-Be aware that you cannot use features preceeded by "Insiders"
+Be aware that you cannot use features preceded by "Insiders"
 This is enabled by adding a line to the plugins stanza
 
 `- blog`

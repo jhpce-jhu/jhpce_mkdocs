@@ -7,7 +7,7 @@ tags:
 # JADE Overview
 
 The JHPCE Advanced Data Enclave (JADE) is a secured
-High Performance Compute (HPC) cluster managed by the Joint High Perfomance
+High Performance Compute (HPC) cluster managed by the Joint High Performance
 Computing Exchange (JHPCE) organization. The JADE cluster is designed to adhere to
 additional security protocols in order to meet the NIST 800-171 data handling
 requirements for Controlled Unclassified Information (CUI) data such as dbGaP.
@@ -34,7 +34,7 @@ have on the other clusters.
 ### Information specific to the dbGaP community
 
 - Access to the jade01 login node will only be available via the SAFE desktop. This 
-additional access requirement is in place to meet the requiremnts from NIH as well as the JHU Data Security group.
+additional access requirement is in place to meet the requirements from NIH as well as the JHU Data Security group.
 - Data will be structure by DUA number, so the path to your data on JADE will
 be /data/dbGap/d$DUA
 - TODO - sftp ports
@@ -45,7 +45,7 @@ be /data/dbGap/d$DUA
 
 ### JADE features that are Coming Soon!
 
-- Open On Demand (OOD) - We are working on standing up an Open On Demand system for the JADE cluster.  This will enable access to various web-based applications, including an interactive shell environemnt, on JADE through a web interface.  This should eliminate the need to login to SAFE desktop in order to meet the DUA and JHU security requirements.
+- Open On Demand (OOD) - We are working on standing up an Open On Demand system for the JADE cluster.  This will enable access to various web-based applications, including an interactive shell environment, on JADE through a web interface.  This should eliminate the need to login to SAFE desktop in order to meet the DUA and JHU security requirements.
 - Globus for file transfers - We are working on standing up a separate Globus transfer
 node to facilitate data transfers to and from the JADE cluster.
 

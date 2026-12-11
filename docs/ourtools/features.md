@@ -17,7 +17,7 @@ In short: you write Markdown documents and MkDocs turns them into a static web s
 ## Overview
 [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) is a software ecosystem which allows one to create static web pages from Markdown documents. (Because only static web pages are supported, Mark Miller had to develop a way to use Google Forms to support dynamic pages e.g. new user form.) 
 
-By "ecosystem" we mean that there is a core software suite created by an "Squidfunk" organization which is extended by libraries/plugins created by both Squidfunk and the Internet community. All of the components have version numbers and are enhanced over time. We use only free features. If we paid a yearly fee, we would have have access to a larger set of features. (Keep that in mind when reading documention -- often there are cryptic icons next to a feature and you must know that you cannot use those.)
+By "ecosystem" we mean that there is a core software suite created by an "Squidfunk" organization which is extended by libraries/plugins created by both Squidfunk and the Internet community. All of the components have version numbers and are enhanced over time. We use only free features. If we paid a yearly fee, we would have have access to a larger set of features. (Keep that in mind when reading documentation -- often there are cryptic icons next to a feature and you must know that you cannot use those.)
 
 We use a GitHub repo [jhpce-jhu/jhpce_mkdocs repository](https://github.com/jhpce-jhu/jhpce_mkdocs) to hold and serve the web site's files. That repository also contains configuration and programs which make the web site function. **The repository contains Materials for Mkdocs Python packages.**
 
@@ -93,7 +93,7 @@ points. Details are described [here](#details-vertically-collapsed-by-default-co
 
 You add an admonition by
 
-1. Having a blank line preceeding the admonition
+1. Having a blank line preceding the admonition
 2. starting a line with three ++exclamation++ explanation marks, a space, and a
 keyword (called a "type qualifier") such as note, danger, example, info, tip,
 warning.  Here is a [list](https://squidfunk.github.io/mkdocs-material/reference/admonitions/#supported-types). Certain colors are used for known keywords. If you use your own word or phrase, the color is maybe out of your control.
@@ -285,7 +285,7 @@ hide:
 ## Page Tags
 An example of [Frontmatter](features.md#Frontmatter) is the code to [add tags](https://squidfunk.github.io/mkdocs-material/setup/setting-up-tags/) to documents. a page which made a list of tags and the pages which used them using a particular string. (On 20251220 I cannot remember if it worked or not. I thought that it did work. But we no longer see the tags on pages, so perhaps whatever change Makr made to hide the tags also prevents the tag-generation code fail.) See comments in `mkdocs.yml`'s navigation section for notes.
 
-A lot of optional tag-related settings/capabilities seem to be reserved for paying sponsers as of 20240201. See this [page](https://squidfunk.github.io/mkdocs-material/insiders/). Can users search for documents by tags in the search field?
+A lot of optional tag-related settings/capabilities seem to be reserved for paying sponsors as of 20240201. See this [page](https://squidfunk.github.io/mkdocs-material/insiders/). Can users search for documents by tags in the search field?
 
 Some tags I envision using at the outset are shown below, so we can try to use them to figure out which pages need attention and possibly who volunteered or was assigned to finish it.
 

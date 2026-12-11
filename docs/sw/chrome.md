@@ -143,4 +143,4 @@ data streams. This is entirely optional.
 
 Many of our users rely on Chrome to enable functionality in SAS sessions. See [this section](https://jhpce.jhu.edu/sw/sas/#with-browser-support) for the command you need to issue. There is also a bash routine named `csas` that you can add to your `~/.bashrc` file which will allow you to start SAS with one word. (You can name it whatever you want instead of `csas`.)
 
-{==To ensure that you avoid the "locked profile" issue, you should explicitly exit Chrome before ending your SAS session, or the interative SLURM session that SAS and the browser are running within.==}
+{==To ensure that you avoid the "locked profile" issue, you should explicitly exit Chrome before ending your SAS session, or the interactive SLURM session that SAS and the browser are running within.==}

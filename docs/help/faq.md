@@ -18,7 +18,7 @@ Most of the information on this web site applies to all users, because both clus
 You can access our latest orientation slides at these links. We update these periodically. (The version date can be found on the first page in the lower right corner.)
 
 - [JHPCE/JASPER](https://docs.google.com/presentation/d/1elMSTUdKws7FLVFK7vVV_AErA4brNSPX/pub){:target="_blank"}
-- JADE does not yet have orientation material. There is a JADE section in the web site navigation bar. JADE was preceeded by a cluster named C-SUB. [Here](../orient/images/latest-csub-orient.pdf) (pdf) is the C-SUB orientation document. 
+- JADE does not yet have orientation material. There is a JADE section in the web site navigation bar. JADE was preceded by a cluster named C-SUB. [Here](../orient/images/latest-csub-orient.pdf) (pdf) is the C-SUB orientation document. 
 
 ## Chrome
 - Locked profile error
@@ -103,7 +103,7 @@ Collaborating with others is a daily activity on the cluster. There are better -
 ## JADE
 {==JADE==} = JHPCE Advanced Data Enclave
 
-JADE is a secure, NIST 800-171 compliant High Performance Compute (HPC) cluster managed by the Joint High Perfomance Computing Exchange (JHPCE) organization.
+JADE is a secure, NIST 800-171 compliant High Performance Compute (HPC) cluster managed by the Joint High Performance Computing Exchange (JHPCE) organization.
 
 The JADE cluster is designed to provide researchers with a work environment which meets or exceeds the requirements for handling Controlled Unclassified Information (CUI) data. Several communities of researchers use CUI data, such as the Genotypes and Phenotypes (dbGaP) datasets. The NIH requires NIST 800-171 compliance for dbGaP files.
 
@@ -226,7 +226,7 @@ We have a [SAS usage document](../sw/sas.md). Please read it for useful tips, in
 - I’m on a Mac, and the ~C command to interrupt an ssh session isn’t working
 
 ??? "Click to expand answer"
-    New versions of MacOS have disabled the ability to send an SSH Escape with `~C` (++tilde++ ++shift+c++). To reenable this, on you Mac, you need to set the `EnableEscapeCommandline` option. You can do this by either running `ssh -o EnableEscapeCommandline=yes . . .` or by editing your `~/.ssh/config` file, and at the top of that file add the line:
+    New versions of MacOS have disabled the ability to send an SSH Escape with `~C` (++tilde++ ++shift+c++). To re-enable this, on you Mac, you need to set the `EnableEscapeCommandline` option. You can do this by either running `ssh -o EnableEscapeCommandline=yes . . .` or by editing your `~/.ssh/config` file, and at the top of that file add the line:
     ```
     EnableEscapeCommandline=yes
     ``` 
