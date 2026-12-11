@@ -6303,30 +6303,30 @@
 <p>When prompted to “make a new remote”, enter “n” for “new remote”.
 When prompted for a name, enter something descriptive, like “OneDrive”.
 Next, you will be presented with a long list of storage types.</p>
-<p><img alt="" src="../images/rclone3.png" /></p>
+<p><img alt="rclone config screenshot" src="../images/rclone3.png" /></p>
 <p>. . .</p>
-<p><img alt="" src="../images/Screen-Shot-2021-03-24-at-10.06.13-AM.png" /></p>
+<p><img alt="rclone stirage types list 1" src="../images/Screen-Shot-2021-03-24-at-10.06.13-AM.png" /></p>
 <p>. . .</p>
-<p><img alt="" src="../images/Screen-Shot-2021-03-24-at-10.06.42-AM.png" /></p>
+<p><img alt="rclone stirage types list 2" src="../images/Screen-Shot-2021-03-24-at-10.06.42-AM.png" /></p>
 <p>When prompted for the type of storage to use, enter “onedrive”.
 When prompted for “Oauth Client ID”, just hit enter.
 When prompted for “Oauth Client Secret”, just hit enter.
 When prompted to “Edit advanced config”, just hit enter to use the default “No” answer.
 When prompted to “Use auto config?”, enter “y”.
 At this point you’ll see a URL with “http://127.0.0.1” in the address, and get a message “Waiting for code…”</p>
-<p><img alt="" src="../images/Screen-Shot-2021-03-24-at-10.12.16-AM.png" /></p>
+<p><img alt="rclone localhost screenshot" src="../images/Screen-Shot-2021-03-24-at-10.12.16-AM.png" /></p>
 <p>Also at this point, the Chromium browser should open a new tab, and start going to the http://127.0.0.1 address, which should redirect you to the Microsoft login page.</p>
-<p><img alt="" src="../images/Screen-Shot-2021-03-24-at-10.24.30-AM.png" /></p>
+<p><img alt="Microsoft sign in screenshot" src="../images/Screen-Shot-2021-03-24-at-10.24.30-AM.png" /></p>
 <p>From here, you should enter “JHEDID@jh.edu”. Where of course you specify your own JHEDID. You will then be sent to the familiar “Johns Hopkins” JHED Login screen, where you should enter your JHED password.</p>
-<p><img alt="" src="../images/rclone4.png" /></p>
+<p><img alt="Johns Hopkins JHED login" src="../images/rclone4.png" /></p>
 <p>When prompted to “Save your login”, you should select “Don’t Save”.
 You should then see in the web browser display, a “Success!” message, and in your “srun” session, you should see the message “Got code”, and then a selection of OneDrive site options. You should select option “1” for “onedrive”.</p>
-<p><img alt="" src="../images/Screen-Shot-2021-03-24-at-10.31.42-AM.png" /></p>
+<p><img alt="rclone successful configured screenshot" src="../images/Screen-Shot-2021-03-24-at-10.31.42-AM.png" /></p>
 <p>Next, you should see a message where you can select which drive to use. There should only be one drive, so select “0”.
 You will also get a confirmation message, and you should select “y”.</p>
-<p><img alt="" src="../images/Screen-Shot-2021-03-24-at-10.36.21-AM.png" /></p>
+<p><img alt="rclone drive selection screenshot" src="../images/Screen-Shot-2021-03-24-at-10.36.21-AM.png" /></p>
 <p>At this point a summary of the configuration will be displayed, and you should select “y” to accept the configuration. Finally, you can enter “q” to quit the config process, and you can also close the web browser.</p>
-<p><img alt="" src="../images/rclone5.png" /></p>
+<p><img alt="rclone summary configuration screenshot" src="../images/rclone5.png" /></p>
 <p>At this point your OneDrive connection has been configured, and you can start to access your OneDrive.</p>
 <h2 id="regular-operation">Regular Operation<a class="headerlink" href="#regular-operation" title="Anchor link to this section for reference">&para;</a></h2>
 <p>To access your OneDrive, you’ll use the “rclone” command with various options. The most often used commands are “rclone lsd” to list directories, “rclone ls” to recursively list files (this can take a long time if you have a lot of files in OneDrive and you are listing the top level directory), and “rclone copy” to copy data between the cluster and your OneDrive.</p>
@@ -6407,7 +6407,7 @@ To see the files in a particular directory, you would use “rclone ls” and su
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="April 30, 2025 16:00:37 UTC">April 30, 2025</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 20:43:44 UTC">December 11, 2026</span>
   </span>
 
     
