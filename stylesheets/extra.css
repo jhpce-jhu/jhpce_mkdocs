@@ -170,6 +170,41 @@ to something other than --md-footer-bg-color--dark, set it here */
 .md-typeset pre > code {
   font-size: 0.8rem; /* Default is ~0.85em */
 }
+
+/* Target bash/shell code blocks specifically */
+.language-bash .highlight,
+.language-sh .highlight,
+.language-shell .highlight,
+.language-console .highlight {
+  /* Background and base text */
+  --md-code-bg-color: #000000;
+  --md-code-fg-color: #ffffff; /* 21:1 contrast */
+
+  /* Comments (e.g., # This is a comment) */
+  --md-code-hl-comment-color: #a3a3a3; /* 8.3:1 contrast */
+
+  /* Keywords & Built-ins (e.g., if, then, echo, cd, sudo) */
+  --md-code-hl-keyword-color: #66b2ff; /* 9.3:1 contrast */
+  --md-code-hl-function-color: #66b2ff; /* 9.3:1 contrast */
+
+  /* Strings (e.g., "hello world", 'path/to/file') */
+  --md-code-hl-string-color: #66ff99; /* 15.6:1 contrast */
+
+  /* Variables & Parameters (e.g., $VAR, --flag) */
+  --md-code-hl-variable-color: #ffcc66; /* 13.5:1 contrast */
+  --md-code-hl-name-color: #ffffff; /* 21:1 contrast */
+
+  /* Numbers & Constants */
+  --md-code-hl-number-color: #ff99cc; /* 10.6:1 contrast */
+
+  /* Operators & Punctuation (e.g., |, &&, >, =) */
+  --md-code-hl-operator-color: #ffd633; /* 14.3:1 contrast */
+  --md-code-hl-punctuation-color: #e0e0e0; /* 16.1:1 contrast */
+
+  /* Highlighted lines (if using hl_lines) */
+  --md-code-hl-color: rgba(255, 255, 255, 0.15);
+}
+
 [data-md-color-scheme="default"] {
   --md-default-bg-color: #ffffff;
   --md-default-fg-color: #000000;           /* Primary body text (~15.8:1 contrast) */
