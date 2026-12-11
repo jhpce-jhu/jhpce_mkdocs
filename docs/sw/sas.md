@@ -35,7 +35,7 @@ SAS jobs can be run in batch mode, which both avoids the slow networking and all
 
 ### Without Browser Support
 If you do not intend to do any *plotting* or use the *built-in help*, you can start sas with a simple "sas" command.
-```
+```console
 [test@jhpce03 ~]$ srun --partition sas --mem 20G --cpus-per-task=4 --x11 --pty bash
 srun: job 3178287 queued and waiting for resources
 srun: job 3178287 has been allocated resources
@@ -127,7 +127,7 @@ ENDSAS;
 ```
 
 2. Write a submit job script (e.g. sas-demo1.sh)
-```bash
+```console
 #!/bin/bash
 
 #SBATCH --partition=sas

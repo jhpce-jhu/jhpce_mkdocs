@@ -36,7 +36,7 @@ It is possible to pass variables into a SLURM job when you submit the job using 
 
 `sbatch --export=A=25,b='test' script.sh`
 
-```Shell title="Inside of script.sh"
+```console title="Inside of script.sh"
 #!/bin/bash
 echo ${A}
 echo ${b}

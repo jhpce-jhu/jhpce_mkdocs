@@ -118,7 +118,7 @@ here](https://www.gnu.org/software/sed/manual/html_node/Text-search-across-multi
 
 In the following sed examples, the original file is named `sample.sh` and contains:
  
-```bash
+```console
 #!/bin/bash
 # SBATCH --mem=40GB
 # SBATCH --partition=sas
@@ -218,7 +218,7 @@ files are named `sample.sh.bak2` and `sample.sh.bak3`
     
 The final `sample.sh` contains:
 
-```bash
+```console
 #!/bin/bash
 # SBATCH --mem=40GB
 # SBATCH --partition=c-sas

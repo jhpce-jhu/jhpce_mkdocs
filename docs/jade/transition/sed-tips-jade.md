@@ -35,7 +35,7 @@ here](https://www.gnu.org/software/sed/manual/html_node/Text-search-across-multi
     result to its standard output (stdout). (If no match is found, sed simply
     prints what was passed to it.)
 
-    ```bash
+    ```console
     % date
     Fri Dec 26 19:28:49 EST 2025
     
@@ -84,7 +84,7 @@ here](https://www.gnu.org/software/sed/manual/html_node/Text-search-across-multi
     your own toes, where the first program changes strings such that second or
     third programs then fail to do what you expect.
 
-    ```bash
+    ```console
     % date
     Fri Dec 26 19:28:49 EST 2025
 
@@ -95,14 +95,14 @@ here](https://www.gnu.org/software/sed/manual/html_node/Text-search-across-multi
     !!! example "Change multiple occurences per line, case-insensitive"
         Each program is executed once, so only the first occurence of a match in a
         line is replaced, unless you add a 'g' after the third delimiter character.
-        ```bash
+        ```console
         % echo "Bob susan franky-frank bobby" | sed -e 's/bob/paper/gi'
         paper susan franky-frank paperby
         ```
 <!-- ------------------------------------------------------------------------->
 ??? example "Chg a pattern inline in a file while making a backup with suffix '.bak'"
  
-    ```bash
+    ```console
     % sed -i.bak 's/LogDenied/LogApproved/' filename
     ```
     The result will be two files: `filename.bak` which contains the original
@@ -118,7 +118,7 @@ here](https://www.gnu.org/software/sed/manual/html_node/Text-search-across-multi
 
 In the following sed examples, the original file is named `sample.sh` and contains:
  
-```bash
+```console
 #!/bin/bash
 # SBATCH --mem=40GB
 # SBATCH --partition=sas
@@ -145,14 +145,14 @@ In JADE, each community's partitions' names begin with their community letter an
 ??? example "Replace `/cms01/data/55548/` with `/data/cms/c55548/cui/`"
 
     {==Those strings contain forward slashes, so we change our sed program delimiter character to “(“.==}
-    ```bash
+    ```console
     sed -i.bak 's(/cms01/data/55548/(/data/cms/c55548/cui/(g' sample.sh
     ``` 
     The original file is found as: `sample.sh.bak`
  
     The modified resulting file (named `sample.sh`) contains:
 
-    ```bash
+    ```console
     #!/bin/bash
     # SBATCH --mem=40GB
     # SBATCH --partition=sas
@@ -176,14 +176,14 @@ In JADE, each community's partitions' names begin with their community letter an
     then you always need to include their username, e.g. `~that-bob-guy`
 
     !!! example "Use the full path"
-	```bash
+	```console
         sed -i.bak2 's(/users/55548/c-jxu123-55548(/users/cms/c55548/c-jxu123-55548(g' sample.sh
 	```
 	The resulting `sample.sh` would contain <br>
          `/users/cms/c55548/c-jxu123-55548/bin/myscript ${i}.sas7bdat`
 
     !!! example "Use a tilde"
-	```bash
+	```console
         sed -i.bak2 's(/users/55548/c-jxu123-55548(~(g' sample.sh
 	```
 	The resulting `sample.sh` would contain <br>
@@ -191,7 +191,7 @@ In JADE, each community's partitions' names begin with their community letter an
 <!-- ------------------------------------------------------------------------->
 ??? example "Correct the partition name to be `c-sas`"
 
-    ```bash
+    ```console
     sed -i.bak3's(--partition=sas(--partition=c-sas(' sample.sh
     ``` 
     {==We always recommend your making backups of files you modify with sed, but
@@ -218,7 +218,7 @@ files are named `sample.sh.bak2` and `sample.sh.bak3`
     
 The final `sample.sh` contains:
 
-```bash
+```console
 #!/bin/bash
 # SBATCH --mem=40GB
 # SBATCH --partition=c-sas
@@ -249,7 +249,7 @@ you might change.
     ./myproj/sample15/mouse.sh
     ```
     Send the file names to `sed`:
-    ```bash
+    ```console
     % for i in `cat myinput.txt` ; do echo $i ; sed -i.orig 's/pat1/pat2/gi' ${i};done
     ```
 
@@ -258,7 +258,7 @@ then edit that list to include only the files you want to modify. Or simply
 verify for yourself that you're listing only the right type of files.
 
 ??? example "How to do that"
-    ```bash
+    ```console
     ls -1 */script* journey/*.scr > myinput.txt
     nano myinput.txt
     % for i in `cat myinput.txt` ; do echo $i ; sed -i.orig 's/pat1/pat2/gi' ${i};done
