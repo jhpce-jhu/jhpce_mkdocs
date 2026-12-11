@@ -332,6 +332,24 @@ to something other than --md-footer-bg-color--dark, set it here */
 
 /* End of the section for code section coloring */
 
+/* MM - 2026-12-10 - Added section to resolve "s it clear which page element has focus from the keyboard?" issue */
+
+*:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color, #005fcc) !important;
+  outline-offset: 2px !important;
+}
+
+/* Ensure MkDocs Material specific controls retain clear outlines */
+.md-header__button:focus-visible,
+.md-nav__link:focus-visible,
+.md-search__input:focus-visible,
+.md-tabs__link:focus-visible,
+.md-content a:focus-visible,
+.md-typeset summary:focus-visible {
+  outline: 2px solid currentColor !important;
+  outline-offset: 2px !important;
+  border-radius: 2px;
+}
 
 /* Below lines were an attemt to address the "Interactive element does not meet enhanced size"  Regardless of what was done, it still failed the SiteImprove metric */
 
@@ -349,7 +367,7 @@ summary,
 .md-clipboard,
 .headerlink {
   min-width: 44px;
-  min-height: 4px;
+  min-height: 24px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
