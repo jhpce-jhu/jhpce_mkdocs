@@ -2,8 +2,10 @@
    extra.css - Material for MkDocs customizations (JHPCE)
    Long-form notes and retired / commented-out rules: see extra.css.comments
    Tags like [A] below refer to sections in that file.
+   Numerous changes were made to this file & the site in 12/2026.
+   For explanations see https://github.com/jhpce-jhu/jhpce/issues/1180
+   JHPCE Web Site notes for ADA and JHU compliance
    ========================================================================== */
-
 
 /* ==========================================================================
    1. FONTS & BASE TYPOGRAPHY
