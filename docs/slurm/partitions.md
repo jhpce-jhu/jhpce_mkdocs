@@ -67,7 +67,7 @@ This tactic is useful for several cases:
 
 - If you're trying to get a small interactive job running on a node to quickly test something, you might include two or more of: **shared**, **interactive**, **interactive-larger** or **scavenge** partitions.
 
-- If you are elible to use a PI partition, you might include your PI partition and shared.
+- If you are eligible to use a PI partition, you might include your PI partition and shared.
 
 !!! Warning "Batch jobs become locked into one partition"
     ==All of the members of array jobs will be run into the first partition chosen for the first element.== This sad fact means you cannot trivially spread child jobs around for maximum throughput. You might consider breaking your array down into chunks and submit each to one or multiple partitions.

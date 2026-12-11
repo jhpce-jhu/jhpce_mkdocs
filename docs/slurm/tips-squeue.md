@@ -12,7 +12,7 @@ tags:
 
 [squeue](https://slurm.schedmd.com/archive/slurm-22.05.9/squeue.html) is the primary basic SLURM command used to display information about pending and running jobs. By default it shows a limited amount of information. We hope that this page will help you use the command effectively, by, for example, describing how to request more columns using the `-o` and `-O` formatting options. 
 
-SLURM jobs are always in one "state" or another. Each state has a full name and an abbreviation what you can use instead when using tools such as `squeue`. Here the relevent two states are `RUNNING` (abbreviation: `R`) and `PENDING` (abbreviation: `PD`) (upper case is not required, but we use it here for clarity).
+SLURM jobs are always in one "state" or another. Each state has a full name and an abbreviation what you can use instead when using tools such as `squeue`. Here the relevant two states are `RUNNING` (abbreviation: `R`) and `PENDING` (abbreviation: `PD`) (upper case is not required, but we use it here for clarity).
 
 A key piece of information about PENDING jobs is their `Reason`
 

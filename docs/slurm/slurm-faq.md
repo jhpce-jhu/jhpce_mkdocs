@@ -75,7 +75,7 @@ See [this document](monitoring.md) for information about monitoring pending, run
 
 ??? "Click to open"
     You can rank your jobs with the "nice" and "top" subcommands to `scontrol`.  See the `scontrol` [tips document](tips-scontrol.md).
-    You can also submit jobs with [dependency directives](https://slurm.schedmd.com/sbatch.html#OPT_dependency) and also create [heterogenous jobs](https://slurm.schedmd.com/heterogeneous_jobs.html) which spawn other jobs. See [our document](../slurm/crafting-jobs.md/#dependent-jobs) for information about dependent jobs.
+    You can also submit jobs with [dependency directives](https://slurm.schedmd.com/sbatch.html#OPT_dependency) and also create [heterogeneous jobs](https://slurm.schedmd.com/heterogeneous_jobs.html) which spawn other jobs. See [our document](../slurm/crafting-jobs.md/#dependent-jobs) for information about dependent jobs.
 
 ## "Unable to allocate resources"
 

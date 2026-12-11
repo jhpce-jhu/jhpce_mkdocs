@@ -122,7 +122,7 @@ Another nice straightforward description is in this [Ronin blog post](https://bl
 [USC explanation](https://www.carc.usc.edu/user-guides/hpc-systems/using-our-hpc-systems/slurm-templates) of job arrays.
 
 ### **Job Array Email Notifications**
- These are handled at the job level, not the individual task element level, _unless_ you provide an extra arguement. Please don't do that, unless you KNOW that your jobs are going to take a long time, so you don't create a mail "storm" of messages.[^1]
+ These are handled at the job level, not the individual task element level, _unless_ you provide an extra argument. Please don't do that, unless you KNOW that your jobs are going to take a long time, so you don't create a mail "storm" of messages.[^1]
  
 [^1]: Such storms can get our servers banned by mail administrators, leading to **no one** getting any job-related email.
 

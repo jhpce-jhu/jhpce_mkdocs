@@ -245,7 +245,7 @@ If you assigned a passphrase to your key (and you really should have), these ste
 ![mobaxterm10](images/Screen-Shot-2019-05-29-at-10.45.25-AM-1.png)
 
 1. Next on the "Configuration Window" go to the "SSH" tab, and at the bottom of the screen check the "Use internal SSH agent "MobAgent"
-2. Just below this checkbox, click the "+" sign on the right side of the "Load Following Keys" screen, and navigate to your private key file (whereever you saved it), and select it.
+2. Just below this checkbox, click the "+" sign on the right side of the "Load Following Keys" screen, and navigate to your private key file (wherever you saved it), and select it.
 3. Click the OK button. 
 
 ![mobaxterm11](images/Screen-Shot-2019-05-29-at-11.23.15-AM.png)

@@ -117,7 +117,7 @@ By default your job will create, in the same working directory where your job wa
 
 You can inspect this file during job execution. The `tail` command has a useful option `-f` which will print new lines as they appear.
 
-You can direct SLURM to seperate normal output from error messages by specifying   the directives `-o` or `--output` and `-e` or `--error`. These directives also allow you to specify the desired location of these file(s) elsewhere and change their names.
+You can direct SLURM to separate normal output from error messages by specifying   the directives `-o` or `--output` and `-e` or `--error`. These directives also allow you to specify the desired location of these file(s) elsewhere and change their names.
 
 For job arrays, the default file name is "slurm-%A_%a.out", "%A" is replaced by the job ID and "%a" with the array index. 
 

@@ -55,7 +55,7 @@ There are two basic "factors" required to log into a computer, whether your lapt
 ### One Time Passwords
 When you SSH into JHPCE, you will be prompted for a “Verification Code:” This is your cue to enter in a one-time password six digit code.
 
-Programs like `Google Authenticator` and `Micrsoft Authenticator` generate one-time password codes (OTP). {==These are only good for a single use, whether you successfully log in or not.==} Typically they are used to generate a _stream_ of time-based OTPs, or TOTPs. These are only good for one minute, adding another layer of difficulty for someone trying to impersonate you.
+Programs like `Google Authenticator` and `Microsoft Authenticator` generate one-time password codes (OTP). {==These are only good for a single use, whether you successfully log in or not.==} Typically they are used to generate a _stream_ of time-based OTPs, or TOTPs. These are only good for one minute, adding another layer of difficulty for someone trying to impersonate you.
 
 These programs are usually used on smartphones, but there are programs available to create them on laptops and desktops. The key with using ANY OTP program is to get it from a trusted source. We will default to mentioning the `Google Authenticator`.
 

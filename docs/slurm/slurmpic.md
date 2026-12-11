@@ -60,7 +60,7 @@ Example of `slurmpic --gpu` on the JHPCE/JASPER cluster:
 - Specific partitions can be displayed using: `slurmpic -p <partition_name>`
 - All of the nodes in all of the GPU partitions can be displayed with `slurmpic -g`.
 - Individual GPU-containing partitions can be shown with `slurmpic -g -p <partition_name>`
-- You will not see hidden or restricted partitions you cannot submit to, unless you specify `-a`. Partitions can be hidden from view because of their configuration in two ways: They can be defined as hidden (which we haven't done so far). Partitions can also be configured with an "AllowedGroups" parameter. That restricts usage to members of the specified UNIX user group members. It also hides the partition's nodes in the default output of SLURM commands. The `sinfo -a` option is documented to toggle the visability.
+- You will not see hidden or restricted partitions you cannot submit to, unless you specify `-a`. Partitions can be hidden from view because of their configuration in two ways: They can be defined as hidden (which we haven't done so far). Partitions can also be configured with an "AllowedGroups" parameter. That restricts usage to members of the specified UNIX user group members. It also hides the partition's nodes in the default output of SLURM commands. The `sinfo -a` option is documented to toggle the visibility.
 
 ## About the displayed summary statistics:
 
@@ -115,7 +115,7 @@ We have not, to date, colorized this field. Perhaps we should be calling out loa
 Green, yellow or red depending on the amount of currently unused RAM available for new jobs.
 
 ### GAP
-Various colors which attempt to indicate the scale of over-allocation of RAM by users. This was implemented to provide some informatiom about the scale of over-allocation, so systems administrators could choose courses of action. Such as creating scripts which emailed users who used "much too much" RAM recently. These values are very approximate. For example, FREEMEM is what SLURM thinks is usable, not what the OS does. SYSFREEMEM depends on how much RAM is being used by the OS for caching data such as recently-used files.
+Various colors which attempt to indicate the scale of over-allocation of RAM by users. This was implemented to provide some information about the scale of over-allocation, so systems administrators could choose courses of action. Such as creating scripts which emailed users who used "much too much" RAM recently. These values are very approximate. For example, FREEMEM is what SLURM thinks is usable, not what the OS does. SYSFREEMEM depends on how much RAM is being used by the OS for caching data such as recently-used files.
 
 ### Not colorized
 We have not, to date, colorized these fields:
