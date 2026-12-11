@@ -523,7 +523,7 @@
   <span class="md-ellipsis">
     
   
-    Acceptible Use Policy
+    Acceptable Use Policy
   
 
     
@@ -6489,7 +6489,7 @@
 This document started as a copy of that for the sacct command because formatting output options are similar, etc. It will be pruned and modified when we have time.</p>
 </div>
 <p><a href="https://slurm.schedmd.com/archive/slurm-22.05.9/squeue.html">squeue</a> is the primary basic SLURM command used to display information about pending and running jobs. By default it shows a limited amount of information. We hope that this page will help you use the command effectively, by, for example, describing how to request more columns using the <code>-o</code> and <code>-O</code> formatting options. </p>
-<p>SLURM jobs are always in one "state" or another. Each state has a full name and an abbrieviation what you can use instead when using tools such as <code>squeue</code>. Here the relevent two states are <code>RUNNING</code> (abbrieviation: <code>R</code>) and <code>PENDING</code> (abbrieviation: <code>PD</code>) (upper case is not required, but we use it here for clarity).</p>
+<p>SLURM jobs are always in one "state" or another. Each state has a full name and an abbreviation what you can use instead when using tools such as <code>squeue</code>. Here the relevent two states are <code>RUNNING</code> (abbreviation: <code>R</code>) and <code>PENDING</code> (abbreviation: <code>PD</code>) (upper case is not required, but we use it here for clarity).</p>
 <p>A key piece of information about PENDING jobs is their <code>Reason</code></p>
 <div class="admonition example">
 <p class="admonition-title">Simple examples</p>
@@ -6515,7 +6515,7 @@ mysq() { (squeue -O JobArrayID:10" ",username:8" ",partition:7" ",name:10" ",sta
 ```</p>
 </div>
 <h2 id="editing-left-off-here-below-is-sacct-specific-material">[EDITING LEFT OFF HERE -- BELOW IS SACCT-SPECIFIC MATERIAL]<a class="headerlink" href="#editing-left-off-here-below-is-sacct-specific-material" title="Anchor link to this section for reference">&para;</a></h2>
-<p>Examples below use angle brackets <span class="keys"><kbd class="key-less">&lt;</kbd></span> <span class="keys"><kbd class="key-greater">&gt;</kbd></span>  to indicate where you are supposed to replace argumements with your values.</p>
+<p>Examples below use angle brackets <span class="keys"><kbd class="key-less">&lt;</kbd></span> <span class="keys"><kbd class="key-greater">&gt;</kbd></span>  to indicate where you are supposed to replace arguments with your values.</p>
 <h2 id="sacct-basics">sacct basics<a class="headerlink" href="#sacct-basics" title="Anchor link to this section for reference">&para;</a></h2>
 <ol>
 <li>By default only your own jobs are displayed. Use the <code>--allusers</code> or <code>-a</code> flag if necessary.</li>
@@ -6535,7 +6535,7 @@ mysq() { (squeue -O JobArrayID:10" ",username:8" ",partition:7" ",name:10" ",sta
 <li><code>-n</code>  noheader</li>
 <li><code>-p</code>  <partition>  only those in that partition</li>
 <li><code>-P</code>  parsable2  does not put a | at end of line</li>
-<li><code>--delimeter</code> <char> - use that char instead of | for <code>-p</code> or <code>-P</code></li>
+<li><code>--delimiter</code> <char> - use that char instead of | for <code>-p</code> or <code>-P</code></li>
 <li><code>--units=[KMGTP]</code> - display in this unit</li>
 <li><code>-k</code> <em>minimum time</em> - looking for jobs with time limits in a range</li>
 <li><code>-K</code> <em>maximum time</em> - looking for jobs with time limits in a range</li>
@@ -6560,7 +6560,7 @@ mysq() { (squeue -O JobArrayID:10" ",username:8" ",partition:7" ",name:10" ",sta
 <h4 id="formatting-datestimes">Formatting Dates/Times<a class="headerlink" href="#formatting-datestimes" title="Anchor link to this section for reference">&para;</a></h4>
 <p>You can use most variables defined by the STRFTIME(3) system call. <a href="https://strftime.org">This web page</a> is a starting point, but what SLURM has chosen to implement may not match.</p>
 <ul>
-<li>%a - abbrieviated name of day of the week</li>
+<li>%a - abbreviated name of day of the week</li>
 <li>%m - month as decimal, 01 to 12</li>
 <li>%d - day of month as decimal</li>
 <li>%H - hour as decimal in 24-hour notation</li>
@@ -6616,7 +6616,7 @@ The start and end field widths show below are suitable for the time format shown
 <li>MaxDiskRead - Number bytes read by all tasks in job</li>
 <li>MaxDiskWrite - Number bytes written by all tasks in job</li>
 </ul>
-<p>Virtual Memory Size (VMSize) is the total memory size of a job. It includes both memory actually in RAM (the RSS) and parts of executabilities which were not needed to be read in off of disk into RAM. Because, for example, routines in dynamically linked libraries were never called, so those libraries were not loaded. </p>
+<p>Virtual Memory Size (VMSize) is the total memory size of a job. It includes both memory actually in RAM (the RSS) and parts of executables which were not needed to be read in off of disk into RAM. Because, for example, routines in dynamically linked libraries were never called, so those libraries were not loaded. </p>
 <p>RSS - resident set size (RSS) is the portion of memory (measured in megabytes) occupied by a job that is held in main memory (RAM). The rest of the memory required by the job exists in the swap space or file system, either because some parts of the occupied memory were paged out, or because some parts of the executable were never loaded.</p>
 
 
@@ -6638,7 +6638,7 @@ The start and end field widths show below are suitable for the time format shown
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 23, 2026 06:00:49 UTC">September 23, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 14:32:06 UTC">December 11, 2026</span>
   </span>
 
     

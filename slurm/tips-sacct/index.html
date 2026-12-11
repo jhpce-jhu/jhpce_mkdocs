@@ -523,7 +523,7 @@
   <span class="md-ellipsis">
     
   
-    Acceptible Use Policy
+    Acceptable Use Policy
   
 
     
@@ -6595,7 +6595,7 @@
 </span></code></pre></div>
 </div>
 <p>More examples can be found throughout this document, as well as <a href="#examples">at the end</a>.</p>
-<p>Examples below use angle brackets <span class="keys"><kbd class="key-less">&lt;</kbd></span> <span class="keys"><kbd class="key-greater">&gt;</kbd></span>  to indicate where you are supposed to replace argumements with your values.</p>
+<p>Examples below use angle brackets <span class="keys"><kbd class="key-less">&lt;</kbd></span> <span class="keys"><kbd class="key-greater">&gt;</kbd></span>  to indicate where you are supposed to replace arguments with your values.</p>
 <h2 id="sacct-basics"><strong>sacct basics</strong><a class="headerlink" href="#sacct-basics" title="Anchor link to this section for reference">&para;</a></h2>
 <ol>
 <li>By default only your own jobs are displayed. Use the <code>--allusers</code> or <code>-a</code> flag if necessary.</li>
@@ -6623,7 +6623,7 @@ That database needs to be modified constantly as jobs start and complete, so we 
 <li><code>-n</code>  noheader</li>
 <li><code>-p</code>  parsable  puts a | between fields and at end of line</li>
 <li><code>-P</code>  parsable2  does not put a | at end of line</li>
-<li><code>--delimeter</code> <char> - use that char instead of | for <code>-p</code> or <code>-P</code></li>
+<li><code>--delimiter</code> <char> - use that char instead of | for <code>-p</code> or <code>-P</code></li>
 <li><code>--units=[KMGTP]</code> - display in this unit</li>
 <li><code>-k</code> <em>minimum time</em> - looking for jobs with time limits in a range</li>
 <li><code>-K</code> <em>maximum time</em> - looking for jobs with time limits in a range</li>
@@ -6877,7 +6877,7 @@ User                UserCPU             WCKey               WCKeyID
 </div>
 </div>
 <h3 id="about-memory-fields"><strong>About Memory Fields</strong><a class="headerlink" href="#about-memory-fields" title="Anchor link to this section for reference">&para;</a></h3>
-<p><strong>Virtual Memory Size (VMSize)</strong> is the total memory size of a job. It includes both memory actually in RAM (the RSS) and parts of executabilities which were not needed to be read in off of disk into RAM. Because, for example, routines in dynamically linked libraries were never called, so those libraries were not loaded. </p>
+<p><strong>Virtual Memory Size (VMSize)</strong> is the total memory size of a job. It includes both memory actually in RAM (the RSS) and parts of executables which were not needed to be read in off of disk into RAM. Because, for example, routines in dynamically linked libraries were never called, so those libraries were not loaded. </p>
 <p><strong>Resident set size (RSS)</strong> is the portion of memory (measured in megabytes) occupied by a job that is held in main memory (RAM). The rest of the memory required by the job exists in the swap space or file system, either because some parts of the occupied memory were paged out, or because some parts of the executable were never loaded.</p>
 <h2 id="formatting-fields"><strong>Formatting fields</strong><a class="headerlink" href="#formatting-fields" title="Anchor link to this section for reference">&para;</a></h2>
 <p>By default fields are 20 characters wide. That is often insufficient.</p>
@@ -6894,7 +6894,7 @@ User                UserCPU             WCKey               WCKeyID
 <h4 id="formatting-datestimes"><strong>Formatting Dates/Times</strong><a class="headerlink" href="#formatting-datestimes" title="Anchor link to this section for reference">&para;</a></h4>
 <p>You can use most variables defined by the STRFTIME(3) system call. <a href="https://strftime.org">This web page</a> is a starting point, but what SLURM has chosen to implement may not match.</p>
 <ul>
-<li>%a - abbrieviated name of day of the week</li>
+<li>%a - abbreviated name of day of the week</li>
 <li>%m - month as decimal, 01 to 12</li>
 <li>%d - day of month as decimal</li>
 <li>%H - hour as decimal in 24-hour notation</li>
@@ -7069,7 +7069,7 @@ The start and end field widths show below are suitable for the time format shown
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 21, 2026 03:10:39 UTC">October 21, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 14:32:06 UTC">December 11, 2026</span>
   </span>
 
     

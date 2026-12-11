@@ -523,7 +523,7 @@
   <span class="md-ellipsis">
     
   
-    Acceptible Use Policy
+    Acceptable Use Policy
   
 
     
@@ -6153,12 +6153,12 @@ conventions about aspects of the cluster, such as the path to expect for this
 or that purpose.</p>
 <p><strong><em>&lt;dua&gt;</em></strong> = for example, 17293 or 15209<br>
 <strong><em>&lt;cdua&gt;</em></strong> = for example, d17293 or d41021<br>
-<strong><em>&lt;comm&gt;</em></strong> = for example, dbgap or cms<br>
+<strong><em>&lt;comm&gt;</em></strong> = for example, dbGap or cms<br>
 <strong><em>&lt;comm_letter&gt;</em></strong> = for example, d or c<br>
 <strong><em>&lt;username&gt;</em></strong> = for example, d-jli89-10201<br>
 <br>
 E.g. <code>/users/&lt;comm&gt;/&lt;cdua&gt;/&lt;username&gt;/</code><br>
-     <code>/users/dbgap/d17293/d-wshi13-17293/</code></p>
+     <code>/users/dbGap/d17293/d-wshi13-17293/</code></p>
 </details>
 <!-- ------------------------------------------------------------------------->
 <details class="tip">
@@ -6167,12 +6167,12 @@ E.g. <code>/users/&lt;comm&gt;/&lt;cdua&gt;/&lt;username&gt;/</code><br>
 <p>There are three communities (so far) in JADE. Each one has a unique name
 and a single character equivalent. You will see both appear in cluster
 configuration, such as the first letter of a username (<code>c-jhedid-dua</code>),
-in paths to files (<code>/data/dbgap/</code>) and in names of SLURM partitions
+in paths to files (<code>/data/dbGap/</code>) and in names of SLURM partitions
 (<code>d-shared</code>).</p>
 <div class="language-Shell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Character<span class="w">       </span>Name
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>----------<span class="w">      </span>----------<span class="w"> </span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>c<span class="w">               </span>cms
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>d<span class="w">               </span>dbgap
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>d<span class="w">               </span>dbGap
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>s<span class="w">               </span>sysadmin
 </span></code></pre></div>
 </details>
@@ -6220,7 +6220,7 @@ codes to use during login.</p>
 <p>JHPCE: /users/<username><br>
        E.g. /users/tunison</p>
 <p>JADE:  /users/<comm>/<cdua>/<username><br>
-       E.g. /users/dbgap/d17293/d-steward1-17293</p>
+       E.g. /users/dbGap/d17293/d-steward1-17293</p>
 <p>Consider replacing any explicit paths to your home directory in files such
 as SLURM batch job scripts with the tilde (<span class="keys"><kbd class="key-tilde">~</kbd></span>) symbol.</p>
 </details>
@@ -6234,7 +6234,7 @@ having to meet the NIST standard 800-171.</mark></p>
 <p>Files downloaded from dbGaP are considered Controlled
 Unclassified Information (CUI). In JADE those files will live in 
 consistently-named places which follow the convention of:<br>
-<code>/data/dbgap/d&lt;dua&gt;/cui/</code>
+<code>/data/dbGap/d&lt;dua&gt;/cui/</code>
 The file system is meant to be mostly static, with files users generate
 being kept elsewhere. Files and directories in that location will be 
 writable by a "data steward" account, used by one or two group members
@@ -6310,7 +6310,7 @@ will need to modify them so they work on JADE.</mark></p>
 partitions.</p>
 <p>In JADE, each community now has its own default partition. The DBGAP default is
 named "<strong>d-shared</strong>". (There currently are no PI-owned dbGaP partitions.)</p>
-<p><mark class="critic">When creating dbgap home directories, we have added to your home directory
+<p><mark class="critic">When creating dbGap home directories, we have added to your home directory
 the file <code>~/.slurm/defaults</code>. It contains a line specifying "d-shared" as
 the default partition. That allows you to continue not having to specify a
 specific partition.</mark></p>
@@ -6336,7 +6336,7 @@ and one or more 'secondary' groups (e.g. <code>j-d17293</code>).</p>
 <details class="info">
 <summary>Mailing lists</summary>
 <p><mark class="critic">We have defined mailing list to reach all DBGAP users in the cluster.</mark></p>
-<p>JADE: jade-dbgap-users@lists.jh.edu</p>
+<p>JADE: jade-dbGap-users@lists.jh.edu</p>
 <p>This is a moderated list. DBGAP users are also members of the
 jhpceuser@lists.jh.edu mailing list.</p>
 </details>
@@ -6375,7 +6375,7 @@ help others. Thanks.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 10, 2026 05:41:16 UTC">January 10, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 14:32:06 UTC">December 11, 2026</span>
   </span>
 
     

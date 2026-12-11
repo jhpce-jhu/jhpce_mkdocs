@@ -523,7 +523,7 @@
   <span class="md-ellipsis">
     
   
-    Acceptible Use Policy
+    Acceptable Use Policy
   
 
     
@@ -7435,18 +7435,18 @@ tab characters though!!!)</p>
 </div>
 </div>
 <h2 id="frontmatter">Frontmatter<a class="headerlink" href="#frontmatter" title="Anchor link to this section for reference">&para;</a></h2>
-<p>The beginning of a document can contain a special section called <code>frontmatter</code>. This is important tool to know exists, as the directives placed here can impact how the page is rendered
+<p>The beginning of a document can contain a special section called <code>Frontmatter</code>. This is important tool to know exists, as the directives placed here can impact how the page is rendered
 and how the page is dealt with inside the website (you can exclude pages from search results and other such exceptions or page-specific modifications).</p>
 <p><a href="https://squidfunk.github.io/mkdocs-material/reference/">This documentation</a> is not a
-complete list of frontmatter directives, but it is a start.</p>
+complete list of Frontmatter directives, but it is a start.</p>
 <p>You can define the <em>page's title</em> here (otherwise it will be guessed at by considering the first words of a file, such as the first header section (by header I mean denoted with a pound sign).</p>
-<p><em><a href="./#page-tags">Page tags</a> are a primary use of frontmatter I think we will use.</em> 
+<p><em><a href="./#page-tags">Page tags</a> are a primary use of Frontmatter I think we will use.</em> 
 Tags are a list of keywords which can be used to find pages during searches,
 e.g. "in-progress" or "needs-correcting".</p>
 <p>An example of changing the appearance of the page is to <em>control how many levels 
 of a page's sections are included in a Table of Contents</em>. Or
 to not display the page in the websites Table of Contents.</p>
-<p>An example of changing the page's handling in the website is a frontmatter directive which causes an icon to be displayed next to the page's name in the website's navigation sidebar. </p>
+<p>An example of changing the page's handling in the website is a Frontmatter directive which causes an icon to be displayed next to the page's name in the website's navigation sidebar. </p>
 <p>Frontmatter consists of a pair of three dashed lines, with directives between
 them. Example:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>---
@@ -7460,13 +7460,13 @@ them. Example:</p>
 </span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>---
 </span></code></pre></div>
 <h2 id="page-tags">Page Tags<a class="headerlink" href="#page-tags" title="Anchor link to this section for reference">&para;</a></h2>
-<p>An example of <a href="./#frontmatter">frontmatter</a> is the code to <a href="https://squidfunk.github.io/mkdocs-material/setup/setting-up-tags/">add tags</a> to documents. a page which made a list of tags and the pages which used them using a particular string. (On 20251220 I cannot remember if it worked or not. I thought that it did work. But we no longer see the tags on pages, so perhaps whatever change Makr made to hide the tags also prevents the tag-generation code fail.) See comments in <code>mkdocs.yml</code>'s navigation section for notes.</p>
+<p>An example of <a href="./#Frontmatter">Frontmatter</a> is the code to <a href="https://squidfunk.github.io/mkdocs-material/setup/setting-up-tags/">add tags</a> to documents. a page which made a list of tags and the pages which used them using a particular string. (On 20251220 I cannot remember if it worked or not. I thought that it did work. But we no longer see the tags on pages, so perhaps whatever change Makr made to hide the tags also prevents the tag-generation code fail.) See comments in <code>mkdocs.yml</code>'s navigation section for notes.</p>
 <p>A lot of optional tag-related settings/capabilities seem to be reserved for paying sponsers as of 20240201. See this <a href="https://squidfunk.github.io/mkdocs-material/insiders/">page</a>. Can users search for documents by tags in the search field?</p>
 <p>Some tags I envision using at the outset are shown below, so we can try to use them to figure out which pages need attention and possibly who volunteered or was assigned to finish it.</p>
 <p>The tag "needs-improvement-later" could be added to a page which has "done" to indicate that what we have is able to be published but needs more work.</p>
 <p>The tag "contains-refs-to-old-site" came to me because some pages, such as the R page, contain screenshots which contain the URL of the old web site.</p>
 <p>The tag "last-revised-YYYYMMDD" could be used on a page which also has "done" or "needs-improvement-later" so you can tell that information by looking at the tags page. As opposed to having to go look at the repository. The <a href="../wishlist/">wishlist</a> document mentions adding a plugin or extension which allows the last-revised date to be automatically generated and listed at the bottom of each page.</p>
-<p>Place lines like this at the very top of the document, before the document title, to add the tags mentioned. Tags are strings but I am hoping to avoid spaces or underscores. (Underscores suck b/c they require the shift key. And you can't always see them depenind on how text renders.)</p>
+<p>Place lines like this at the very top of the document, before the document title, to add the tags mentioned. Tags are strings but I am hoping to avoid spaces or underscores. (Underscores suck b/c they require the shift key. And you can't always see them depending on how text renders.)</p>
 <p>Code blocks can be numbered or not by default (given settings in mkdocs.yml). THEY ARE NOW OFF BY DEFAULT. See <a href="./#code-block-line-numbers-highlighting">this section</a> for instructions on <mark class="critic">adding titles</mark> to code blocks and <mark class="critic">enabling or disabling line numbering</mark>.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>---
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>tags:
@@ -7487,7 +7487,7 @@ them. Example:</p>
 <p>Clarification: The site navigation bar on the left side is not dynamically generated -- one must edit <code>mkdocs.yml</code> to change that. Settings in that file control how deep TOCs go (<code>toc_depth</code>, currently <code>5</code>) and also, importantly, set <code>permalink: true</code>. This adds an anchor link to each section of a doc. </p>
 <p>This might be the <a href="https://squidfunk.github.io/mkdocs-material/setup/extensions/python-markdown/#table-of-contents">core TOC document.</a></p>
 <p>Each page that defines more than one section (using pound signs) will automatically have a TOC displayed in the right sidebar.</p>
-<p>Optional directives can be made in the <a href="./#frontmatter">frontmatter</a> section to control how toc's are handled, such as hiding them altogether or specifying a document-specific depth level.)</p>
+<p>Optional directives can be made in the <a href="./#Frontmatter">Frontmatter</a> section to control how toc's are handled, such as hiding them altogether or specifying a document-specific depth level.)</p>
 <p>You can also add an automatically-generated Table of Contents to a page by inserting
 at any point "[TOC]".</p>
 <h2 id="anchor-links-within-our-site-or-to-a-specific-page-section">Anchor links (within our site or to a specific page section)<a class="headerlink" href="#anchor-links-within-our-site-or-to-a-specific-page-section" title="Anchor link to this section for reference">&para;</a></h2>
@@ -7495,7 +7495,7 @@ at any point "[TOC]".</p>
 <p>Anchor link addresses are generated automatically for each section because of a setting in <code>mkdocs.yml</code>.</p>
 <h2 id="open-urls-in-new-tabs">Open URLs in new tabs<a class="headerlink" href="#open-urls-in-new-tabs" title="Anchor link to this section for reference">&para;</a></h2>
 <p>(Adi has configured the server to always open URLs in new tabs.)</p>
-<p>JRT thinks there might be plugins which make this easier than what you have to do othwerwise, which is to use <abbr title="Hyper Text Markup Language">HTML</abbr> instead of the Markdown notation. In normal <abbr title="Hyper Text Markup Language">HTML</abbr> you add a space and a string to the end of the URL: <code>target="_blank"</code></p>
+<p>JRT thinks there might be plugins which make this easier than what you have to do otherwise, which is to use <abbr title="Hyper Text Markup Language">HTML</abbr> instead of the Markdown notation. In normal <abbr title="Hyper Text Markup Language">HTML</abbr> you add a space and a string to the end of the URL: <code>target="_blank"</code></p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>&lt;a href="https://squidfunk.github.io/mkdocs-material/reference/admonitions/" target="_blank"&gt;About admonitions&lt;/a&gt;
 </span></code></pre></div>
 <h2 id="working-with-image-files">Working with image files<a class="headerlink" href="#working-with-image-files" title="Anchor link to this section for reference">&para;</a></h2>
@@ -7564,7 +7564,7 @@ Hmmm, if Jeffrey tries to use that syntax then the rest of the text in this docu
 <p><code>[^1]: Wording of footnote</code></p>
 <p>Numbering: It seems to be the case that you can use whatever number you want in your Markdown and Materials for MkDocs will generate the correct numbering in the resulting <abbr title="Hyper Text Markup Language">HTML</abbr> files. In other words, you could give each footnote the number "1" Perhaps this depends on the ordering of the use of a footnote and its definition. (The only algorithm available to the processing is going to be to associate the first use with the first definition, the second use with the second definition, ...)</p>
 <h2 id="glossary">Glossary<a class="headerlink" href="#glossary" title="Anchor link to this section for reference">&para;</a></h2>
-<p>There's a way to create a document which is automatically updated when people define abbrieviations. See the wishlist document for details. Currently we have a manually written glossary, because that was quicker, and allows for the explanation to be longer than many page authors would probably provide in their individual pages.</p>
+<p>There's a way to create a document which is automatically updated when people define abbreviation. See the wishlist document for details. Currently we have a manually written glossary, because that was quicker, and allows for the explanation to be longer than many page authors would probably provide in their individual pages.</p>
 <h2 id="definition-list-indenting-blocks-of-text-for-a-topic">Definition List (Indenting blocks of text for a topic)<a class="headerlink" href="#definition-list-indenting-blocks-of-text-for-a-topic" title="Anchor link to this section for reference">&para;</a></h2>
 <p>You can create an indented block of text using a colon followed by FOUR space characters.</p>
 <p>Example code and result:
@@ -7734,7 +7734,7 @@ If you provide a valid keyword <em>immediately</em> after the backticks (no spac
     The language keywords are not the same as in github -- there is overlap but also differences. See this list for the  <a href="https://pygments.org/docs/lexers/">language keywords</a> for the Pygments
 Python syntax highlighter used by Material for MkDocs.</p>
 <p>Text written before learning about the above:</p>
-<p>Like in Github you can specify a <a href="https://github.com/github-linguist/linguist/blob/master/lib/linguist/languages.yml">programming language keyword</a> immediately following the leading three backticks to cause the text to be formatted in that language's notation. </p>
+<p>Like in github you can specify a <a href="https://github.com/github-linguist/linguist/blob/master/lib/linguist/languages.yml">programming language keyword</a> immediately following the leading three backticks to cause the text to be formatted in that language's notation. </p>
 <p>There is a directory <a href="https://github.com/github-linguist/linguist/tree/master/samples">full of examples</a> you can simply click on.</p>
 <p>Useful keywords include Awk, checksums, DNS Zone, Jupyter Notebook, Python, R, Regular Expression, Rich Text Format, SAS, Shell, sed, SSH Config/filenames, stata, YAML</p>
 <p>A python example</p>
@@ -7926,7 +7926,7 @@ The fix was to edit <code>..../Library/Python/3.9/lib/python/site-packages/mkdoc
 </span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>  unrecognized_links: warn
 </span></code></pre></div></p>
 <p>The <code>mkdocs serve</code> program will spew out a number of warnings and error messages as you change files. Most of them are important but a few of them are going to recur and are harmless. For example warnings about files in the docs/ tree which are not mentioned in the nav bar. Such files are only going to grow in number. Perhaps there is a way to exclude known cases?</p>
-<div class="language-Shell highlight"><span class="filename">This error means you have an error in frontmatter YML code somewhere</span><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>TypeError:<span class="w"> </span><span class="s1">'&lt;'</span><span class="w"> </span>not<span class="w"> </span>supported<span class="w"> </span>between<span class="w"> </span>instances<span class="w"> </span>of<span class="w"> </span><span class="s1">'NoneType'</span><span class="w"> </span>and<span class="w"> </span><span class="s1">'str'</span>
+<div class="language-Shell highlight"><span class="filename">This error means you have an error in Frontmatter YML code somewhere</span><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>TypeError:<span class="w"> </span><span class="s1">'&lt;'</span><span class="w"> </span>not<span class="w"> </span>supported<span class="w"> </span>between<span class="w"> </span>instances<span class="w"> </span>of<span class="w"> </span><span class="s1">'NoneType'</span><span class="w"> </span>and<span class="w"> </span><span class="s1">'str'</span>
 </span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>ERROR<span class="w">   </span>-<span class="w">  </span><span class="o">[</span><span class="m">14</span>:46:28<span class="o">]</span><span class="w"> </span>An<span class="w"> </span>error<span class="w"> </span>happened<span class="w"> </span>during<span class="w"> </span>the<span class="w"> </span>rebuild.<span class="w"> </span>The<span class="w"> </span>server<span class="w"> </span>will<span class="w"> </span>appear
 </span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">           </span>stuck<span class="w"> </span><span class="k">until</span><span class="w"> </span>build<span class="w"> </span>errors<span class="w"> </span>are<span class="w"> </span>resolved.
 </span></code></pre></div>
@@ -7940,14 +7940,14 @@ The fix was to edit <code>..../Library/Python/3.9/lib/python/site-packages/mkdoc
 <p>One flaw in this program is that sometimes the source code pane is blank when you open existing documents. The solution is to quit the program and launch it again. The fast workaround is to grow and shrink the document width and the dividing line between the source and rendered document panes.</p>
 <p>You can install it by download via the web or with Homebrew with <code>brew install --cask macdown</code> Stats on <a href="https://formulae.brew.sh/cask/macdown">its page </a>indicate some popularity.</p>
 <h2 id="page-status-icons">Page Status Icons<a class="headerlink" href="#page-status-icons" title="Anchor link to this section for reference">&para;</a></h2>
-<p>These icons show up in the nav bar. You can add icons to pages in two ways by modifying the <a href="./#frontmatter">frontmatter</a> of a page. These can be nice to signal users that some page is important, or that it was under heavy construction.</p>
+<p>These icons show up in the nav bar. You can add icons to pages in two ways by modifying the <a href="./#Frontmatter">Frontmatter</a> of a page. These can be nice to signal users that some page is important, or that it was under heavy construction.</p>
 <p>Basic documentation for this: <a href="https://github.com/squidfunk/mkdocs-material/blob/master/docs/reference/index.md">https://github.com/squidfunk/mkdocs-material/blob/master/docs/reference/index.md</a></p>
 <h3 id="page-icons">Page Icons<a class="headerlink" href="#page-icons" title="Anchor link to this section for reference">&para;</a></h3>
-<p>One is by defining an "icon"in the <a href="./#frontmatter">frontmatter</a> for each document.</p>
+<p>One is by defining an "icon"in the <a href="./#Frontmatter">Frontmatter</a> for each document.</p>
 <p>This appears to the left of the page title in the nav bar. I'd rather it be on the right!!!</p>
 <p>There are MANY interesting icons you can use.</p>
 <h3 id="page-status">Page Status<a class="headerlink" href="#page-status" title="Anchor link to this section for reference">&para;</a></h3>
-<p>One is by defining a "status" in the frontmatter for each document.
+<p>One is by defining a "status" in the Frontmatter for each document.
 But the only three icons available are LAME LAME LAME in both resolution and appeal</p>
 <p>You can define a new icon to go with a status, but how to do that in the css file (<code>docs/stylesheets/extra.css</code>) isn't clear to me.</p>
 <p><a href="https://squidfunk.github.io/mkdocs-material/customization/#additional-css">See also https://squidfunk.github.io/mkdocs-material/customization/#additional-css</a></p>
@@ -7979,7 +7979,7 @@ But the only three icons available are LAME LAME LAME in both resolution and app
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 01:36:04 UTC">December 11, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 14:32:06 UTC">December 11, 2026</span>
   </span>
 
     
