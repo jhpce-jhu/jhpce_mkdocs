@@ -87,7 +87,7 @@ in a subdirectory of the primary directory, e.g. `~/.config/chromium/Default/`
 The UNIX environment at many organizations contain multiple networked computers 
 which share a single user home directory. (That directory is stored on a storage
 server and shared to select other machines.) Therefore, the authors of
-Chromium had to accomodate the possibility that the same home directory would
+Chromium had to accommodate the possibility that the same home directory would
 be asked to support Chromium use on multiple computers. They chose to support
 use by a single profile on a single computer at a time. 
 
