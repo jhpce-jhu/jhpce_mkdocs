@@ -1,6 +1,6 @@
 ## Using Matlab interactively
 
-```
+```console
 [test@login31 ~]$ srun --mem 10G --x11 --pty bash
 srun: job 3109996 queued and waiting for resources
 srun: job 3109996 has been allocated resources
@@ -16,13 +16,13 @@ Currently Loaded Modules:
 ## Running Matlab program in batch mode
 
 1. Write your matlab source in a file with .m extension (e.g. matlab_example.m)
-```
+```bash
 x = [1 2 3 4];
 fprintf('Example number = %i\n', x)
 ```
 
 2. Write a submit job script (e.g. matlab_example.sh)
-```
+```console
 #!/bin/bash
 
 #SBATCH --mem=2G
@@ -36,20 +36,20 @@ matlab -nojvm -nodisplay -r "matlab_example;quit;"
 ```
 
 3. Submit your matlab job
-```
+```console
 [test@login31 ~]$ sbatch matlab_example.sh 
 Submitted batch job 3110505
 ```
 
 4. Monitor the job status
-```
+```console
 [test@login31 ~]$ squeue --me
              JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
            3110505    shared matlab_e    test  R       0:03      1 compute-100
 ```
 
 5. When the job is finished, the output files are created in your Current Working Directory
-```
+```bash
 -rw-r--r-- 1 test test   0 Mar 12 17:09 slurm.compute-100.3110505.test.err
 -rw-r--r-- 1 test test 410 Mar 12 17:10 slurm.compute-100.3110505.test.out
 ```
