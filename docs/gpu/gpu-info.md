@@ -23,7 +23,7 @@ You can see what GPUs are currently available by running the ```slurmpic -g``` c
 The GPUS column will show how many GPUs are in use and how many are available
 on each node:
 
-![](images/slurmpic1.png)
+![slurmpic command output example screenshot with the -g parameter](images/slurmpic1.png)
 
 From the JHPCE SLURM cluster login node, you can access a GPU node
 interactively by using the &#8220;&#8211;partition gpu&#8221; and

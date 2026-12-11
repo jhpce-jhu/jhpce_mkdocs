@@ -267,7 +267,7 @@ the location of your "private key" file.)
 3. Click OK to save your changes.
 <br>
 <br>
-![](images/Screen-Shot-2019-05-29-at-2.48.42-PM.png)
+![MobaXterm session settings screenshot](images/Screen-Shot-2019-05-29-at-2.48.42-PM.png)
 <br>
 <br>
 
