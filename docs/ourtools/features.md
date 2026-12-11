@@ -892,7 +892,7 @@ The fix was to edit ```..../Library/Python/3.9/lib/python/site-packages/mkdocs_e
 It can sometimes be useful to ++ctrl+c++ the mkdocs serve program and restart it. Usually this involves significant changes to `mkdocs.yml` and those will stop over time. However when in doubt give it a try.
 
 JRT added some instructions to the mkdocs.yml file causing warnings to be issued. JRT has found them very useful.
-```yaml
+```code
 # https://www.mkdocs.org/user-guide/configuration/#validation
 validation:
   omitted_files: warn
