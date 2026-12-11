@@ -33,7 +33,7 @@ The per-node lines give you specific answers to questions like:
 
 Here is a condensed example of the output from running `slurmpic --all` on the JHPCE/JASPER cluster:
 
-[![](images/slurmpic-all-example.png)](images/slurmpic-all-example.png "Example of slurmpic --all")
+[![slurmpic command output example screenshot with the --all parameter](images/slurmpic-all-example.png)](images/slurmpic-all-example.png "Example of slurmpic --all")
 
 Notes:
 
@@ -48,7 +48,7 @@ Notes:
 
 Example of `slurmpic --gpu` on the JHPCE/JASPER cluster:
 
-[![](../slurm/images/slurmpic-gpu.png)](../slurm/images/slurmpic-gpu.png "Example of slurmpic --gpu"){: .centered }  
+[![slurmpic command output example screenshot with the --gpu parameter](../slurm/images/slurmpic-gpu.png)](../slurm/images/slurmpic-gpu.png "Example of slurmpic --gpu"){: .centered }  
 
 ## Which partitions do you see?
 
