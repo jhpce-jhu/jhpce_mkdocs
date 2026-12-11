@@ -192,7 +192,7 @@ theme:
   name: material
   custom_dir: overrides
   # https://squidfunk.github.io/mkdocs-material/setup/changing-the-logo-and-icons/#changing-the-logo-and-icons
-  logo: images/JHU.logo_vertical.white.svg
+  logo: images/JHU.logo_horizontal.white.svg
   favicon: images/JHU.logo_favicon.png
   palette:
     - scheme: default
