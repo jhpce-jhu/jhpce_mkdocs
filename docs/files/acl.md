@@ -132,7 +132,7 @@ By default, one’s home directory is only accessible to the owner. This is acco
 
 [^1]: Not true in the C-SUB, where home directories are protected with ACLs.
 
-```Shell
+```console
 [alice@compute-123 ~]$ pwd
 /users/alice
 [alice@compute-123 ~]$ ls -ld .
@@ -155,7 +155,7 @@ If you see the string "fdi", that indicates that the ACE is a "default" or "inhe
   directory to the user bob, they would use the `nfs4_setfacl`
   command:
 
-```Shell
+```console
 [alice@compute-123 ~]$ nfs4_setfacl -a A::bob@cm.cluster:RX .
 [alice@compute-123 ~]$ nfs4_getfacl .
 # file: .
@@ -186,7 +186,7 @@ A::EVERYONE@:rtcy
 + Now suppose alice wanted to create a directory that bob could write to. 
 + Alice could create a directory, and grant bob write access to it:
 
-```Shell
+```console
 [alice@compute-123 ~]$ mkdir shared
 [alice@compute-123 ~]$ nfs4_setfacl -a A::bob@cm.cluster:RWX shared
 [alice@compute-123 ~]$ nfs4_getfacl shared
@@ -209,7 +209,7 @@ would need to
 
 {==One issue we’ve seen is that, in addition to the ACE you would expect was needed, you need to also add both a `@USER` and `@GROUP` ACE need to be explicitly set for permissions to be work as expected. ==}
 
-```Shell
+```console
 [alice@compute-123 ~]$ nfs4_setfacl -a A:fdi:bob@cm.cluster:RWX shared
 [alice@compute-123 ~]$ nfs4_setfacl -a A:fdi:OWNER@:RWX shared
 [alice@compute-123 ~]$ nfs4_setfacl -a A:fdi:GROUP@:RWX shared
@@ -230,7 +230,7 @@ A:fdi:EVERYONE@:tcy
 
 To set a Group ACL, you need to add the `g` option to the `nfs4_getfacl` command.
 
-```Shell
+```console
 [alice@compute-123 ~]$ mkdir shared
 [alice@compute-123 ~]$ nfs4_setfacl -a A:g:hpscc@cm.cluster:RWX shared
 [alice@compute-123 ~]$ nfs4_getfacl shared
@@ -261,7 +261,7 @@ A:fdi:EVERYONE@:tcy
 
 Example showing the impact of adding a default (or inherited) ACE to a directory which provides read, write, and execute permissions for the UNIX group "hpscc"  Then, depending on the umask in force, files created inside this directory will be created with different permissions.
 
-```Shell
+```console
 [alice@compute-123 ~]$ nfs4_setfacl -a A:gfdi:hpscc@cm.cluster:RWX test1
 [alice@compute-123 ~]$ touch test1/f1
 [alice@compute-123 ~]$ nfs4_getfacl test1/f1
@@ -285,7 +285,7 @@ A::EVERYONE@:rtcy
 ### **Removing an ACL**
 Use the `-x` option to `nfs4_setfacl` to remove an ACE from an ACL. Please note that you need to use the full (and exact) ACE, and not the `RWX` shortcuts.
 
-```Shell
+```console
 [alice@compute-123 ~]$ nfs4_setfacl -x A::bob@cm.cluster:rwaxtcy shared
 [alice@compute-123 ~]$ nfs4_getfacl shared
 nfs4_getfacl shared-data.txt
@@ -300,7 +300,7 @@ You can use the `-R` flag to `nfs4_setfacl` to apply your changes recursively.
 
 Sometimes you want to set a rule only on files or on directories. You can use the `find` command to generate lists of each type of object which are then passed to the `xargs` command, which runs the command it is given on each object. By default `find` starts at the path you give it and, if it is a directory, descends into it recursively.  Note that this example adds arguments to `find` and `xargs` which handle the case where files or directory names contain evil, no-good, awful characters like white space, quote marks, or backslashes:
 
-```Shell
+```console
 cd into-the-top-of-the-directory-tree
 find . -type d -print0 | xargs --null nfs4_setfacl -a A::bob@cm.cluster:RWX
 find . -type f -print0 | xargs --null nfs4_setfacl -a A::bob@cm.cluster:R
@@ -315,7 +315,7 @@ You can copy working ACLs but you must be very careful and check the results. Di
 
 One technique is to save and restore the settings. The second example uses input/output redirection to connect the two commands.
 
-```Shell
+```console
 nfs4_getfacl -R source_dir > tmpfile1
 setfacl --restore tmpfile1 destination_dir
 
