@@ -396,6 +396,7 @@ summary,
 .md-icon,
 .md-header__button,
 .md-nav__link,
+.md-nav__container,
 .md-tabs__link,
 .md-footer__link,
 .md-top,
@@ -407,6 +408,16 @@ summary,
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
+  display: flex;
+}
+
+.md-nav__container > .md-nav__icon,
+.md-nav__container > label.md-nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
 }
 
 /* Keep left-aligned text in sidebar navigation links while preserving 44px height */
