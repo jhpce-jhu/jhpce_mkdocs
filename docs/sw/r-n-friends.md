@@ -262,11 +262,11 @@ Before setting up the tunnel you may find it helpful to set up an SSH key using 
 
 To start, click on the “Tunneling” icon at the top of MobaXterm, and you should see the window below:
 
-![](images/Screen-Shot-2019-05-28-at-4.05.48-PM-3.png)
+![MobaXterm screenshot](images/Screen-Shot-2019-05-28-at-4.05.48-PM-3.png)
 
 Click on “New SSH Tunnel”, and you should see:
 
-![](images/Screen-Shot-2019-05-29-at-11.48.46-AM.png)
+![SSH tunnel diagram](images/Screen-Shot-2019-05-29-at-11.48.46-AM.png)
 
 Enter the following in the window:
 
@@ -279,17 +279,17 @@ Enter the following in the window:
 
 Then click “Save”, and you’ll be take back to the “MobaSSHTunnel” screen with your new tunnel displayed.
 
-![](images/Screen-Shot-2019-05-28-at-4.08.55-PM.png)
+![screenshot listing newly created SSH tunnel](images/Screen-Shot-2019-05-28-at-4.08.55-PM.png)
 
-Next, click on the yellow “Key” icon  [![](images/yellow_key.png)](images/yellow_key.png) and browse to the location of your private key (the “.ppk” file).  Now start your tunnel by clicking on the Green triangle icon[![](images/green_triangle.png)](images/green_triangle.png) in the “Start/Stop” column.
+Next, click on the yellow “Key” icon  [![key icon from mobaXterm](images/yellow_key.png)](images/yellow_key.png) and browse to the location of your private key (the “.ppk” file).  Now start your tunnel by clicking on the Green triangle icon[![triangle icon from mobaXterm](images/green_triangle.png)](images/green_triangle.png) in the “Start/Stop” column.
 
 Now that the tunnel is established, you can then access RStudio Server from your laptop/desktop by using a web browser, and connecting to the url, **http://localhost:XXXXX** .  Once connected you will be prompted for your login and password, and you will need to enter you your JHPCE login and password at this point.
 
-![](images/Screen-Shot-2019-05-28-at-3.01.05-PM.png)
+![RStudio username and password prompt](images/Screen-Shot-2019-05-28-at-3.01.05-PM.png)
 
 Once you enter your login and password, you should see Rstudio running in your browser.
 
-![](images/Screen-Shot-2019-05-28-at-3.02.11-PM-1.png)
+![RStudio web browser session example screenshot](images/Screen-Shot-2019-05-28-at-3.02.11-PM-1.png)
 
 
 #### Shutting down the RStudio Server
