@@ -377,7 +377,7 @@ Google Drive, and AWS. See [here](../access/onedrive.md) for instructions on usi
 
 ### Aspera
 
-[Aspera](https://www.ibm.com/products/aspera) is a commercial product from IBM that some site used to serve data
+[IBM Aspera](https://www.ibm.com/products/aspera) is a commercial product from IBM that some site used to serve data
 out from their sites.  Aspera (per their marketing) allows file transfers that are
 reportedly 20 times faster than `ftp`.  Documentation is available for macOS, Linux and Windows.
 
