@@ -325,15 +325,7 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://jhpce.jhu.edu/ourtools/01-hpc-rsync-rhel9/</loc>
-         <lastmod>2026-12-14</lastmod>
-    </url>
-    <url>
          <loc>https://jhpce.jhu.edu/ourtools/features/</loc>
-         <lastmod>2026-12-14</lastmod>
-    </url>
-    <url>
-         <loc>https://jhpce.jhu.edu/ourtools/hpc-rsync-rhel9-no-theme/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -346,6 +338,14 @@
     </url>
     <url>
          <loc>https://jhpce.jhu.edu/ourtools/wishlist/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jhpce.jhu.edu/ourtools/rsync-examples/not-themed/01-hpc-rsync-rhel9/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jhpce.jhu.edu/ourtools/rsync-examples/themed/01-hpc-rsync-rhel9/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
