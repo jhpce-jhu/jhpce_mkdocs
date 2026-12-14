@@ -120,6 +120,12 @@
   color: #ffffff;
 }
 
+.md-typeset pre code mark.critic {
+  background-color: #7a4900; /* Deep amber/brown: 7.4:1 contrast with #ffffff */
+  color: #ffffff;
+  padding: 0.1em 0.25em;
+  border-radius: 2px;
+}
 
 /* ==========================================================================
    4. HEADER LOGO
