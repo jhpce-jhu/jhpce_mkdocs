@@ -6354,20 +6354,18 @@ directories like ~/.cache/ can contain large amounts of material.)</p>
 <!-- ------------------------------------------------------------------------->
 <details class="danger">
 <summary>Login node</summary>
-<p><a href="" id="login-node"></a>
-<mark class="critic">You must change your settings or commands to use the JADE login server.</mark></p>
-<p>JADE:   <strong>jade01.jhsph.edu</strong><br></p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows users</label><label for="__tabbed_1_2">Mac &amp; Linux users</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>If you are on a Windows system, you will need to create new MobaXterm SSH and SFTP "Sessions" for the jade01.jhsph.edu login node. There are notes for doing this on page 18 of the <a href="../../../orient/images/latest-csub-orient.pdf">C-SUB orientation</a>, (though you would substitute <strong>jade01.jhpce.edu</strong> for jhpcecms01.jhsph.edu).</p>
-</div>
-<div class="tabbed-block">
-<p>You will need to adjust your ssh and sftp commands to use <strong>jade01.jhsph.edu</strong> instead of jhpcecms01.jhsph.edu.</p>
-</div>
-</div>
-</div>
 </details>
+<p>{: aria-label="Login node" }
+    <a href="" id="login-node"></a>
+    <mark class="critic">You must change your settings or commands to use the JADE login server.</mark></p>
+<div class="language-text highlight"><pre><span></span><code>JADE:   **jade01.jhsph.edu**&lt;br&gt;
+
+=== "Windows users"
+    If you are on a Windows system, you will need to create new MobaXterm SSH and SFTP "Sessions" for the jade01.jhsph.edu login node. There are notes for doing this on page 18 of the [C-SUB orientation](../../orient/images/latest-csub-orient.pdf), (though you would substitute **jade01.jhpce.edu** for jhpcecms01.jhsph.edu).
+
+=== "Mac &amp; Linux users"
+    You will need to adjust your ssh and sftp commands to use **jade01.jhsph.edu** instead of jhpcecms01.jhsph.edu.
+</code></pre></div>
 <!-- ------------------------------------------------------------------------->
 <details class="danger">
 <summary>Paths have changed</summary>
@@ -6518,51 +6516,56 @@ You can specify your choices in three places, in ascending priority: </p>
 <!-- ------------------------------------------------------------------------->
 <details class="danger">
 <summary>SFTP data transfers - path changes</summary>
-<p><a href="" id="sftp-changes"></a>
-<mark class="critic">JADE uses the same TCP/IP networking ports as were used on the C-SUB:</mark><br><br>
-Data going <strong>into</strong> the cluster: <strong>22011</strong><br>
-Data coming <strong>out of</strong> the cluster: <strong>22027</strong></p>
-<p>JADE uses different paths to store this kind of data. 
-We cannot create symbolic links to hide this change.</p>
-<p>C-SUB</p>
-<div class="language-text highlight"><pre><span></span><code>Incoming   /cms01/incoming/&lt;username&gt;
-Outgoing   /cms01/outgoing/&lt;username&gt;
-</code></pre></div>
-<p>JADE</p>
-<div class="language-text highlight"><pre><span></span><code>Incoming   /users/cms/&lt;cdua&gt;/&lt;username&gt; (your home directory)
-Outgoing   /transfer/out/cms/&lt;cdua&gt;/&lt;username&gt;
-
-Example:
-Incoming   /users/cms/c55548/c-jxu123-55548
-Outgoing   /transfer/out/cms/c55548/c-jxu123-55548
-</code></pre></div>
-<p><strong>There are two ways you work with these new paths - when inside an SFTP
-transaction and when you are accessing files in the operating system.</strong>
-Click on each tab below to learn more.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">During SFTP</label><label for="__tabbed_2_2">While in the operating system</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>When you connect with SFTP to JADE, the SFTP server program places you
-inside the directory appropriate for your community. You can only see
-files below that point.</p>
-<p>So you "start from" either <code>/users/cms/&lt;cdua&gt;/&lt;username&gt;</code> or <code>/transfer/out/cms/</code></p>
-<p>** When pulling files out of JADE, to reach your own files, you need to cd into your group's directory (it is named with a leading 'c' character followed by your DUA number), then into your own personal directory. **</p>
-<p>For example: <code>cd c55548/c-jxu123-55548</code></p>
-<p>If you use the MobaXterm SFTP program, there is a place in the session's
-settings where you can specify your directory. If you configure that
-once, you will automatically "land" in your final destination without
-having to issue any cd commands every time.</p>
-</div>
-<div class="tabbed-block">
-<p>After you transfer files into JADE, you will look for them wherever you chose to put them. You could have put them in your home directory or you might have changed directory and placed them somewhere else. This is true whether using your shell prompt or a graphic interface, such</p>
-</div>
-</div>
-</div>
-<p>as the file manager <code>thunar</code>.</p>
-<div class="language-text highlight"><pre><span></span><code><mark class="critic">On the C-SUB, you used `/cms01/incoming/&lt;username&gt;`&lt;br&gt;
-On JADE, you use any directory where you had write ability. </mark>
-</code></pre></div>
 </details>
+<p>{: aria-label="SFTP changes" }
+    <a href="" id="sftp-changes"></a>
+    <mark class="critic">JADE uses the same TCP/IP networking ports as were used on the C-SUB:</mark><br><br>
+    Data going <strong>into</strong> the cluster: <strong>22011</strong><br>
+    Data coming <strong>out of</strong> the cluster: <strong>22027</strong></p>
+<div class="language-text highlight"><pre><span></span><code>JADE uses different paths to store this kind of data. 
+We cannot create symbolic links to hide this change.
+
+C-SUB
+
+    Incoming   /cms01/incoming/&lt;username&gt;
+    Outgoing   /cms01/outgoing/&lt;username&gt;
+
+JADE
+
+    Incoming   /users/cms/&lt;cdua&gt;/&lt;username&gt; (your home directory)
+    Outgoing   /transfer/out/cms/&lt;cdua&gt;/&lt;username&gt;
+
+    Example:
+    Incoming   /users/cms/c55548/c-jxu123-55548
+    Outgoing   /transfer/out/cms/c55548/c-jxu123-55548
+
+**There are two ways you work with these new paths - when inside an SFTP
+transaction and when you are accessing files in the operating system.**
+Click on each tab below to learn more.
+
+=== "During SFTP"
+    When you connect with SFTP to JADE, the SFTP server program places you
+    inside the directory appropriate for your community. You can only see
+    files below that point.
+
+    So you "start from" either `/users/cms/&lt;cdua&gt;/&lt;username&gt;` or `/transfer/out/cms/`
+
+    ** When pulling files out of JADE, to reach your own files, you need to cd into your group's directory (it is named with a leading 'c' character followed by your DUA number), then into your own personal directory. **
+
+    For example: `cd c55548/c-jxu123-55548`
+
+    If you use the MobaXterm SFTP program, there is a place in the session's
+    settings where you can specify your directory. If you configure that
+    once, you will automatically "land" in your final destination without
+    having to issue any cd commands every time.
+
+=== "While in the operating system"
+    After you transfer files into JADE, you will look for them wherever you chose to put them. You could have put them in your home directory or you might have changed directory and placed them somewhere else. This is true whether using your shell prompt or a graphic interface, such
+as the file manager `thunar`.
+
+    <mark class="critic">On the C-SUB, you used `/cms01/incoming/&lt;username&gt;`&lt;br&gt;
+    On JADE, you use any directory where you had write ability. </mark>
+</code></pre></div>
 <!-- ------------------------------------------------------------------------->
 <details class="danger">
 <summary>Data moderation process - differs only for moderators</summary>
@@ -6670,7 +6673,7 @@ To convert, add a "j" and change the leading "1" to "0".</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 14:32:06 UTC">December 11, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 14, 2026 17:18:13 UTC">December 14, 2026</span>
   </span>
 
     
