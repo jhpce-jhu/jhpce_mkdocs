@@ -771,7 +771,7 @@ actual web site, you can use a WYSIWYG MarkDown editor and a local copy
 of the MkDocs website generator. You do not have to commit changes until you are
 ready. 
 
-[MacDown](features.md#macdown-wysiwyg-editor) is an
+[MacDown WYSIWYG Editor](features.md#macdown-wysiwyg-editor) is an
 Mac editor, and displays standard MarkDown (some of the Material for MkDocs
 functionality is not rendered properly.)  
 
