@@ -25,7 +25,7 @@ C-SUB (Cms SUB) cluster. The JHPCE service center manages this HPC
 cluster on behalf of the
 [Health Analytics Research Platform] (https://hbhi.jhu.edu/affiliate-resource/health-analytics-research-platform-harp) (HARP) organization in JHU. 
 
-Technical infomation about the C-SUB can be found at the
+Technical information about the C-SUB can be found at the
 [C-SUB Overview](../csub/csub-overview.md).
 
 This cluster will be retired in 2026.
@@ -37,7 +37,7 @@ This is a secured, NIST 800-171 compliant HPC facility, which in 2026 replaced
 the C-SUB for the CMS community and began supporting researchers using 
 [database of Genotypes and Phenotypes](https://dbGap.ncbi.nlm.nih.gov/home/) (dbGaP) datasets.
 
-Technical infomation about JADE can be found at [JADE Overview](../jade/jade-overview.md).
+Technical information about JADE can be found at [JADE Overview](../jade/jade-overview.md).
 
 ## JHPCE Community
 The facility is used primarily by labs and research groups in the
