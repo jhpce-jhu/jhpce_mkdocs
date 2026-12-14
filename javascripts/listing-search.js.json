@@ -1029,6 +1029,13 @@
     "language": "Shell"
   },
   {
+    "page_name": "Change details",
+    "page_url": "/jade/transition/deltas-dbgap-details/",
+    "text": "JADE: **jade01.jhsph.edu**\n\n=== \"Windows users\"\n    If you are on a Windows system, you will need to create new MobaXterm SSH and SFTP Sessions for the jade01.jhsph.edu login node.\n\n=== \"Mac & Linux users\"\n    You will need to adjust your ssh and sftp commands to use **jade01.jhsph.edu** instead of either jhpce01.jhsph.edu or jhpce03.jhsph.edu.\n",
+    "html": "<pre><span></span><code>JADE: **jade01.jhsph.edu**\n\n=== \"Windows users\"\n    If you are on a Windows system, you will need to create new MobaXterm SSH and SFTP Sessions for the jade01.jhsph.edu login node.\n\n=== \"Mac &amp; Linux users\"\n    You will need to adjust your ssh and sftp commands to use **jade01.jhsph.edu** instead of either jhpce01.jhsph.edu or jhpce03.jhsph.edu.\n</code></pre>",
+    "language": "text"
+  },
+  {
     "page_name": "Using sed to modify files",
     "page_url": "/jade/transition/sed-tips-jade/",
     "text": "% date\nFri Dec 26 19:28:49 EST 2025\n\n% date | sed -e 's/Fri/Friday/'\nFriday Dec 26 19:29:32 EST 2025\n",
@@ -1157,37 +1164,16 @@
   {
     "page_name": "Handy Features",
     "page_url": "/ourtools/features/",
-    "text": "Contents for Mac users\n",
-    "html": "<pre><span></span><code><span id=\"__span-2-1\"><a href=\"#__codelineno-2-1\" id=\"__codelineno-2-1\" name=\"__codelineno-2-1\"></a>Contents for Mac users\n</span></code></pre>",
+    "text": "    ```\n    Contents for Mac users\n    ```\n\n=== \"Windows Way\"\n\n    ```\n    Contents for Mac users\n    ```\n",
+    "html": "<pre><span></span><code>    ```\n    Contents for Mac users\n    ```\n\n=== \"Windows Way\"\n\n    ```\n    Contents for Mac users\n    ```\n</code></pre>",
     "language": "text"
   },
   {
     "page_name": "Handy Features",
     "page_url": "/ourtools/features/",
-    "text": "Contents for Mac users\n",
-    "html": "<pre><span></span><code><span id=\"__span-3-1\"><a href=\"#__codelineno-3-1\" id=\"__codelineno-3-1\" name=\"__codelineno-3-1\"></a>Contents for Mac users\n</span></code></pre>",
+    "text": "=== \"C++\"\n    Contents for C++ code\n    ```c++\n    #include <iostream>\n\n    int main() {\n    std::cout << \"Hello World!\";\n    return 0;\n    }\n    ```\n\n=== \"Python\"\n\n    ```python\n    print('Hello, world!')\n    ```\n\n=== \"Bash\"\n    Discussion about bash code\n    ```bash\n    usage()\n    {\n    echo \"Usage: $0 [-h] \"\n    echo \"Displays all defined QOS with nice formatting.\"\n    echo \"Caution, this script may not show all fields relevant/used in future.\"\n    echo \"    -h     |--help        display usage\"\n    }\n    ```\n",
+    "html": "<pre><span></span><code>=== \"C++\"\n    Contents for C++ code\n    ```c++\n    #include &lt;iostream&gt;\n\n    int main() {\n    std::cout &lt;&lt; \"Hello World!\";\n    return 0;\n    }\n    ```\n\n=== \"Python\"\n\n    ```python\n    print('Hello, world!')\n    ```\n\n=== \"Bash\"\n    Discussion about bash code\n    ```bash\n    usage()\n    {\n    echo \"Usage: $0 [-h] \"\n    echo \"Displays all defined QOS with nice formatting.\"\n    echo \"Caution, this script may not show all fields relevant/used in future.\"\n    echo \"    -h     |--help        display usage\"\n    }\n    ```\n</code></pre>",
     "language": "text"
-  },
-  {
-    "page_name": "Handy Features",
-    "page_url": "/ourtools/features/",
-    "text": "#include <iostream>\n\nint main() {\nstd::cout << \"Hello World!\";\nreturn 0;\n}\n",
-    "html": "<pre><span></span><code><span id=\"__span-4-1\"><a href=\"#__codelineno-4-1\" id=\"__codelineno-4-1\" name=\"__codelineno-4-1\"></a><span class=\"cp\">#include</span><span class=\"w\"> </span><span class=\"cpf\">&lt;iostream&gt;</span>\n</span><span id=\"__span-4-2\"><a href=\"#__codelineno-4-2\" id=\"__codelineno-4-2\" name=\"__codelineno-4-2\"></a>\n</span><span id=\"__span-4-3\"><a href=\"#__codelineno-4-3\" id=\"__codelineno-4-3\" name=\"__codelineno-4-3\"></a><span class=\"kt\">int</span><span class=\"w\"> </span><span class=\"nf\">main</span><span class=\"p\">()</span><span class=\"w\"> </span><span class=\"p\">{</span>\n</span><span id=\"__span-4-4\"><a href=\"#__codelineno-4-4\" id=\"__codelineno-4-4\" name=\"__codelineno-4-4\"></a><span class=\"n\">std</span><span class=\"o\">::</span><span class=\"n\">cout</span><span class=\"w\"> </span><span class=\"o\">&lt;&lt;</span><span class=\"w\"> </span><span class=\"s\">\"Hello World!\"</span><span class=\"p\">;</span>\n</span><span id=\"__span-4-5\"><a href=\"#__codelineno-4-5\" id=\"__codelineno-4-5\" name=\"__codelineno-4-5\"></a><span class=\"k\">return</span><span class=\"w\"> </span><span class=\"mi\">0</span><span class=\"p\">;</span>\n</span><span id=\"__span-4-6\"><a href=\"#__codelineno-4-6\" id=\"__codelineno-4-6\" name=\"__codelineno-4-6\"></a><span class=\"p\">}</span>\n</span></code></pre>",
-    "language": "c++"
-  },
-  {
-    "page_name": "Handy Features",
-    "page_url": "/ourtools/features/",
-    "text": "print('Hello, world!')\n",
-    "html": "<pre><span></span><code><span id=\"__span-5-1\"><a href=\"#__codelineno-5-1\" id=\"__codelineno-5-1\" name=\"__codelineno-5-1\"></a><span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s1\">'Hello, world!'</span><span class=\"p\">)</span>\n</span></code></pre>",
-    "language": "python"
-  },
-  {
-    "page_name": "Handy Features",
-    "page_url": "/ourtools/features/",
-    "text": "usage()\n{\necho \"Usage: $0 [-h] \"\necho \"Displays all defined QOS with nice formatting.\"\necho \"Caution, this script may not show all fields relevant/used in future.\"\necho \"    -h     |--help        display usage\"\n}\n",
-    "html": "<pre><span></span><code><span id=\"__span-6-1\"><a href=\"#__codelineno-6-1\" id=\"__codelineno-6-1\" name=\"__codelineno-6-1\"></a>usage<span class=\"o\">()</span>\n</span><span id=\"__span-6-2\"><a href=\"#__codelineno-6-2\" id=\"__codelineno-6-2\" name=\"__codelineno-6-2\"></a><span class=\"o\">{</span>\n</span><span id=\"__span-6-3\"><a href=\"#__codelineno-6-3\" id=\"__codelineno-6-3\" name=\"__codelineno-6-3\"></a><span class=\"nb\">echo</span><span class=\"w\"> </span><span class=\"s2\">\"Usage: </span><span class=\"nv\">$0</span><span class=\"s2\"> [-h] \"</span>\n</span><span id=\"__span-6-4\"><a href=\"#__codelineno-6-4\" id=\"__codelineno-6-4\" name=\"__codelineno-6-4\"></a><span class=\"nb\">echo</span><span class=\"w\"> </span><span class=\"s2\">\"Displays all defined QOS with nice formatting.\"</span>\n</span><span id=\"__span-6-5\"><a href=\"#__codelineno-6-5\" id=\"__codelineno-6-5\" name=\"__codelineno-6-5\"></a><span class=\"nb\">echo</span><span class=\"w\"> </span><span class=\"s2\">\"Caution, this script may not show all fields relevant/used in future.\"</span>\n</span><span id=\"__span-6-6\"><a href=\"#__codelineno-6-6\" id=\"__codelineno-6-6\" name=\"__codelineno-6-6\"></a><span class=\"nb\">echo</span><span class=\"w\"> </span><span class=\"s2\">\"    -h     |--help        display usage\"</span>\n</span><span id=\"__span-6-7\"><a href=\"#__codelineno-6-7\" id=\"__codelineno-6-7\" name=\"__codelineno-6-7\"></a><span class=\"o\">}</span>\n</span></code></pre>",
-    "language": "bash"
   },
   {
     "page_name": "Handy Features",
