@@ -6,9 +6,7 @@ transfer files between Globus endpoints, share data with
 collaborators, and easily transfer data between the JHPCE cluster and
 your local desktop or laptop.
 
-
 ## Setting up an account
-
 
 The first step in using Globus is setting up and account on the Globus
 site.  To start, go to
