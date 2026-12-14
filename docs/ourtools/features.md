@@ -201,7 +201,7 @@ tab characters though!!!)
 These two examples contain tab blocks inside of a detail and an admonition:
 
 ??? example "Details are collapsed (by default)"
-
+{: aria-label="Details are collapsed (by default)" }
     === "Mac Way"
 
         ```
@@ -215,6 +215,7 @@ These two examples contain tab blocks inside of a detail and an admonition:
         ```
 
 !!! example "Admonitions are always expanded"
+{: aria-label="Admonitions are always expanded" }
     Each tab contains a block of text. Here we've added programming language specifier keywords.
 
     === "C++"

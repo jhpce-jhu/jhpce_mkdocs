@@ -79,7 +79,7 @@ that topic impacting the typical user.
 
 <!-- ------------------------------------------------------------------------->
 ??? example "Login node"
-
+{: aria-label="Login node" }
     {==You must change your settings or commands to use the JADE login server.==}
 
     JADE: **jade01.jhsph.edu**
