@@ -100,6 +100,7 @@ created.
     directories like ~/.cache/ can contain large amounts of material.)
 <!-- ------------------------------------------------------------------------->
 ??? danger "Login node"
+{: aria-label="Login node" }
     [](){#login-node}
     {==You must change your settings or commands to use the JADE login server.==}
 
@@ -254,6 +255,7 @@ created.
 
 <!-- ------------------------------------------------------------------------->
 ??? danger "SFTP data transfers - path changes"
+{: aria-label="SFTP changes" }
     [](){#sftp-changes}
     {==JADE uses the same TCP/IP networking ports as were used on the C-SUB:==}<br><br>
     Data going **into** the cluster: **22011**<br>
