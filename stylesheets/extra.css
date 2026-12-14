@@ -66,6 +66,17 @@
 }
 
 
+/* Keeps visual spacing compact while giving a 44px tall bounding box */
+.md-nav--primary .md-nav__link,
+.md-nav--secondary .md-nav__link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  margin-top: -6px;
+  margin-bottom: -6px;
+}
+
 /* ==========================================================================
    3. THEME COLORS   [D] [E]
    ========================================================================== */
