@@ -66,26 +66,16 @@
 }
 
 
-/* Target top-level AND all nested submenu links (data-md-level="1", "2", "3", etc.) */
-.md-nav--primary a.md-nav__link,
-.md-nav--primary label.md-nav__link,
-.md-nav--secondary a.md-nav__link,
-.md-nav--secondary label.md-nav__link {
+/* Keeps visual spacing compact while giving a 44px tall bounding box */
+.md-nav--primary .md-nav__link,
+.md-nav--secondary .md-nav__link {
   display: flex;
   align-items: center;
   min-height: 44px;
-  height: auto;
-  margin-top: -8px;
-  margin-bottom: -8px;
+  min-width: 44px;
+  margin-top: -6px;
+  margin-bottom: -6px;
 }
-
-/* Only remove top margin on the very first item of the top-level menu, not nested submenus */
-.md-nav--primary > .md-nav__list > .md-nav__item:first-child > .md-nav__link {
-  margin-top: 0;
-}
-
-.md-nav--primary > .md-nav__list > .md-nav__item:last-child > .md-nav__link {
-  margin-bottom: 0;
 
 /* ==========================================================================
    3. THEME COLORS   [D] [E]
@@ -442,7 +432,7 @@ summary,
   justify-content: center;
   box-sizing: border-box;
   min-width: 44px;
-  min-height: 34px;
+  min-height: 24px;
 }
 
 /* Nav expand/collapse toggles: 24x24 minimum (overrides the block above) */
