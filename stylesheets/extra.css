@@ -56,7 +56,7 @@
 .md-sidebar--primary .md-nav--primary > .md-nav__list > .md-nav__item:first-child > .md-nav__link {
   display: flex;
   align-items: center;
-  min-height: 24px;
+  min-height: 34px;
 }
 
 @media (max-width: 767px) {
