@@ -11,7 +11,7 @@ Our storage servers (`dcs<N>`) are backed by ZFS RAIDZ2 pools (`acltype=posix`, 
 !!! danger "Never Pass `-N` (`--crtimes`) on RHEL 9"
     Red Hat's RHEL 9 `rsync` RPM is compiled **without** file birth/creation time (`--crtimes`) support. Passing `-N` causes `rsync` to abort immediately with `rsync: This rsync does not support --crtimes (-N)`.
 
-=== "User: NFSv4 $\leftrightarrow$ NFSv4"
+=== "User: NFSv4 ↔ NFSv4"
 
     Use **`-aHX`** (and **omit `-A`**) when copying between `/dcs<N>/...` and `/dcs<M>/...` from a compute node.[^2]
 
@@ -20,7 +20,7 @@ Our storage servers (`dcs<N>`) are backed by ZFS RAIDZ2 pools (`acltype=posix`, 
       /dcs09/smithlab/data/projectA/ /dcs11/smithlab/data/projectA/
     ```
 
-=== "User: NFSv4 $\leftrightarrow$ Local `/tmp`"
+=== "User: NFSv4 ↔ Local `/tmp`"
 
     Use **`-aH`** (**omit both `-A` and `-X`**) when staging data between `/dcs<N>/...` and local node scratch (`/tmp`).[^3]
 
@@ -29,7 +29,7 @@ Our storage servers (`dcs<N>`) are backed by ZFS RAIDZ2 pools (`acltype=posix`, 
       /dcs09/smithlab/data/projectA/ /tmp/\${USER}_projectA/
     ```
 
-=== "User: Local `/tmp` $\leftrightarrow$ Local `/tmp`"
+=== "User: Local `/tmp` ↔ Local `/tmp`"
 
     Use **`-aHAX`** when copying strictly between local XFS directories on the same compute node.
 
@@ -38,7 +38,7 @@ Our storage servers (`dcs<N>`) are backed by ZFS RAIDZ2 pools (`acltype=posix`, 
       /tmp/\({USER}_run1/ /tmp/\){USER}_run2/
     ```
 
-=== "Admin (`root`): ZFS Server $\leftrightarrow$ ZFS Server"
+=== "Admin (`root`): ZFS Server ↔ ZFS Server"
 
     Use **`-aHAX`** inside a `tmux` session when pushing directly between ZFS server backends over the 40GbE / bonded 80GbE storage fabric.
 
@@ -50,10 +50,15 @@ Our storage servers (`dcs<N>`) are backed by ZFS RAIDZ2 pools (`acltype=posix`, 
 
 ---
 
-## 2. Standard Slurm Batch Job Template (NFSv4 $\rightarrow$ NFSv4)
+## 2. Standard Slurm Batch Job Template (NFSv4 → NFSv4)
 
 !!! warning "Watch Your Trailing Slashes (`SRC/` vs `SRC`)"
     Always include a trailing slash on `SRC/` (`.../data/projectA/`) so `rsync` copies the **contents** of `projectA` directly into `DST/`. Omitting the trailing slash creates a nested `DST/projectA/` subdirectory.
+
+??? tip "How to Recover If an `rsync` Batch Job Dies or Hits Walltime"
+    1. Increase `#SBATCH --time=` in your script (e.g., from `1-00:00:00` to `4-00:00:00`).
+    2. **Re-submit the exact same `sbatch` script.** `rsync` is completely idempotent: it skips every file whose `(size, mtime)` already matches on `DST` and resumes any interrupted file stored in `.rsync-partial`.
+    3. To confirm 100% completion afterward, re-run with `-n` (`--dry-run`) and verify `Number of regular files transferred: 0`.
 
 ```bash hl_lines="6 7 8 22 28"
 #!/bin/bash
@@ -62,8 +67,8 @@ Our storage servers (`dcs<N>`) are backed by ZFS RAIDZ2 pools (`acltype=posix`, 
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=8G                    # (1)!
-#SBATCH --time=2-00:00:00           # (2)!
+#SBATCH --mem=8G                    # Override 5 GB default RAM for large file lists & I/O caching (1)!
+#SBATCH --time=2-00:00:00           # Override 1-day default walltime; increase for multi-TB jobs (2)!
 #SBATCH --mail-type=END,FAIL
 #SBATCH --mail-user=you@jhu.edu
 #SBATCH --output=rsync_%j.out
@@ -85,7 +90,7 @@ rsync -aHX \${DRY_RUN} \
   --numeric-ids \
   --sparse \
   --partial --partial-dir=.rsync-partial \
-  --bwlimit=200M \                  # (3)!
+  --bwlimit=200M \                  # Cap bandwidth to 200 MB/s on shared 10GbE compute nodes (3)!
   --itemize-changes \
   --stats \
   --log-file="\${LOGFILE}" \
@@ -131,7 +136,7 @@ fi
 
 ---
 
-## 4. Deletion Safety & Job Recovery
+## 4. Deletion Safety
 
 === "Safe Defaults (Recommended)"
 
@@ -147,16 +152,11 @@ fi
     * **`--delete-during` (Default when `--delete` is passed):** Deletes extraneous files directory-by-directory as `rsync` traverses the tree. Fast and low-RAM, but if you renamed a large folder on `SRC` (`mv old_dir new_dir`) and the job fails mid-run, `old_dir` may already be deleted before `new_dir` finishes copying.
     * **`--delete-after`:** Waits until **all** file transfers finish cleanly before deleting extraneous files on `DST`. Uses more RAM (`--mem=16G`+ recommended) and takes longer, but guarantees zero deletions if the job fails mid-run.
 
-??? tip "How to Recover If an `rsync` Batch Job Dies or Hits Walltime"
-    1. Increase `#SBATCH --time=` in your script (e.g., from `1-00:00:00` to `4-00:00:00`).
-    2. **Re-submit the exact same `sbatch` script.** `rsync` is completely idempotent: it skips every file whose `(size, mtime)` already matches on `DST` and resumes any interrupted file stored in `.rsync-partial`.
-    3. To confirm 100% completion afterward, re-run with `-n` (`--dry-run`) and verify `Number of regular files transferred: 0`.
-
 ---
 
 ## 5. Sysadmin Server-to-Server Transfers (`tmux` on `dcs<N>`)
 
-When systems administrators migrate data directly between two ZFS storage servers (`dcs<N>` $\rightarrow$ `dcs<M>`) over the **40GbE / bonded 80GbE** storage network:
+When systems administrators migrate data directly between two ZFS storage servers (`dcs<N>` → `dcs<M>`) over the **40GbE / bonded 80GbE** storage network:
 
 !!! danger "Never Use `--inplace` on Live NFS Exports"
     Modifying active files in place directly on the destination ZFS backend while compute nodes have those files open over NFSv4 can cause `ESTALE` (Stale File Handle) errors or silent data corruption in running user jobs. Always allow `rsync` to use its default atomic `temp-file -> rename` workflow on live exports.
