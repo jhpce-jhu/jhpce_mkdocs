@@ -345,6 +345,26 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://jhpce.jhu.edu/ourtools/rsync-examples/not-themed/02-hpc-rsync-rhel10/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jhpce.jhu.edu/ourtools/rsync-examples/not-themed/03-hpc-migration-rhel9-to-rhel10/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jhpce.jhu.edu/ourtools/rsync-examples/not-themed/04-hpc-parallel-copy-tools/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jhpce.jhu.edu/ourtools/rsync-examples/not-themed/05-hpc-rclone-guide/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://jhpce.jhu.edu/ourtools/rsync-examples/not-themed/06-hpc-data-transfer-deep-dive-reference/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://jhpce.jhu.edu/ourtools/rsync-examples/themed/01-hpc-rsync-rhel9/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
