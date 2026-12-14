@@ -17,5 +17,5 @@ users and groups might want to use.
 
 ## Guide to Differences Between JHPCE & JADE
 
-We have created [a Guide](/transition/deltas-dbgap-details.md) document which explores the things you need to know about,
+We have created [a Guide](/jade/transition/deltas-dbgap-details.md) document which explores the things you need to know about,
 broken down by topic.
