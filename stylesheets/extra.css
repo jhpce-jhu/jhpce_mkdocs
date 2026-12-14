@@ -145,6 +145,19 @@
   width: 70%;
 }
 
+/* Keep the site title ("JHPCE") always visible in the top header when scrolling or zooming */
+.md-header__title--active .md-header__topic {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  pointer-events: auto !important;
+}
+
+.md-header__title--active .md-header__topic + .md-header__topic {
+  opacity: 0 !important;
+  transform: translateY(100%) !important;
+  pointer-events: none !important;
+}
+
 
 /* ==========================================================================
    5. LINKS
