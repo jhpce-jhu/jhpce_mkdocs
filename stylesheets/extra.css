@@ -456,8 +456,8 @@ summary,
 }
 
 .md-nav__link .md-nav__icon {
-  min-width: 24px;
-  min-height: 24px;
+  min-width: 44px;
+  min-height: 44px;
 }
 
 /* Nav links stay left-aligned (must stay after the block above) */
