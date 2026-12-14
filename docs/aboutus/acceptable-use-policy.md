@@ -12,13 +12,6 @@ description: Rules and responsibilities for using the JHPCE cluster and related 
 
     This page explains what that means in practice on the JHPCE cluster. By logging in to or otherwise using JHPCE systems, you agree to follow this policy **and** the university policies it references.
 
-| | |
-|---|---|
-| **Policy owner** | JHPCE Director / Systems Administration Team |
-| **Version** | [1.0] |
-| **Effective date** | 2027-01-01 |
-| **Last reviewed** | 2028-01-01 |
-
 ## 1. Purpose and Scope
 
 The JHPCE cluster is a shared high-performance computing resource serving researchers across multiple Johns Hopkins schools. This policy exists to keep the system secure, fair, and available for everyone, and to protect the data entrusted to it.
@@ -167,6 +160,13 @@ JHPCE may update this policy as needs, technology, or university policies change
 If you have questions about this policy, please contact us at [Bitsupport](mailto:bitsupport@lists.jhu.edu) or see our [Support page](https://jhpce.jhu.edu/help/help-basics/).
 
 ---
+
+| Item | Value |
+|---|---|
+| **Policy owner** | JHPCE Director / Systems Administration Team |
+| **Version** | [1.0] |
+| **Effective date** | 2027-01-01 |
+| **Last reviewed** | 2028-01-01 |
 
 ??? note "Revision history"
     | Version | Date | Description |
