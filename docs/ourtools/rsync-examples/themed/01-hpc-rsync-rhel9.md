@@ -8,8 +8,10 @@ This guide covers standard and high-fidelity data transfers using `rsync` (`3.2.
 
 Our storage servers (`dcs<N>`) are backed by ZFS RAIDZ2 pools (`acltype=posix`, `xattr=sa`)[^1] exported over **NFSv4** as `/dcs<N>/<pi-or-project>/data/`, while compute nodes provide up to **300 GB** of local XFS/tmpfs scratch in `/tmp`.
 
+<!--
 !!! danger "Never Pass `-N` (`--crtimes`) on RHEL 9"
     Red Hat's RHEL 9 `rsync` RPM is compiled **without** file birth/creation time (`--crtimes`) support. Passing `-N` causes `rsync` to abort immediately with `rsync: This rsync does not support --crtimes (-N)`.
+-->
 
 === "User: NFSv4 ↔ NFSv4"
 
@@ -60,15 +62,17 @@ Our storage servers (`dcs<N>`) are backed by ZFS RAIDZ2 pools (`acltype=posix`, 
     2. **Re-submit the exact same `sbatch` script.** `rsync` is completely idempotent: it skips every file whose `(size, mtime)` already matches on `DST` and resumes any interrupted file stored in `.rsync-partial`.
     3. To confirm 100% completion afterward, re-run with `-n` (`--dry-run`) and verify `Number of regular files transferred: 0`.
 
-```bash hl_lines="6 7 8 22 28"
+```bash hl_lines="7 9 32"
 #!/bin/bash
 #SBATCH --job-name=rsync_transfer
 #SBATCH --partition=shared
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=8G                    # Override 5 GB default RAM for large file lists & I/O caching (1)!
-#SBATCH --time=2-00:00:00           # Override 1-day default walltime; increase for multi-TB jobs (2)!
+# Override 5 GB default RAM for large file lists & cgroup v2 page cache (1)
+#SBATCH --mem=8G
+# Override 1-day default walltime; increase for multi-TB datasets (2)
+#SBATCH --time=2-00:00:00
 #SBATCH --mail-type=END,FAIL
 #SBATCH --mail-user=you@jhu.edu
 #SBATCH --output=rsync_%j.out
@@ -78,27 +82,28 @@ set -euo pipefail
 
 SRC="/dcs09/smithlab/data/projectA/"
 DST="/dcs11/smithlab/data/projectA/"
-LOGFILE="rsync_details_\${SLURM_JOB_ID}.log"
+LOGFILE="rsync_details_${SLURM_JOB_ID}.log"
 
 # Uncomment DRY_RUN="-n" to preview changes before writing to DST:
 # DRY_RUN="-n"
 DRY_RUN=""
 
-rsync -aHX \${DRY_RUN} \
+# --bwlimit=200M caps throughput on shared 10GbE compute nodes (3)
+rsync -aHX ${DRY_RUN} \
   --whole-file \
   --checksum-choice=xxh3 \
   --numeric-ids \
   --sparse \
   --partial --partial-dir=.rsync-partial \
-  --bwlimit=200M \                  # Cap bandwidth to 200 MB/s on shared 10GbE compute nodes (3)!
+  --bwlimit=200M \
   --itemize-changes \
   --stats \
-  --log-file="\${LOGFILE}" \
-  "SRC" "{DST}"
+  --log-file="${LOGFILE}" \
+  "${SRC}" "${DST}"
 
 # Clean up partial staging directory upon successful completion (exit code 0)
-if [[ -z "\({DRY_RUN}" && -d "\){DST}/.rsync-partial" ]]; then
-  rmdir "\${DST}/.rsync-partial" 2>/dev/null || true
+if [[ -z "${DRY_RUN}" && -d "${DST}/.rsync-partial" ]]; then
+  rmdir "${DST}/.rsync-partial" 2>/dev/null || true
 fi
 ```
 
