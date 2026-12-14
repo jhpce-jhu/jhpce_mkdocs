@@ -508,3 +508,12 @@ summary,
   font-family: consolas, monospace;
   display: inline-block;
 }
+
+/* Page updated styling */
+.page-updated {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--md-default-fg-color--light);
+  margin-top: -0.5rem;
+  margin-bottom: 1rem;
+}

@@ -412,7 +412,7 @@ group::---
 other::---
 ```
 
-#### Read
+### Read
 Now, if alice wanted to grant read-only access to `/dcl02/project/data/alice` to the user bob, they would use the `setfacl` command:
 
 ```
@@ -427,7 +427,7 @@ group::---
 mask::r-x
 other::---
 ```
-#### Write
+### Write
 Now suppose there is a file that alice wants to let bob update. Alice could use ACLs to grant write access to a particular file:
 
 ```
@@ -452,7 +452,7 @@ group::r--
 mask::rwx
 other::r--
 ```
-#### Creating a common dir
+### Creating a common dir
 
 Now suppose alice wanted to create a directory that bob could write to. Alice could create a directory, and grant bob write access to it:
 
@@ -472,7 +472,7 @@ other::r-x
 
 Now the user bob can copy or save files in the “shared” directory.
 
-#### Default ACLs
+### Default ACLs
 To set an inherited default ACL that will allow bob access on all new files and directories that get saved into `shared`, you would need to use the `-d` option to the `setacl` command:
 
 ```

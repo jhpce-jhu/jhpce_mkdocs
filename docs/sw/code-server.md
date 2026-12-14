@@ -1,6 +1,6 @@
 # Run code-server interactively
 
-### Overview
+## Overview
 We do not allow VS Code or Code-server to be run on login nodes. Therefore users need to log in, get onto a compute node and run the application there.
 
 We have two methods to do this:
@@ -14,7 +14,7 @@ We have two methods to do this:
     3. For the main cluster web portal: Your Hopkins JHEDID account has to be configured to know the text-message-capable phone number to send job-specific information to you (e.g. the name of the compute node it chose to launch your session on).
 
  
-### Details
+## Details
 
 !!! warning "Customize your commands!"
     The following examples show the approach you should follow. Do not use the details shown -- you must substitute in your specific information, such as the name of the cluster login server, your cluster username (here we use "test"), the name of the compute node that is assigned to your job by SLURM and the TCP/IP port number assigned (here "40000").

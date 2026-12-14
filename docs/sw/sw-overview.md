@@ -1,8 +1,8 @@
-### Introduction
+## Introduction
 
 The Joint High Performance Computing Exchange (JHPCE) offers a variety of software applications for use on the clusters. Please see the "Software" section of the navigation bar for more info. 
 
-### Resources for software packages
+## Resources for software packages
 
 We have web pages for some of the primary applications:
 
@@ -14,7 +14,7 @@ We have web pages for some of the primary applications:
 
 We use the [Lmod module system](modules.md) to manage some of the installed software packages - you can run `module avail` at the cluster prompt to list them. For more info about using modules, please consult `man module` and [our page](../sw/modules.md).
 
-### Listing currently-available software
+## Listing currently-available software
 
 System administrators place locally-written programs in a "tools" directory, `/jhpce/shared/jhpce/core/JHPCE_tools/3.0/bin/` Most of them are shell scripts, so you can inspect them with a text editor. You can also copy them and edit them to suite your needs.
 
