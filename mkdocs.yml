@@ -448,6 +448,7 @@ validation:
 extra_javascript:
   - https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js
   - javascripts/tablesort.js
+  - javascripts/extra.js
 # MM - 2026-12-09 - Add hover for links
   - javascripts/link-tooltips.js
 extra_css:
