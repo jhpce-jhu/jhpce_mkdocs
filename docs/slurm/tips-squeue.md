@@ -102,7 +102,7 @@ SACCT_FORMAT
 
 SLURM_TIME_FORMAT
 
-#### Formatting Dates/Times
+## Formatting Dates/Times
 You can use most variables defined by the STRFTIME(3) system call. [This web page](https://strftime.org) is a starting point, but what SLURM has chosen to implement may not match.
 
 * %a - abbreviated name of day of the week

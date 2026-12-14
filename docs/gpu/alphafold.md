@@ -1,4 +1,4 @@
-### Alphafold
+# Alphafold
 
 The Alphafold software is available as a module on the jhpce cluster.
 

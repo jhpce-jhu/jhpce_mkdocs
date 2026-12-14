@@ -1,12 +1,12 @@
 # Joint HPC Exchange Constitutional Principles
 
-####The HPC service center is a steward of a commons.
+##The HPC service center is a steward of a commons.
 It merely manage resources that are literally owned the stakeholders.
 
-####Policies must be consistent with Ostrom’s design principles
+##Policies must be consistent with Ostrom’s design principles
 This ensures sustainable utilization of common pool resources.
 
-####Organizations have autonomy in structuring payment model.
+##Organizations have autonomy in structuring payment model.
 Each organization can configure their computing budgets and resources, in a
 manner that is consistent with their research agendas and funding
 profiles, while being protected from exploitation by larger stakeholder
@@ -15,12 +15,12 @@ collaborations and individual PIs, can provide their local community
 with: 1) free computing, 2) subsidized computing, 3) startup packages,
 or 4) “bridge funding” for PIs who are “between grants”.
 
-####Free computing is not provided by the service center.
+##Free computing is not provided by the service center.
 Users must ask
 their funding agencies, collaborators, departments or deans to support
 their computing.
 
-####Policies for Stakeholders
+##Policies for Stakeholders
  All computing queues have associated rates and charges – there is no
 free computing for anyone, even stakeholders.
  Organizations can become stakeholders by purchase nodes.
@@ -36,7 +36,7 @@ community within their queues.
  Lack of capacity on a dedicated queue is typically a signal to
 stakeholders that it’s time to invest.
 
-####Policies for Non-Stakeholders
+##Policies for Non-Stakeholders
  Users who have no stakeholder affiliation are allowed to compute only
 on the shared queue.
  Users who have no stakeholder affiliation have no “right to compute”,
@@ -47,7 +47,7 @@ that it’s time to become a stakeholder – or compute elsewhere.
  Practically speaking, there is usually plenty of capacity on the shared
 queue.
 
-####The Shared Partition
+##The Shared Partition
  Shared queue charges defray the operating charges of the stakeholders.
 This incentivizes sharing, e.g. if a stakeholder is not using their
 hardware, the shared queue charges (incurred by other users) will cover
@@ -59,7 +59,7 @@ stakeholders and non-stakeholders alike that it’s time to invest in nodes.
  Historically, the cost for using the shared partition is about $0.01 per
 hour for a job using a single core and 5GB of RAM.
 
-####Salient storage policies
+##Salient storage policies
  There is no free storage
  Each user account comes with 100GB of home directory space
 (current rate is $0.45/GB/year, so $45/yr MAX.
