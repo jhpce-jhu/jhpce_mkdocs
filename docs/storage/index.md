@@ -115,7 +115,7 @@ As of 2026-06-26, the current project storage arrays in places are:
 <TR><TD>DCS11</TD><TD>2026</TD><TD>??</TD><TD>??TB</TD><TD>2</TD><TD>??PB</TD><TD>$??</TD><TD>$??</TD></TR>
 </TABLE>
 </div>
-###### Notes:
+### Notes:
     - Part of DCS04 was used for legacy-dcs01 space
     - Part of DCS05 was used for legacy-dcl01 space
     - DCS06 is a SSD-based array used by JADE cluster
