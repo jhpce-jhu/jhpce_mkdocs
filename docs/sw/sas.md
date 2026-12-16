@@ -2,7 +2,7 @@
 
 ## We Have A SAS Partition
 
-We created a "sas" partition because we have a limited number of licenses. The command `squeue --partition=sas` will display running and pending SAS jobs. Please use this partition by specifying `-p sas` when submitting your jobs. You can see the available resources in this partition with the command `slurmpic -p sas` If your job will not fit in the "sas" partition or you want to run your job in a PI partition you are authorized to use, you can use a different one.
+We created a "sas" partition because we have a limited number of licenses. The command ```squeue --partition=sas``` will display running and pending SAS jobs. Please use this partition by specifying `-p sas` when submitting your jobs. You can see the available resources in this partition with the command `slurmpic -p sas` If your job will not fit in the "sas" partition or you want to run your job in a PI partition you are authorized to use, you can use a different one.
 
 The amount of memory you request for your interactive session depends on the size of the data you will be manipulating! SAS has extensive internal support for dividing up work across threads and cores, so also consider requesting more CPU cores for large datasets and complex analyses. If you don't specify those resources, your job will run with 1 core and 5GB of RAM. The job will die if it exceeds the RAM requested.
 
@@ -54,7 +54,7 @@ Currently Loaded Modules:
 To display either *built-in help* or *graphical output* when running SAS, you need to specify options to allow a web browser to be launched *if called for* (it does not run otherwise). The `chromium-browser` is the only one installed in the cluster, so use that unless you install one of your own in your home directory.
 
 The initial steps are the same as we used before:
-```
+```console
 [test@jhpce03 ~]$ srun --partition sas --mem 20G --cpus-per-task=4 --pty bash
 srun: job 3178287 queued and waiting for resources
 srun: job 3178287 has been allocated resources
@@ -127,7 +127,7 @@ ENDSAS;
 ```
 
 2. Write a submit job script (e.g. sas-demo1.sh)
-```console
+```bash
 #!/bin/bash
 
 #SBATCH --partition=sas
@@ -139,26 +139,26 @@ sas class-info.sas
 ```
 
 3. Submit your matlab job
-```
+```console
 [test@login31 ~]$ sbatch sas-demo1.sh
 Submitted batch job 3178475
 ```
 
 4. Monitor the job status
-```bash
+```console
 [test@login31 ~]$ squeue --me
              JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
             3178475       sas sas-demo    test R       0:01      1 compute-101
 ```
 
 5. When the job is finished, the output files are created in your Current Working Directory
-```
+```console
 -rw-r--r-- 1 test test    0 Mar 13 16:49 slurm-3178475.out
 -rw-r--r-- 1 test test 2108 Mar 13 16:49 class-info.lst
 ```
 
 6. Look at the results from output file
-```
+```console
 [test@login31 ~]$ cat class-info.lst
 
                                                         The MEANS Procedure

@@ -9,7 +9,7 @@ The organization called JHPCE manages two clusters: JHPCE (the historical name) 
 
 {==JHPCE==} = Joint High Performance Computing Exchange
 
-{==JASPER==} = JHPCE Advanced Scientific Platform for Enabling Research Computing
+{==JASPER==} = JHPCE Advanced Scientific Platform for Enabling Research-Computing
 
 {==JADE==} = JHPCE Advanced Data Enclave
 
@@ -108,7 +108,7 @@ JADE is a secure, NIST 800-171 compliant High Performance Compute (HPC) cluster 
 The JADE cluster is designed to provide researchers with a work environment which meets or exceeds the requirements for handling Controlled Unclassified Information (CUI) data. Several communities of researchers use CUI data, such as the Genotypes and Phenotypes (dbGaP) datasets. The NIH requires NIST 800-171 compliance for dbGaP files.
 
 ## JASPER
-{==JASPER==} = JHPCE Advanced Scientific Platform for Enabling Research Computing
+{==JASPER==} = JHPCE Advanced Scientific Platform for Enabling Research-Computing
 
 JASPER is a name introduced in late 2026 for the main cluster supported by JHPCE. JASPER is being introduced so that cluster can be distinguished from the organization. Cluster names come and go over time, while the JHPCE organization will remain.
 
