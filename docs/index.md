@@ -2,8 +2,7 @@
 hide:
   - toc
 ---
-
-# Joint HPC Exchange
+#
 <picture>
   <!-- 1. Mobile (< 768px): Stops here and uses inline 1x1 pixel (0 network requests) -->
   <source media="(max-width: 767px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">

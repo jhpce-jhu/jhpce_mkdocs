@@ -2,7 +2,7 @@
 # Beware, this is YAML and YAML CARES. A LOT. (too much)
 
 #site_name: JHPCE - Joint High Performance Computing Exchange<br>JASPER - JHPCE Advanced Scientific Platform Enabling Research-Computing<br>JADE - JHPCE Advanced Data Enclave
-site_name: JHPCE
+site_name: JHPCE - Joint High Performance Computing Exchange
 site_url: https://jhpce.jhu.edu/
 
 # It may be necessary to quote strings used on the left hand side of

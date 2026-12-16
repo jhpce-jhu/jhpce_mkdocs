@@ -1,4 +1,10 @@
-
+<style>
+  /* Override default code block text color */
+  .md-typeset code {
+    --md-code-fg-color: #000000;
+    --md-code-bg-color: #ffffff;
+  }
+</style>
 FY2026Q2 compute rates per queue/partition
 ```
                queue rate $/GBhr
