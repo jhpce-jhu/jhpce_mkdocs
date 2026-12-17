@@ -9,7 +9,7 @@ site_url: https://jhpce.jhu.edu/
 # navigation bar lines! For example, that is required if you want to
 # include a colon.
 nav:
-  - Home:
+  - Home Page:
     - index.md
     - About Us:
       - JHPCE Model: aboutus/model.md
