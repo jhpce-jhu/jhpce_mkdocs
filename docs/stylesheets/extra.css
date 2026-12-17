@@ -60,7 +60,7 @@
 .md-nav--primary .md-nav__link[href="../../../.."] {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 24px;
 }
 
 @media (max-width: 767px) {
