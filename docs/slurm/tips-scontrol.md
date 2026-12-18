@@ -269,6 +269,9 @@ Some flags are important to include. They are capitalized here to make them stan
      ==Without FLEX, jobs will be killed the moment a reservation ends==
    
      FLEX allows for smooth backfilling, because SLURM can schedule and start reservation-linked jobs early if the nodes happen to clear out ahead of schedule.
+     
+!!! Note "FLEX means jobs can exceed reservation sizes"
+    Above we talked about the job resource that is _time_. Using FLEX also means that jobs can request more of other resources than the reservation contains (ram, cores, gpu). We don't use reservations to control usage -- that is done by SLURM using cgroup's associated with each job. We use reservations to ensure availability for the users or groups in the reservation: "I need at least N cores/M of RAM guaranteed to be available when I need them, and if more is free, I'd like to use it." 
 
 * **IGNORE_JOBS** - Ignore currently running jobs when creating the reservation. Otherwise you will be prevented from creating the reservation.
 
