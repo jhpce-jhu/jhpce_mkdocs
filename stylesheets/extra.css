@@ -51,7 +51,7 @@
 .md-sidebar--primary .md-nav--primary > .md-nav__list > .md-nav__item:first-child > .md-nav__link {
   display: flex;
   align-items: center;
-  min-height: 50px;
+  min-height: 00px;
 }
 .md-nav--primary .md-nav__link[href="."],
 .md-nav--primary .md-nav__link[href="./"],
