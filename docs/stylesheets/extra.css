@@ -52,7 +52,7 @@
   display: flex;
   align-items: center;
   margin: 12px; /* Adds 12px of space on top, right, bottom, and left */
-  min-height: 10px;
+  min-height: 30px;
 }
 .md-nav--primary .md-nav__link[href="."],
 .md-nav--primary .md-nav__link[href="./"],
