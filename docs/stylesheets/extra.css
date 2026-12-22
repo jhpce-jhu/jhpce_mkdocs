@@ -51,7 +51,7 @@
 .md-sidebar--primary .md-nav--primary > .md-nav__list > .md-nav__item:first-child > .md-nav__link {
   display: flex;
   align-items: center;
-  margin: 12px; /* Adds 12px of space on top, right, bottom, and left */
+  margin: 0px; /* Adds 12px of space on top, right, bottom, and left */
   min-height: 30px;
 }
 .md-nav--primary .md-nav__link[href="."],
@@ -61,7 +61,7 @@
 .md-nav--primary .md-nav__link[href="../../../.."] {
   display: flex;
   align-items: center;
-  min-height: 45px;
+/*  min-height: 45px; */
 }
 
 @media (max-width: 767px) {
@@ -76,10 +76,17 @@
 .md-nav--secondary .md-nav__link {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 36px;
+  min-width: 36px;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 2px;
+  padding-bottom: 2px;
+/*  min-height: 44px;
   min-width: 44px;
-  margin-top: 0px;
-  margin-bottom: 0px;
+  margin-top: -6px;
+  margin-bottom: -6px; 
+*/
 }
 
 /* ==========================================================================
@@ -469,10 +476,12 @@ summary,
   min-height: 44px;
 }
 
+
 .md-nav__link .md-nav__icon {
-  min-width: 24px;
-  min-height: 24px;
+  min-width: 32px;
+  min-height: 32px;
 }
+
 
 /* Nav links stay left-aligned (must stay after the block above) */
 .md-nav__link {
