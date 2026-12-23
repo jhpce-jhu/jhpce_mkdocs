@@ -31,6 +31,8 @@ The [Frontera](https://docs.tacc.utexas.edu/hpc/frontera/#containers) site's sec
 
 [NERSC](https://docs.nersc.gov/development/containers/podman-hpc/podman-beginner-tutorial/) has a well-written set of pages about using [podman-hpc](https://docs.nersc.gov/development/containers/podman-hpc/overview/), which might serve as an example of just building and using containers even without podman-hpc
 
+<!-- Pages coming up as not working
 Zurich pages on [Singularity](https://doc.zih.tu-dresden.de/software/containers/) and [Recipes and Hints](https://doc.zih.tu-dresden.de/software/singularity_recipe_hints/)
+-->
 
 USC pages on [Apptainer (former Singularity)](https://www.carc.usc.edu/user-guides/hpc-systems/software/apptainer.html)
