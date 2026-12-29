@@ -7397,8 +7397,8 @@ opened up.</p>
 <p>Follow the start of the block with an optional class keyword (like "tip" or "warning") or classes (separated with spaces) and the summary contained in double quotes.</p>
 <p>After the header line which creates the detail block, add your content.</p>
 <p>Every line of the content must be indented with FOUR SPACES.</p>
-<div class="language-text highlight"><pre><span></span><code>Nesting:
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>Nesting:
+</span></code></pre></div>
 <p>Another detail can be nested inside the first by adding another
 blank line, another detail header line and its content block. But <mark class="critic">this
 header line needs to include the class_keyword "multiple".</mark></p>
@@ -7450,50 +7450,50 @@ tab characters though!!!)</p>
 </details>
 <p>{: aria-label="Details are collapsed (by default)" }
     === "Mac Way"</p>
-<div class="language-text highlight"><pre><span></span><code>    ```
-    Contents for Mac users
-    ```
-
-=== "Windows Way"
-
-    ```
-    Contents for Mac users
-    ```
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>    ```
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>    Contents for Mac users
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>    ```
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>=== "Windows Way"
+</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>
+</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a>    ```
+</span><span id="__span-27-8"><a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a>    Contents for Mac users
+</span><span id="__span-27-9"><a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a>    ```
+</span></code></pre></div>
 <div class="admonition example">
 <p class="admonition-title">Admonitions are always expanded</p>
 </div>
 <p>{: aria-label="Admonitions are always expanded" }
     Each tab contains a block of text. Here we've added programming language specifier keywords.</p>
-<div class="language-text highlight"><pre><span></span><code>=== "C++"
-    Contents for C++ code
-    ```c++
-    #include &lt;iostream&gt;
-
-    int main() {
-    std::cout &lt;&lt; "Hello World!";
-    return 0;
-    }
-    ```
-
-=== "Python"
-
-    ```python
-    print('Hello, world!')
-    ```
-
-=== "Bash"
-    Discussion about bash code
-    ```bash
-    usage()
-    {
-    echo "Usage: $0 [-h] "
-    echo "Displays all defined QOS with nice formatting."
-    echo "Caution, this script may not show all fields relevant/used in future."
-    echo "    -h     |--help        display usage"
-    }
-    ```
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>=== "C++"
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>    Contents for C++ code
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>    ```c++
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>    #include &lt;iostream&gt;
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>
+</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a>    int main() {
+</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a>    std::cout &lt;&lt; "Hello World!";
+</span><span id="__span-28-8"><a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a>    return 0;
+</span><span id="__span-28-9"><a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a>    }
+</span><span id="__span-28-10"><a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a>    ```
+</span><span id="__span-28-11"><a id="__codelineno-28-11" name="__codelineno-28-11" href="#__codelineno-28-11"></a>
+</span><span id="__span-28-12"><a id="__codelineno-28-12" name="__codelineno-28-12" href="#__codelineno-28-12"></a>=== "Python"
+</span><span id="__span-28-13"><a id="__codelineno-28-13" name="__codelineno-28-13" href="#__codelineno-28-13"></a>
+</span><span id="__span-28-14"><a id="__codelineno-28-14" name="__codelineno-28-14" href="#__codelineno-28-14"></a>    ```python
+</span><span id="__span-28-15"><a id="__codelineno-28-15" name="__codelineno-28-15" href="#__codelineno-28-15"></a>    print('Hello, world!')
+</span><span id="__span-28-16"><a id="__codelineno-28-16" name="__codelineno-28-16" href="#__codelineno-28-16"></a>    ```
+</span><span id="__span-28-17"><a id="__codelineno-28-17" name="__codelineno-28-17" href="#__codelineno-28-17"></a>
+</span><span id="__span-28-18"><a id="__codelineno-28-18" name="__codelineno-28-18" href="#__codelineno-28-18"></a>=== "Bash"
+</span><span id="__span-28-19"><a id="__codelineno-28-19" name="__codelineno-28-19" href="#__codelineno-28-19"></a>    Discussion about bash code
+</span><span id="__span-28-20"><a id="__codelineno-28-20" name="__codelineno-28-20" href="#__codelineno-28-20"></a>    ```bash
+</span><span id="__span-28-21"><a id="__codelineno-28-21" name="__codelineno-28-21" href="#__codelineno-28-21"></a>    usage()
+</span><span id="__span-28-22"><a id="__codelineno-28-22" name="__codelineno-28-22" href="#__codelineno-28-22"></a>    {
+</span><span id="__span-28-23"><a id="__codelineno-28-23" name="__codelineno-28-23" href="#__codelineno-28-23"></a>    echo "Usage: $0 [-h] "
+</span><span id="__span-28-24"><a id="__codelineno-28-24" name="__codelineno-28-24" href="#__codelineno-28-24"></a>    echo "Displays all defined QOS with nice formatting."
+</span><span id="__span-28-25"><a id="__codelineno-28-25" name="__codelineno-28-25" href="#__codelineno-28-25"></a>    echo "Caution, this script may not show all fields relevant/used in future."
+</span><span id="__span-28-26"><a id="__codelineno-28-26" name="__codelineno-28-26" href="#__codelineno-28-26"></a>    echo "    -h     |--help        display usage"
+</span><span id="__span-28-27"><a id="__codelineno-28-27" name="__codelineno-28-27" href="#__codelineno-28-27"></a>    }
+</span><span id="__span-28-28"><a id="__codelineno-28-28" name="__codelineno-28-28" href="#__codelineno-28-28"></a>    ```
+</span></code></pre></div>
 <h2 id="frontmatter">Frontmatter<a class="headerlink" href="#frontmatter" title="Anchor link to this section for reference">&para;</a></h2>
 <p>The beginning of a document can contain a special section called <code>Frontmatter</code>. This is important tool to know exists, as the directives placed here can impact how the page is rendered
 and how the page is dealt with inside the website (you can exclude pages from search results and other such exceptions or page-specific modifications).</p>

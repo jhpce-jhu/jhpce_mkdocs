@@ -6352,14 +6352,14 @@ directories like ~/.cache/ can contain large amounts of material.)</p>
 <p>{: aria-label="Login node" }
     <a href="" id="login-node"></a>
     <mark class="critic">You must change your settings or commands to use the JADE login server.</mark></p>
-<div class="language-text highlight"><pre><span></span><code>JADE:   **jade01.jhsph.edu**&lt;br&gt;
-
-=== "Windows users"
-    If you are on a Windows system, you will need to create new MobaXterm SSH and SFTP "Sessions" for the jade01.jhsph.edu login node. There are notes for doing this on page 18 of the [C-SUB orientation](../../orient/images/latest-csub-orient.pdf), (though you would substitute **jade01.jhpce.edu** for jhpcecms01.jhsph.edu).
-
-=== "Mac &amp; Linux users"
-    You will need to adjust your ssh and sftp commands to use **jade01.jhsph.edu** instead of jhpcecms01.jhsph.edu.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>JADE:   **jade01.jhsph.edu**&lt;br&gt;
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>=== "Windows users"
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    If you are on a Windows system, you will need to create new MobaXterm SSH and SFTP "Sessions" for the jade01.jhsph.edu login node. There are notes for doing this on page 18 of the [C-SUB orientation](../../orient/images/latest-csub-orient.pdf), (though you would substitute **jade01.jhpce.edu** for jhpcecms01.jhsph.edu).
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>=== "Mac &amp; Linux users"
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    You will need to adjust your ssh and sftp commands to use **jade01.jhsph.edu** instead of jhpcecms01.jhsph.edu.
+</span></code></pre></div>
 <!-- ------------------------------------------------------------------------->
 <details class="danger">
 <summary>Paths have changed</summary>
@@ -6451,8 +6451,7 @@ in the name of the CMS community's default partition.</mark> <strong>The file
 <code>~/.slurm/defaults</code> contains a line specifying "c-shared" as the default.</strong></p>
 <p>The command <code>slurmpic -a</code> will show you all of the currently defined nodes
 and partition names. (<code>scontrol show node &lt;node_name&gt;</code> will show you all of
-the info about a particular node, and <code>scontrol show partition
-&lt;partition_name&gt;</code> will display the full partition definition.)</p>
+the info about a particular node, and <code>scontrol show partition &lt;partition_name&gt;</code> will display the full partition definition.)</p>
 <p>We have a document explaining how to replace strings in documents using <code>sed</code>
 <a href="../sed-tips-jade/">here</a>.</p>
 </details>
@@ -6516,50 +6515,50 @@ You can specify your choices in three places, in ascending priority: </p>
     <mark class="critic">JADE uses the same TCP/IP networking ports as were used on the C-SUB:</mark><br><br>
     Data going <strong>into</strong> the cluster: <strong>22011</strong><br>
     Data coming <strong>out of</strong> the cluster: <strong>22027</strong></p>
-<div class="language-text highlight"><pre><span></span><code>JADE uses different paths to store this kind of data. 
-We cannot create symbolic links to hide this change.
-
-C-SUB
-
-    Incoming   /cms01/incoming/&lt;username&gt;
-    Outgoing   /cms01/outgoing/&lt;username&gt;
-
-JADE
-
-    Incoming   /users/cms/&lt;cdua&gt;/&lt;username&gt; (your home directory)
-    Outgoing   /transfer/out/cms/&lt;cdua&gt;/&lt;username&gt;
-
-    Example:
-    Incoming   /users/cms/c55548/c-jxu123-55548
-    Outgoing   /transfer/out/cms/c55548/c-jxu123-55548
-
-**There are two ways you work with these new paths - when inside an SFTP
-transaction and when you are accessing files in the operating system.**
-Click on each tab below to learn more.
-
-=== "During SFTP"
-    When you connect with SFTP to JADE, the SFTP server program places you
-    inside the directory appropriate for your community. You can only see
-    files below that point.
-
-    So you "start from" either `/users/cms/&lt;cdua&gt;/&lt;username&gt;` or `/transfer/out/cms/`
-
-    ** When pulling files out of JADE, to reach your own files, you need to cd into your group's directory (it is named with a leading 'c' character followed by your DUA number), then into your own personal directory. **
-
-    For example: `cd c55548/c-jxu123-55548`
-
-    If you use the MobaXterm SFTP program, there is a place in the session's
-    settings where you can specify your directory. If you configure that
-    once, you will automatically "land" in your final destination without
-    having to issue any cd commands every time.
-
-=== "While in the operating system"
-    After you transfer files into JADE, you will look for them wherever you chose to put them. You could have put them in your home directory or you might have changed directory and placed them somewhere else. This is true whether using your shell prompt or a graphic interface, such
-as the file manager `thunar`.
-
-    <mark class="critic">On the C-SUB, you used `/cms01/incoming/&lt;username&gt;`&lt;br&gt;
-    On JADE, you use any directory where you had write ability. </mark>
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>JADE uses different paths to store this kind of data. 
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>We cannot create symbolic links to hide this change.
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>C-SUB
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    Incoming   /cms01/incoming/&lt;username&gt;
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    Outgoing   /cms01/outgoing/&lt;username&gt;
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>JADE
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    Incoming   /users/cms/&lt;cdua&gt;/&lt;username&gt; (your home directory)
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    Outgoing   /transfer/out/cms/&lt;cdua&gt;/&lt;username&gt;
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    Example:
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    Incoming   /users/cms/c55548/c-jxu123-55548
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    Outgoing   /transfer/out/cms/c55548/c-jxu123-55548
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>**There are two ways you work with these new paths - when inside an SFTP
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>transaction and when you are accessing files in the operating system.**
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>Click on each tab below to learn more.
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>=== "During SFTP"
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    When you connect with SFTP to JADE, the SFTP server program places you
+</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>    inside the directory appropriate for your community. You can only see
+</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>    files below that point.
+</span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>
+</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>    So you "start from" either `/users/cms/&lt;cdua&gt;/&lt;username&gt;` or `/transfer/out/cms/`
+</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>
+</span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>    ** When pulling files out of JADE, to reach your own files, you need to cd into your group's directory (it is named with a leading 'c' character followed by your DUA number), then into your own personal directory. **
+</span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>
+</span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>    For example: `cd c55548/c-jxu123-55548`
+</span><span id="__span-2-32"><a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>
+</span><span id="__span-2-33"><a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>    If you use the MobaXterm SFTP program, there is a place in the session's
+</span><span id="__span-2-34"><a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>    settings where you can specify your directory. If you configure that
+</span><span id="__span-2-35"><a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>    once, you will automatically "land" in your final destination without
+</span><span id="__span-2-36"><a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>    having to issue any cd commands every time.
+</span><span id="__span-2-37"><a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>
+</span><span id="__span-2-38"><a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>=== "While in the operating system"
+</span><span id="__span-2-39"><a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>    After you transfer files into JADE, you will look for them wherever you chose to put them. You could have put them in your home directory or you might have changed directory and placed them somewhere else. This is true whether using your shell prompt or a graphic interface, such
+</span><span id="__span-2-40"><a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a>as the file manager `thunar`.
+</span><span id="__span-2-41"><a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a>
+</span><span id="__span-2-42"><a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a>    <mark class="critic">On the C-SUB, you used `/cms01/incoming/&lt;username&gt;`&lt;br&gt;
+</span><span id="__span-2-43"><a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a>    On JADE, you use any directory where you had write ability. </mark>
+</span></code></pre></div>
 <!-- ------------------------------------------------------------------------->
 <details class="danger">
 <summary>Data moderation process - differs only for moderators</summary>

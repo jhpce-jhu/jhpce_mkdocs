@@ -7882,69 +7882,69 @@ decimal2binary.sh       list-dir.sh          special-pattern.sh
 </span><span id="__span-0-3"><a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>c<span class="w">               </span>cms
 </span><span id="__span-0-4"><a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a>d<span class="w">               </span>dbGap
 </span><span id="__span-0-5"><a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a>s<span class="w">               </span>sysadmin
-</span></code></pre><pre><span></span><code>JADE:   **jade01.jhsph.edu**&lt;br&gt;
-
-=== "Windows users"
-    If you are on a Windows system, you will need to create new MobaXterm SSH and SFTP "Sessions" for the jade01.jhsph.edu login node. There are notes for doing this on page 18 of the [C-SUB orientation](../../orient/images/latest-csub-orient.pdf), (though you would substitute **jade01.jhpce.edu** for jhpcecms01.jhsph.edu).
-
-=== "Mac &amp; Linux users"
-    You will need to adjust your ssh and sftp commands to use **jade01.jhsph.edu** instead of jhpcecms01.jhsph.edu.
-</code></pre><pre><span></span><code>JADE uses different paths to store this kind of data. 
-We cannot create symbolic links to hide this change.
-
-C-SUB
-
-    Incoming   /cms01/incoming/&lt;username&gt;
-    Outgoing   /cms01/outgoing/&lt;username&gt;
-
-JADE
-
-    Incoming   /users/cms/&lt;cdua&gt;/&lt;username&gt; (your home directory)
-    Outgoing   /transfer/out/cms/&lt;cdua&gt;/&lt;username&gt;
-
-    Example:
-    Incoming   /users/cms/c55548/c-jxu123-55548
-    Outgoing   /transfer/out/cms/c55548/c-jxu123-55548
-
-**There are two ways you work with these new paths - when inside an SFTP
-transaction and when you are accessing files in the operating system.**
-Click on each tab below to learn more.
-
-=== "During SFTP"
-    When you connect with SFTP to JADE, the SFTP server program places you
-    inside the directory appropriate for your community. You can only see
-    files below that point.
-
-    So you "start from" either `/users/cms/&lt;cdua&gt;/&lt;username&gt;` or `/transfer/out/cms/`
-
-    ** When pulling files out of JADE, to reach your own files, you need to cd into your group's directory (it is named with a leading 'c' character followed by your DUA number), then into your own personal directory. **
-
-    For example: `cd c55548/c-jxu123-55548`
-
-    If you use the MobaXterm SFTP program, there is a place in the session's
-    settings where you can specify your directory. If you configure that
-    once, you will automatically "land" in your final destination without
-    having to issue any cd commands every time.
-
-=== "While in the operating system"
-    After you transfer files into JADE, you will look for them wherever you chose to put them. You could have put them in your home directory or you might have changed directory and placed them somewhere else. This is true whether using your shell prompt or a graphic interface, such
-as the file manager `thunar`.
-
-    <mark class="critic">On the C-SUB, you used `/cms01/incoming/&lt;username&gt;`&lt;br&gt;
-    On JADE, you use any directory where you had write ability. </mark>
-</code></pre><h2><a class="heading" href="..//jade/transition/deltas-dbgap-details/">Change details</a></h2><a class="url" href="..//jade/transition/deltas-dbgap-details/">/jade/transition/deltas-dbgap-details/</a><pre><span></span><code><span id="__span-0-1"><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>Character<span class="w">       </span>Name
+</span></code></pre><pre><span></span><code><span id="__span-1-1"><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>JADE:   **jade01.jhsph.edu**&lt;br&gt;
+</span><span id="__span-1-2"><a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a>=== "Windows users"
+</span><span id="__span-1-4"><a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a>    If you are on a Windows system, you will need to create new MobaXterm SSH and SFTP "Sessions" for the jade01.jhsph.edu login node. There are notes for doing this on page 18 of the [C-SUB orientation](../../orient/images/latest-csub-orient.pdf), (though you would substitute **jade01.jhpce.edu** for jhpcecms01.jhsph.edu).
+</span><span id="__span-1-5"><a href="#__codelineno-1-5" id="__codelineno-1-5" name="__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a href="#__codelineno-1-6" id="__codelineno-1-6" name="__codelineno-1-6"></a>=== "Mac &amp; Linux users"
+</span><span id="__span-1-7"><a href="#__codelineno-1-7" id="__codelineno-1-7" name="__codelineno-1-7"></a>    You will need to adjust your ssh and sftp commands to use **jade01.jhsph.edu** instead of jhpcecms01.jhsph.edu.
+</span></code></pre><pre><span></span><code><span id="__span-2-1"><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>JADE uses different paths to store this kind of data. 
+</span><span id="__span-2-2"><a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>We cannot create symbolic links to hide this change.
+</span><span id="__span-2-3"><a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a href="#__codelineno-2-4" id="__codelineno-2-4" name="__codelineno-2-4"></a>C-SUB
+</span><span id="__span-2-5"><a href="#__codelineno-2-5" id="__codelineno-2-5" name="__codelineno-2-5"></a>
+</span><span id="__span-2-6"><a href="#__codelineno-2-6" id="__codelineno-2-6" name="__codelineno-2-6"></a>    Incoming   /cms01/incoming/&lt;username&gt;
+</span><span id="__span-2-7"><a href="#__codelineno-2-7" id="__codelineno-2-7" name="__codelineno-2-7"></a>    Outgoing   /cms01/outgoing/&lt;username&gt;
+</span><span id="__span-2-8"><a href="#__codelineno-2-8" id="__codelineno-2-8" name="__codelineno-2-8"></a>
+</span><span id="__span-2-9"><a href="#__codelineno-2-9" id="__codelineno-2-9" name="__codelineno-2-9"></a>JADE
+</span><span id="__span-2-10"><a href="#__codelineno-2-10" id="__codelineno-2-10" name="__codelineno-2-10"></a>
+</span><span id="__span-2-11"><a href="#__codelineno-2-11" id="__codelineno-2-11" name="__codelineno-2-11"></a>    Incoming   /users/cms/&lt;cdua&gt;/&lt;username&gt; (your home directory)
+</span><span id="__span-2-12"><a href="#__codelineno-2-12" id="__codelineno-2-12" name="__codelineno-2-12"></a>    Outgoing   /transfer/out/cms/&lt;cdua&gt;/&lt;username&gt;
+</span><span id="__span-2-13"><a href="#__codelineno-2-13" id="__codelineno-2-13" name="__codelineno-2-13"></a>
+</span><span id="__span-2-14"><a href="#__codelineno-2-14" id="__codelineno-2-14" name="__codelineno-2-14"></a>    Example:
+</span><span id="__span-2-15"><a href="#__codelineno-2-15" id="__codelineno-2-15" name="__codelineno-2-15"></a>    Incoming   /users/cms/c55548/c-jxu123-55548
+</span><span id="__span-2-16"><a href="#__codelineno-2-16" id="__codelineno-2-16" name="__codelineno-2-16"></a>    Outgoing   /transfer/out/cms/c55548/c-jxu123-55548
+</span><span id="__span-2-17"><a href="#__codelineno-2-17" id="__codelineno-2-17" name="__codelineno-2-17"></a>
+</span><span id="__span-2-18"><a href="#__codelineno-2-18" id="__codelineno-2-18" name="__codelineno-2-18"></a>**There are two ways you work with these new paths - when inside an SFTP
+</span><span id="__span-2-19"><a href="#__codelineno-2-19" id="__codelineno-2-19" name="__codelineno-2-19"></a>transaction and when you are accessing files in the operating system.**
+</span><span id="__span-2-20"><a href="#__codelineno-2-20" id="__codelineno-2-20" name="__codelineno-2-20"></a>Click on each tab below to learn more.
+</span><span id="__span-2-21"><a href="#__codelineno-2-21" id="__codelineno-2-21" name="__codelineno-2-21"></a>
+</span><span id="__span-2-22"><a href="#__codelineno-2-22" id="__codelineno-2-22" name="__codelineno-2-22"></a>=== "During SFTP"
+</span><span id="__span-2-23"><a href="#__codelineno-2-23" id="__codelineno-2-23" name="__codelineno-2-23"></a>    When you connect with SFTP to JADE, the SFTP server program places you
+</span><span id="__span-2-24"><a href="#__codelineno-2-24" id="__codelineno-2-24" name="__codelineno-2-24"></a>    inside the directory appropriate for your community. You can only see
+</span><span id="__span-2-25"><a href="#__codelineno-2-25" id="__codelineno-2-25" name="__codelineno-2-25"></a>    files below that point.
+</span><span id="__span-2-26"><a href="#__codelineno-2-26" id="__codelineno-2-26" name="__codelineno-2-26"></a>
+</span><span id="__span-2-27"><a href="#__codelineno-2-27" id="__codelineno-2-27" name="__codelineno-2-27"></a>    So you "start from" either `/users/cms/&lt;cdua&gt;/&lt;username&gt;` or `/transfer/out/cms/`
+</span><span id="__span-2-28"><a href="#__codelineno-2-28" id="__codelineno-2-28" name="__codelineno-2-28"></a>
+</span><span id="__span-2-29"><a href="#__codelineno-2-29" id="__codelineno-2-29" name="__codelineno-2-29"></a>    ** When pulling files out of JADE, to reach your own files, you need to cd into your group's directory (it is named with a leading 'c' character followed by your DUA number), then into your own personal directory. **
+</span><span id="__span-2-30"><a href="#__codelineno-2-30" id="__codelineno-2-30" name="__codelineno-2-30"></a>
+</span><span id="__span-2-31"><a href="#__codelineno-2-31" id="__codelineno-2-31" name="__codelineno-2-31"></a>    For example: `cd c55548/c-jxu123-55548`
+</span><span id="__span-2-32"><a href="#__codelineno-2-32" id="__codelineno-2-32" name="__codelineno-2-32"></a>
+</span><span id="__span-2-33"><a href="#__codelineno-2-33" id="__codelineno-2-33" name="__codelineno-2-33"></a>    If you use the MobaXterm SFTP program, there is a place in the session's
+</span><span id="__span-2-34"><a href="#__codelineno-2-34" id="__codelineno-2-34" name="__codelineno-2-34"></a>    settings where you can specify your directory. If you configure that
+</span><span id="__span-2-35"><a href="#__codelineno-2-35" id="__codelineno-2-35" name="__codelineno-2-35"></a>    once, you will automatically "land" in your final destination without
+</span><span id="__span-2-36"><a href="#__codelineno-2-36" id="__codelineno-2-36" name="__codelineno-2-36"></a>    having to issue any cd commands every time.
+</span><span id="__span-2-37"><a href="#__codelineno-2-37" id="__codelineno-2-37" name="__codelineno-2-37"></a>
+</span><span id="__span-2-38"><a href="#__codelineno-2-38" id="__codelineno-2-38" name="__codelineno-2-38"></a>=== "While in the operating system"
+</span><span id="__span-2-39"><a href="#__codelineno-2-39" id="__codelineno-2-39" name="__codelineno-2-39"></a>    After you transfer files into JADE, you will look for them wherever you chose to put them. You could have put them in your home directory or you might have changed directory and placed them somewhere else. This is true whether using your shell prompt or a graphic interface, such
+</span><span id="__span-2-40"><a href="#__codelineno-2-40" id="__codelineno-2-40" name="__codelineno-2-40"></a>as the file manager `thunar`.
+</span><span id="__span-2-41"><a href="#__codelineno-2-41" id="__codelineno-2-41" name="__codelineno-2-41"></a>
+</span><span id="__span-2-42"><a href="#__codelineno-2-42" id="__codelineno-2-42" name="__codelineno-2-42"></a>    <mark class="critic">On the C-SUB, you used `/cms01/incoming/&lt;username&gt;`&lt;br&gt;
+</mark></span><span id="__span-2-43"><a href="#__codelineno-2-43" id="__codelineno-2-43" name="__codelineno-2-43"></a>    On JADE, you use any directory where you had write ability. 
+</span></code></pre><h2><a class="heading" href="..//jade/transition/deltas-dbgap-details/">Change details</a></h2><a class="url" href="..//jade/transition/deltas-dbgap-details/">/jade/transition/deltas-dbgap-details/</a><pre><span></span><code><span id="__span-0-1"><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>Character<span class="w">       </span>Name
 </span><span id="__span-0-2"><a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>----------<span class="w">      </span>----------<span class="w"> </span>
 </span><span id="__span-0-3"><a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>c<span class="w">               </span>cms
 </span><span id="__span-0-4"><a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a>d<span class="w">               </span>dbGap
 </span><span id="__span-0-5"><a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a>s<span class="w">               </span>sysadmin
-</span></code></pre><pre><span></span><code>JADE: **jade01.jhsph.edu**
-
-=== "Windows users"
-    If you are on a Windows system, you will need to create new MobaXterm SSH and SFTP Sessions for the jade01.jhsph.edu login node.
-
-=== "Mac &amp; Linux users"
-    You will need to adjust your ssh and sftp commands to use **jade01.jhsph.edu** instead of either jhpce01.jhsph.edu or jhpce03.jhsph.edu.
-</code></pre><h2><a class="heading" href="..//jade/transition/sed-tips-jade/">Using sed to modify files</a></h2><a class="url" href="..//jade/transition/sed-tips-jade/">/jade/transition/sed-tips-jade/</a><pre><span></span><code><span id="__span-0-1"><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="gp">% </span>date
+</span></code></pre><pre><span></span><code><span id="__span-1-1"><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>JADE: **jade01.jhsph.edu**
+</span><span id="__span-1-2"><a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a>=== "Windows users"
+</span><span id="__span-1-4"><a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a>    If you are on a Windows system, you will need to create new MobaXterm SSH and SFTP Sessions for the jade01.jhsph.edu login node.
+</span><span id="__span-1-5"><a href="#__codelineno-1-5" id="__codelineno-1-5" name="__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a href="#__codelineno-1-6" id="__codelineno-1-6" name="__codelineno-1-6"></a>=== "Mac &amp; Linux users"
+</span><span id="__span-1-7"><a href="#__codelineno-1-7" id="__codelineno-1-7" name="__codelineno-1-7"></a>    You will need to adjust your ssh and sftp commands to use **jade01.jhsph.edu** instead of either jhpce01.jhsph.edu or jhpce03.jhsph.edu.
+</span></code></pre><h2><a class="heading" href="..//jade/transition/sed-tips-jade/">Using sed to modify files</a></h2><a class="url" href="..//jade/transition/sed-tips-jade/">/jade/transition/sed-tips-jade/</a><pre><span></span><code><span id="__span-0-1"><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="gp">% </span>date
 </span><span id="__span-0-2"><a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="go">Fri Dec 26 19:28:49 EST 2025</span>
 </span><span id="__span-0-3"><a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>
 </span><span id="__span-0-4"><a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="gp">% </span>date<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-e<span class="w"> </span><span class="s1">'s/Fri/Friday/'</span>
@@ -8005,45 +8005,45 @@ as the file manager `thunar`.
 </span><span id="__span-0-3"><a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="se">\*</span>.md<span class="w"> </span>-exec<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="s2">"s/www.jhpce.jhu.edu/jhpce-old.jhu.edu/g"</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
 </span><span id="__span-0-4"><a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="se">\*</span>.md<span class="w"> </span>-exec<span class="w"> </span>grep<span class="w"> </span>-il<span class="w"> </span><span class="s2">"jhpce-old.jhu.edu"</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>git<span class="w"> </span>add
 </span></code></pre><pre><span></span><code><span id="__span-1-1"><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>sacct<span class="w"> </span>-s<span class="w"> </span>F<span class="w"> </span>-o<span class="w"> </span><span class="s2">"user,jobid,state,nodelist,start,end,exitcode"</span><span class="w"> </span>-S<span class="w"> </span>noon<span class="w"> </span>-E<span class="w"> </span>now
-</span></code></pre><pre><span></span><code>Nesting:
-</code></pre><pre><span></span><code>    ```
-    Contents for Mac users
-    ```
-
-=== "Windows Way"
-
-    ```
-    Contents for Mac users
-    ```
-</code></pre><pre><span></span><code>=== "C++"
-    Contents for C++ code
-    ```c++
-    #include &lt;iostream&gt;
-
-    int main() {
-    std::cout &lt;&lt; "Hello World!";
-    return 0;
-    }
-    ```
-
-=== "Python"
-
-    ```python
-    print('Hello, world!')
-    ```
-
-=== "Bash"
-    Discussion about bash code
-    ```bash
-    usage()
-    {
-    echo "Usage: $0 [-h] "
-    echo "Displays all defined QOS with nice formatting."
-    echo "Caution, this script may not show all fields relevant/used in future."
-    echo "    -h     |--help        display usage"
-    }
-    ```
-</code></pre><pre><span></span><code><span id="__span-7-1"><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a>---
+</span></code></pre><pre><span></span><code><span id="__span-26-1"><a href="#__codelineno-26-1" id="__codelineno-26-1" name="__codelineno-26-1"></a>Nesting:
+</span></code></pre><pre><span></span><code><span id="__span-27-1"><a href="#__codelineno-27-1" id="__codelineno-27-1" name="__codelineno-27-1"></a>    ```
+</span><span id="__span-27-2"><a href="#__codelineno-27-2" id="__codelineno-27-2" name="__codelineno-27-2"></a>    Contents for Mac users
+</span><span id="__span-27-3"><a href="#__codelineno-27-3" id="__codelineno-27-3" name="__codelineno-27-3"></a>    ```
+</span><span id="__span-27-4"><a href="#__codelineno-27-4" id="__codelineno-27-4" name="__codelineno-27-4"></a>
+</span><span id="__span-27-5"><a href="#__codelineno-27-5" id="__codelineno-27-5" name="__codelineno-27-5"></a>=== "Windows Way"
+</span><span id="__span-27-6"><a href="#__codelineno-27-6" id="__codelineno-27-6" name="__codelineno-27-6"></a>
+</span><span id="__span-27-7"><a href="#__codelineno-27-7" id="__codelineno-27-7" name="__codelineno-27-7"></a>    ```
+</span><span id="__span-27-8"><a href="#__codelineno-27-8" id="__codelineno-27-8" name="__codelineno-27-8"></a>    Contents for Mac users
+</span><span id="__span-27-9"><a href="#__codelineno-27-9" id="__codelineno-27-9" name="__codelineno-27-9"></a>    ```
+</span></code></pre><pre><span></span><code><span id="__span-28-1"><a href="#__codelineno-28-1" id="__codelineno-28-1" name="__codelineno-28-1"></a>=== "C++"
+</span><span id="__span-28-2"><a href="#__codelineno-28-2" id="__codelineno-28-2" name="__codelineno-28-2"></a>    Contents for C++ code
+</span><span id="__span-28-3"><a href="#__codelineno-28-3" id="__codelineno-28-3" name="__codelineno-28-3"></a>    ```c++
+</span><span id="__span-28-4"><a href="#__codelineno-28-4" id="__codelineno-28-4" name="__codelineno-28-4"></a>    #include &lt;iostream&gt;
+</span><span id="__span-28-5"><a href="#__codelineno-28-5" id="__codelineno-28-5" name="__codelineno-28-5"></a>
+</span><span id="__span-28-6"><a href="#__codelineno-28-6" id="__codelineno-28-6" name="__codelineno-28-6"></a>    int main() {
+</span><span id="__span-28-7"><a href="#__codelineno-28-7" id="__codelineno-28-7" name="__codelineno-28-7"></a>    std::cout &lt;&lt; "Hello World!";
+</span><span id="__span-28-8"><a href="#__codelineno-28-8" id="__codelineno-28-8" name="__codelineno-28-8"></a>    return 0;
+</span><span id="__span-28-9"><a href="#__codelineno-28-9" id="__codelineno-28-9" name="__codelineno-28-9"></a>    }
+</span><span id="__span-28-10"><a href="#__codelineno-28-10" id="__codelineno-28-10" name="__codelineno-28-10"></a>    ```
+</span><span id="__span-28-11"><a href="#__codelineno-28-11" id="__codelineno-28-11" name="__codelineno-28-11"></a>
+</span><span id="__span-28-12"><a href="#__codelineno-28-12" id="__codelineno-28-12" name="__codelineno-28-12"></a>=== "Python"
+</span><span id="__span-28-13"><a href="#__codelineno-28-13" id="__codelineno-28-13" name="__codelineno-28-13"></a>
+</span><span id="__span-28-14"><a href="#__codelineno-28-14" id="__codelineno-28-14" name="__codelineno-28-14"></a>    ```python
+</span><span id="__span-28-15"><a href="#__codelineno-28-15" id="__codelineno-28-15" name="__codelineno-28-15"></a>    print('Hello, world!')
+</span><span id="__span-28-16"><a href="#__codelineno-28-16" id="__codelineno-28-16" name="__codelineno-28-16"></a>    ```
+</span><span id="__span-28-17"><a href="#__codelineno-28-17" id="__codelineno-28-17" name="__codelineno-28-17"></a>
+</span><span id="__span-28-18"><a href="#__codelineno-28-18" id="__codelineno-28-18" name="__codelineno-28-18"></a>=== "Bash"
+</span><span id="__span-28-19"><a href="#__codelineno-28-19" id="__codelineno-28-19" name="__codelineno-28-19"></a>    Discussion about bash code
+</span><span id="__span-28-20"><a href="#__codelineno-28-20" id="__codelineno-28-20" name="__codelineno-28-20"></a>    ```bash
+</span><span id="__span-28-21"><a href="#__codelineno-28-21" id="__codelineno-28-21" name="__codelineno-28-21"></a>    usage()
+</span><span id="__span-28-22"><a href="#__codelineno-28-22" id="__codelineno-28-22" name="__codelineno-28-22"></a>    {
+</span><span id="__span-28-23"><a href="#__codelineno-28-23" id="__codelineno-28-23" name="__codelineno-28-23"></a>    echo "Usage: $0 [-h] "
+</span><span id="__span-28-24"><a href="#__codelineno-28-24" id="__codelineno-28-24" name="__codelineno-28-24"></a>    echo "Displays all defined QOS with nice formatting."
+</span><span id="__span-28-25"><a href="#__codelineno-28-25" id="__codelineno-28-25" name="__codelineno-28-25"></a>    echo "Caution, this script may not show all fields relevant/used in future."
+</span><span id="__span-28-26"><a href="#__codelineno-28-26" id="__codelineno-28-26" name="__codelineno-28-26"></a>    echo "    -h     |--help        display usage"
+</span><span id="__span-28-27"><a href="#__codelineno-28-27" id="__codelineno-28-27" name="__codelineno-28-27"></a>    }
+</span><span id="__span-28-28"><a href="#__codelineno-28-28" id="__codelineno-28-28" name="__codelineno-28-28"></a>    ```
+</span></code></pre><pre><span></span><code><span id="__span-7-1"><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a>---
 </span><span id="__span-7-2"><a href="#__codelineno-7-2" id="__codelineno-7-2" name="__codelineno-7-2"></a>tags:
 </span><span id="__span-7-3"><a href="#__codelineno-7-3" id="__codelineno-7-3" name="__codelineno-7-3"></a>  - a-tag
 </span><span id="__span-7-4"><a href="#__codelineno-7-4" id="__codelineno-7-4" name="__codelineno-7-4"></a>toc_depth: 2
@@ -9274,39 +9274,39 @@ Currently Loaded Modules:
 </span><span id="__span-1-7"><a href="#__codelineno-1-7" id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="w">        </span><span class="m">14084984</span>.0<span class="w">   </span>CANCELLED+<span class="w">     </span>compute-112<span class="w"> </span><span class="m">2025</span>-02-19T14:30:46<span class="w"> </span><span class="m">2025</span>-02-19T15:35:09<span class="w">      </span><span class="m">0</span>:9<span class="w"> </span>
 </span></code></pre><pre><span></span><code><span id="__span-2-1"><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>sacct<span class="w"> </span>-X<span class="w"> </span>-a<span class="w"> </span>-s<span class="w"> </span>F<span class="w"> </span>-o<span class="w"> </span><span class="s2">"user,jobid,state,nodelist,exitcode"</span><span class="w"> </span>-S<span class="w"> </span>noon<span class="w"> </span>-E<span class="w"> </span>now<span class="p">|</span>sort<span class="w"> </span>-k5<span class="p">|</span><span class="w"> </span>less
 </span></code></pre><pre><span></span><code><span id="__span-3-1"><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>sacct<span class="w"> </span>-X<span class="w"> </span>-a<span class="w"> </span>-s<span class="w"> </span>F<span class="w"> </span>-o<span class="w"> </span><span class="s2">"user,jobid,state,nodelist,exitcode"</span><span class="w"> </span>-S<span class="w"> </span>noon<span class="w"> </span>-E<span class="w"> </span>now<span class="p">|</span>sort<span class="w"> </span>-k5,5<span class="w"> </span>-k4,4<span class="p">|</span><span class="w"> </span>less
-</span></code></pre><pre><span></span><code>               HH:MM[:SS][AM|PM]
-               MMDD[YY][-HH:MM[:SS]]
-               MM.DD[.YY][-HH:MM[:SS]]
-               MM/DD[/YY][-HH:MM[:SS]]
-               YYYY-MM-DD[THH:MM[:SS]]
-</code></pre><pre><span></span><code>Account             AdminComment        AllocCPUS           AllocNodes         
-AllocTRES           AssocID             AveCPU              AveCPUFreq         
-AveDiskRead         AveDiskWrite        AvePages            AveRSS             
-AveVMSize           BlockID             Cluster             Comment            
-Constraints         ConsumedEnergy      ConsumedEnergyRaw   Container          
-CPUTime             CPUTimeRAW          DBIndex             DerivedExitCode    
-Elapsed             ElapsedRaw          Eligible            End                
-ExitCode            Flags               GID                 Group              
-JobID               JobIDRaw            JobName             Layout             
-MaxDiskRead         MaxDiskReadNode     MaxDiskReadTask     MaxDiskWrite       
-MaxDiskWriteNode    MaxDiskWriteTask    MaxPages            MaxPagesNode       
-MaxPagesTask        MaxRSS              MaxRSSNode          MaxRSSTask         
-MaxVMSize           MaxVMSizeNode       MaxVMSizeTask       McsLabel           
-MinCPU              MinCPUNode          MinCPUTask          NCPUS              
-NNodes              NodeList            NTasks              Partition          
-Priority            QOS                 QOSRAW              Reason             
-ReqCPUFreq          ReqCPUFreqGov       ReqCPUFreqMax       ReqCPUFreqMin      
-ReqCPUS             ReqMem              ReqNodes            ReqTRES            
-Reservation         ReservationId       Reserved            ResvCPU            
-ResvCPURAW          Start               State               Submit             
-SubmitLine          Suspended           SystemComment       SystemCPU          
-Timelimit           TimelimitRaw        TotalCPU            TRESUsageInAve     
-TRESUsageInMax      TRESUsageInMaxNode  TRESUsageInMaxTask  TRESUsageInMin     
-TRESUsageInMinNode  TRESUsageInMinTask  TRESUsageInTot      TRESUsageOutAve    
-TRESUsageOutMax     TRESUsageOutMaxNode TRESUsageOutMaxTask TRESUsageOutMin    
-TRESUsageOutMinNode TRESUsageOutMinTask TRESUsageOutTot     UID                
-User                UserCPU             WCKey               WCKeyID
-</code></pre><pre><span></span><code><span id="__span-4-1"><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>sacct<span class="w"> </span>-e
+</span></code></pre><pre><span></span><code><span id="__span-22-1"><a href="#__codelineno-22-1" id="__codelineno-22-1" name="__codelineno-22-1"></a>               HH:MM[:SS][AM|PM]
+</span><span id="__span-22-2"><a href="#__codelineno-22-2" id="__codelineno-22-2" name="__codelineno-22-2"></a>               MMDD[YY][-HH:MM[:SS]]
+</span><span id="__span-22-3"><a href="#__codelineno-22-3" id="__codelineno-22-3" name="__codelineno-22-3"></a>               MM.DD[.YY][-HH:MM[:SS]]
+</span><span id="__span-22-4"><a href="#__codelineno-22-4" id="__codelineno-22-4" name="__codelineno-22-4"></a>               MM/DD[/YY][-HH:MM[:SS]]
+</span><span id="__span-22-5"><a href="#__codelineno-22-5" id="__codelineno-22-5" name="__codelineno-22-5"></a>               YYYY-MM-DD[THH:MM[:SS]]
+</span></code></pre><pre><span></span><code><span id="__span-23-1"><a href="#__codelineno-23-1" id="__codelineno-23-1" name="__codelineno-23-1"></a>Account             AdminComment        AllocCPUS           AllocNodes         
+</span><span id="__span-23-2"><a href="#__codelineno-23-2" id="__codelineno-23-2" name="__codelineno-23-2"></a>AllocTRES           AssocID             AveCPU              AveCPUFreq         
+</span><span id="__span-23-3"><a href="#__codelineno-23-3" id="__codelineno-23-3" name="__codelineno-23-3"></a>AveDiskRead         AveDiskWrite        AvePages            AveRSS             
+</span><span id="__span-23-4"><a href="#__codelineno-23-4" id="__codelineno-23-4" name="__codelineno-23-4"></a>AveVMSize           BlockID             Cluster             Comment            
+</span><span id="__span-23-5"><a href="#__codelineno-23-5" id="__codelineno-23-5" name="__codelineno-23-5"></a>Constraints         ConsumedEnergy      ConsumedEnergyRaw   Container          
+</span><span id="__span-23-6"><a href="#__codelineno-23-6" id="__codelineno-23-6" name="__codelineno-23-6"></a>CPUTime             CPUTimeRAW          DBIndex             DerivedExitCode    
+</span><span id="__span-23-7"><a href="#__codelineno-23-7" id="__codelineno-23-7" name="__codelineno-23-7"></a>Elapsed             ElapsedRaw          Eligible            End                
+</span><span id="__span-23-8"><a href="#__codelineno-23-8" id="__codelineno-23-8" name="__codelineno-23-8"></a>ExitCode            Flags               GID                 Group              
+</span><span id="__span-23-9"><a href="#__codelineno-23-9" id="__codelineno-23-9" name="__codelineno-23-9"></a>JobID               JobIDRaw            JobName             Layout             
+</span><span id="__span-23-10"><a href="#__codelineno-23-10" id="__codelineno-23-10" name="__codelineno-23-10"></a>MaxDiskRead         MaxDiskReadNode     MaxDiskReadTask     MaxDiskWrite       
+</span><span id="__span-23-11"><a href="#__codelineno-23-11" id="__codelineno-23-11" name="__codelineno-23-11"></a>MaxDiskWriteNode    MaxDiskWriteTask    MaxPages            MaxPagesNode       
+</span><span id="__span-23-12"><a href="#__codelineno-23-12" id="__codelineno-23-12" name="__codelineno-23-12"></a>MaxPagesTask        MaxRSS              MaxRSSNode          MaxRSSTask         
+</span><span id="__span-23-13"><a href="#__codelineno-23-13" id="__codelineno-23-13" name="__codelineno-23-13"></a>MaxVMSize           MaxVMSizeNode       MaxVMSizeTask       McsLabel           
+</span><span id="__span-23-14"><a href="#__codelineno-23-14" id="__codelineno-23-14" name="__codelineno-23-14"></a>MinCPU              MinCPUNode          MinCPUTask          NCPUS              
+</span><span id="__span-23-15"><a href="#__codelineno-23-15" id="__codelineno-23-15" name="__codelineno-23-15"></a>NNodes              NodeList            NTasks              Partition          
+</span><span id="__span-23-16"><a href="#__codelineno-23-16" id="__codelineno-23-16" name="__codelineno-23-16"></a>Priority            QOS                 QOSRAW              Reason             
+</span><span id="__span-23-17"><a href="#__codelineno-23-17" id="__codelineno-23-17" name="__codelineno-23-17"></a>ReqCPUFreq          ReqCPUFreqGov       ReqCPUFreqMax       ReqCPUFreqMin      
+</span><span id="__span-23-18"><a href="#__codelineno-23-18" id="__codelineno-23-18" name="__codelineno-23-18"></a>ReqCPUS             ReqMem              ReqNodes            ReqTRES            
+</span><span id="__span-23-19"><a href="#__codelineno-23-19" id="__codelineno-23-19" name="__codelineno-23-19"></a>Reservation         ReservationId       Reserved            ResvCPU            
+</span><span id="__span-23-20"><a href="#__codelineno-23-20" id="__codelineno-23-20" name="__codelineno-23-20"></a>ResvCPURAW          Start               State               Submit             
+</span><span id="__span-23-21"><a href="#__codelineno-23-21" id="__codelineno-23-21" name="__codelineno-23-21"></a>SubmitLine          Suspended           SystemComment       SystemCPU          
+</span><span id="__span-23-22"><a href="#__codelineno-23-22" id="__codelineno-23-22" name="__codelineno-23-22"></a>Timelimit           TimelimitRaw        TotalCPU            TRESUsageInAve     
+</span><span id="__span-23-23"><a href="#__codelineno-23-23" id="__codelineno-23-23" name="__codelineno-23-23"></a>TRESUsageInMax      TRESUsageInMaxNode  TRESUsageInMaxTask  TRESUsageInMin     
+</span><span id="__span-23-24"><a href="#__codelineno-23-24" id="__codelineno-23-24" name="__codelineno-23-24"></a>TRESUsageInMinNode  TRESUsageInMinTask  TRESUsageInTot      TRESUsageOutAve    
+</span><span id="__span-23-25"><a href="#__codelineno-23-25" id="__codelineno-23-25" name="__codelineno-23-25"></a>TRESUsageOutMax     TRESUsageOutMaxNode TRESUsageOutMaxTask TRESUsageOutMin    
+</span><span id="__span-23-26"><a href="#__codelineno-23-26" id="__codelineno-23-26" name="__codelineno-23-26"></a>TRESUsageOutMinNode TRESUsageOutMinTask TRESUsageOutTot     UID                
+</span><span id="__span-23-27"><a href="#__codelineno-23-27" id="__codelineno-23-27" name="__codelineno-23-27"></a>User                UserCPU             WCKey               WCKeyID
+</span></code></pre><pre><span></span><code><span id="__span-4-1"><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>sacct<span class="w"> </span>-e
 </span></code></pre><pre><span></span><code><span id="__span-5-1"><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a>sacct<span class="w"> </span>-o<span class="w"> </span>ALL<span class="w"> </span>-j<span class="w"> </span>&lt;jobid&gt;
 </span></code></pre><pre><span></span><code><span id="__span-6-1"><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">SLURM_TIME_FORMAT</span><span class="o">=</span><span class="s2">"%a %m-%d %H:%M"</span><span class="w"> </span>
 </span></code></pre><pre><span></span><code><span id="__span-7-1"><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">SACCT_FORMAT</span><span class="o">=</span><span class="s2">"user,jobid,jobname,nodelist%12,start%-20,end%-20,state%20,reqtres%40,TRESUsageInTot%200"</span>
@@ -9599,37 +9599,37 @@ User                UserCPU             WCKey               WCKeyID
 </span></code></pre><pre><span></span><code><span id="__span-1-1"><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>sprio<span class="w"> </span>-S<span class="w"> </span>-y,p,u<span class="w"> </span><span class="p">|</span><span class="w"> </span>less
 </span></code></pre><pre><span></span><code><span id="__span-2-1"><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>sprio<span class="w"> </span>-o<span class="w"> </span><span class="s2">"%.15i %9r %.8u %.10Y %.10A %.10F %.10P"</span><span class="w"> </span>-S<span class="w"> </span>-y,p,u
 </span></code></pre><pre><span></span><code><span id="__span-3-1"><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>sshare<span class="w"> </span>-a<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-k7nr<span class="w"> </span><span class="p">|</span><span class="w"> </span>less
-</span></code></pre><h2><a class="heading" href="..//slurm/includes/sacct-output-fields/">Sacct output fields</a></h2><a class="url" href="..//slurm/includes/sacct-output-fields/">/slurm/includes/sacct-output-fields/</a><pre><span></span><code>Account             AdminComment        AllocCPUS           AllocNodes         
-AllocTRES           AssocID             AveCPU              AveCPUFreq         
-AveDiskRead         AveDiskWrite        AvePages            AveRSS             
-AveVMSize           BlockID             Cluster             Comment            
-Constraints         ConsumedEnergy      ConsumedEnergyRaw   Container          
-CPUTime             CPUTimeRAW          DBIndex             DerivedExitCode    
-Elapsed             ElapsedRaw          Eligible            End                
-ExitCode            Flags               GID                 Group              
-JobID               JobIDRaw            JobName             Layout             
-MaxDiskRead         MaxDiskReadNode     MaxDiskReadTask     MaxDiskWrite       
-MaxDiskWriteNode    MaxDiskWriteTask    MaxPages            MaxPagesNode       
-MaxPagesTask        MaxRSS              MaxRSSNode          MaxRSSTask         
-MaxVMSize           MaxVMSizeNode       MaxVMSizeTask       McsLabel           
-MinCPU              MinCPUNode          MinCPUTask          NCPUS              
-NNodes              NodeList            NTasks              Partition          
-Priority            QOS                 QOSRAW              Reason             
-ReqCPUFreq          ReqCPUFreqGov       ReqCPUFreqMax       ReqCPUFreqMin      
-ReqCPUS             ReqMem              ReqNodes            ReqTRES            
-Reservation         ReservationId       Reserved            ResvCPU            
-ResvCPURAW          Start               State               Submit             
-SubmitLine          Suspended           SystemComment       SystemCPU          
-Timelimit           TimelimitRaw        TotalCPU            TRESUsageInAve     
-TRESUsageInMax      TRESUsageInMaxNode  TRESUsageInMaxTask  TRESUsageInMin     
-TRESUsageInMinNode  TRESUsageInMinTask  TRESUsageInTot      TRESUsageOutAve    
-TRESUsageOutMax     TRESUsageOutMaxNode TRESUsageOutMaxTask TRESUsageOutMin    
-TRESUsageOutMinNode TRESUsageOutMinTask TRESUsageOutTot     UID                
-User                UserCPU             WCKey               WCKeyID
-</code></pre><h2><a class="heading" href="..//storage/">STORAGE OVERVIEW</a></h2><a class="url" href="..//storage/">/storage/</a><pre><span></span><code>- Part of DCS04 was used for legacy-dcs01 space
-- Part of DCS05 was used for legacy-dcl01 space
-- DCS06 is a SSD-based array used by JADE cluster
-</code></pre><h2><a class="heading" href="..//storage/allocation-access/">Managing Allocation Access</a></h2><a class="url" href="..//storage/allocation-access/">/storage/allocation-access/</a><pre><span></span><code><span id="__span-0-1"><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>jhpce01% ls -ld /dcs10/bob/data`
+</span></code></pre><h2><a class="heading" href="..//slurm/includes/sacct-output-fields/">Sacct output fields</a></h2><a class="url" href="..//slurm/includes/sacct-output-fields/">/slurm/includes/sacct-output-fields/</a><pre><span></span><code><span id="__span-0-1"><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>Account             AdminComment        AllocCPUS           AllocNodes         
+</span><span id="__span-0-2"><a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>AllocTRES           AssocID             AveCPU              AveCPUFreq         
+</span><span id="__span-0-3"><a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>AveDiskRead         AveDiskWrite        AvePages            AveRSS             
+</span><span id="__span-0-4"><a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a>AveVMSize           BlockID             Cluster             Comment            
+</span><span id="__span-0-5"><a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a>Constraints         ConsumedEnergy      ConsumedEnergyRaw   Container          
+</span><span id="__span-0-6"><a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a>CPUTime             CPUTimeRAW          DBIndex             DerivedExitCode    
+</span><span id="__span-0-7"><a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a>Elapsed             ElapsedRaw          Eligible            End                
+</span><span id="__span-0-8"><a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a>ExitCode            Flags               GID                 Group              
+</span><span id="__span-0-9"><a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a>JobID               JobIDRaw            JobName             Layout             
+</span><span id="__span-0-10"><a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a>MaxDiskRead         MaxDiskReadNode     MaxDiskReadTask     MaxDiskWrite       
+</span><span id="__span-0-11"><a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a>MaxDiskWriteNode    MaxDiskWriteTask    MaxPages            MaxPagesNode       
+</span><span id="__span-0-12"><a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a>MaxPagesTask        MaxRSS              MaxRSSNode          MaxRSSTask         
+</span><span id="__span-0-13"><a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a>MaxVMSize           MaxVMSizeNode       MaxVMSizeTask       McsLabel           
+</span><span id="__span-0-14"><a href="#__codelineno-0-14" id="__codelineno-0-14" name="__codelineno-0-14"></a>MinCPU              MinCPUNode          MinCPUTask          NCPUS              
+</span><span id="__span-0-15"><a href="#__codelineno-0-15" id="__codelineno-0-15" name="__codelineno-0-15"></a>NNodes              NodeList            NTasks              Partition          
+</span><span id="__span-0-16"><a href="#__codelineno-0-16" id="__codelineno-0-16" name="__codelineno-0-16"></a>Priority            QOS                 QOSRAW              Reason             
+</span><span id="__span-0-17"><a href="#__codelineno-0-17" id="__codelineno-0-17" name="__codelineno-0-17"></a>ReqCPUFreq          ReqCPUFreqGov       ReqCPUFreqMax       ReqCPUFreqMin      
+</span><span id="__span-0-18"><a href="#__codelineno-0-18" id="__codelineno-0-18" name="__codelineno-0-18"></a>ReqCPUS             ReqMem              ReqNodes            ReqTRES            
+</span><span id="__span-0-19"><a href="#__codelineno-0-19" id="__codelineno-0-19" name="__codelineno-0-19"></a>Reservation         ReservationId       Reserved            ResvCPU            
+</span><span id="__span-0-20"><a href="#__codelineno-0-20" id="__codelineno-0-20" name="__codelineno-0-20"></a>ResvCPURAW          Start               State               Submit             
+</span><span id="__span-0-21"><a href="#__codelineno-0-21" id="__codelineno-0-21" name="__codelineno-0-21"></a>SubmitLine          Suspended           SystemComment       SystemCPU          
+</span><span id="__span-0-22"><a href="#__codelineno-0-22" id="__codelineno-0-22" name="__codelineno-0-22"></a>Timelimit           TimelimitRaw        TotalCPU            TRESUsageInAve     
+</span><span id="__span-0-23"><a href="#__codelineno-0-23" id="__codelineno-0-23" name="__codelineno-0-23"></a>TRESUsageInMax      TRESUsageInMaxNode  TRESUsageInMaxTask  TRESUsageInMin     
+</span><span id="__span-0-24"><a href="#__codelineno-0-24" id="__codelineno-0-24" name="__codelineno-0-24"></a>TRESUsageInMinNode  TRESUsageInMinTask  TRESUsageInTot      TRESUsageOutAve    
+</span><span id="__span-0-25"><a href="#__codelineno-0-25" id="__codelineno-0-25" name="__codelineno-0-25"></a>TRESUsageOutMax     TRESUsageOutMaxNode TRESUsageOutMaxTask TRESUsageOutMin    
+</span><span id="__span-0-26"><a href="#__codelineno-0-26" id="__codelineno-0-26" name="__codelineno-0-26"></a>TRESUsageOutMinNode TRESUsageOutMinTask TRESUsageOutTot     UID                
+</span><span id="__span-0-27"><a href="#__codelineno-0-27" id="__codelineno-0-27" name="__codelineno-0-27"></a>User                UserCPU             WCKey               WCKeyID
+</span></code></pre><h2><a class="heading" href="..//storage/">STORAGE OVERVIEW</a></h2><a class="url" href="..//storage/">/storage/</a><pre><span></span><code><span id="__span-0-1"><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>- Part of DCS04 was used for legacy-dcs01 space
+</span><span id="__span-0-2"><a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>- Part of DCS05 was used for legacy-dcl01 space
+</span><span id="__span-0-3"><a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>- DCS06 is a SSD-based array used by JADE cluster
+</span></code></pre><h2><a class="heading" href="..//storage/allocation-access/">Managing Allocation Access</a></h2><a class="url" href="..//storage/allocation-access/">/storage/allocation-access/</a><pre><span></span><code><span id="__span-0-1"><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>jhpce01% ls -ld /dcs10/bob/data`
 </span><span id="__span-0-2"><a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>drwxrws--- 3 bob bobgrp 3 Nov 10  2025 /dcs10/bob/data
 </span><span id="__span-0-3"><a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>jhpce01% getent group bobgrp
 </span><span id="__span-0-4"><a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a>bobgrp:*:7161:bob,jane,frank

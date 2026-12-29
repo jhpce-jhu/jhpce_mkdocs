@@ -6715,12 +6715,12 @@ That database needs to be modified constantly as jobs start and complete, so we 
 <dd><code>now-2hours</code></dd>
 </dl>
 <p>Valid time formats are (spare brackets indicate optional elements):</p>
-<div class="language-text highlight"><pre><span></span><code>               HH:MM[:SS][AM|PM]
-               MMDD[YY][-HH:MM[:SS]]
-               MM.DD[.YY][-HH:MM[:SS]]
-               MM/DD[/YY][-HH:MM[:SS]]
-               YYYY-MM-DD[THH:MM[:SS]]
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>               HH:MM[:SS][AM|PM]
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>               MMDD[YY][-HH:MM[:SS]]
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>               MM.DD[.YY][-HH:MM[:SS]]
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>               MM/DD[/YY][-HH:MM[:SS]]
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>               YYYY-MM-DD[THH:MM[:SS]]
+</span></code></pre></div>
 <dl>
 <dt>Examples:</dt>
 <dd>0408  # April 8th</dd>
@@ -6851,34 +6851,34 @@ That database needs to be modified constantly as jobs start and complete, so we 
 <h2 id="output-fields-of-interest"><strong>Output Fields of Interest</strong><a class="headerlink" href="#output-fields-of-interest" title="Anchor link to this section for reference">&para;</a></h2>
 <details class="note">
 <summary>All sacct fields (output of sacct -e)</summary>
-<div class="language-text highlight"><pre><span></span><code>Account             AdminComment        AllocCPUS           AllocNodes         
-AllocTRES           AssocID             AveCPU              AveCPUFreq         
-AveDiskRead         AveDiskWrite        AvePages            AveRSS             
-AveVMSize           BlockID             Cluster             Comment            
-Constraints         ConsumedEnergy      ConsumedEnergyRaw   Container          
-CPUTime             CPUTimeRAW          DBIndex             DerivedExitCode    
-Elapsed             ElapsedRaw          Eligible            End                
-ExitCode            Flags               GID                 Group              
-JobID               JobIDRaw            JobName             Layout             
-MaxDiskRead         MaxDiskReadNode     MaxDiskReadTask     MaxDiskWrite       
-MaxDiskWriteNode    MaxDiskWriteTask    MaxPages            MaxPagesNode       
-MaxPagesTask        MaxRSS              MaxRSSNode          MaxRSSTask         
-MaxVMSize           MaxVMSizeNode       MaxVMSizeTask       McsLabel           
-MinCPU              MinCPUNode          MinCPUTask          NCPUS              
-NNodes              NodeList            NTasks              Partition          
-Priority            QOS                 QOSRAW              Reason             
-ReqCPUFreq          ReqCPUFreqGov       ReqCPUFreqMax       ReqCPUFreqMin      
-ReqCPUS             ReqMem              ReqNodes            ReqTRES            
-Reservation         ReservationId       Reserved            ResvCPU            
-ResvCPURAW          Start               State               Submit             
-SubmitLine          Suspended           SystemComment       SystemCPU          
-Timelimit           TimelimitRaw        TotalCPU            TRESUsageInAve     
-TRESUsageInMax      TRESUsageInMaxNode  TRESUsageInMaxTask  TRESUsageInMin     
-TRESUsageInMinNode  TRESUsageInMinTask  TRESUsageInTot      TRESUsageOutAve    
-TRESUsageOutMax     TRESUsageOutMaxNode TRESUsageOutMaxTask TRESUsageOutMin    
-TRESUsageOutMinNode TRESUsageOutMinTask TRESUsageOutTot     UID                
-User                UserCPU             WCKey               WCKeyID
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>Account             AdminComment        AllocCPUS           AllocNodes         
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>AllocTRES           AssocID             AveCPU              AveCPUFreq         
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>AveDiskRead         AveDiskWrite        AvePages            AveRSS             
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>AveVMSize           BlockID             Cluster             Comment            
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>Constraints         ConsumedEnergy      ConsumedEnergyRaw   Container          
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>CPUTime             CPUTimeRAW          DBIndex             DerivedExitCode    
+</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>Elapsed             ElapsedRaw          Eligible            End                
+</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a>ExitCode            Flags               GID                 Group              
+</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a>JobID               JobIDRaw            JobName             Layout             
+</span><span id="__span-23-10"><a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a>MaxDiskRead         MaxDiskReadNode     MaxDiskReadTask     MaxDiskWrite       
+</span><span id="__span-23-11"><a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a>MaxDiskWriteNode    MaxDiskWriteTask    MaxPages            MaxPagesNode       
+</span><span id="__span-23-12"><a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a>MaxPagesTask        MaxRSS              MaxRSSNode          MaxRSSTask         
+</span><span id="__span-23-13"><a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a>MaxVMSize           MaxVMSizeNode       MaxVMSizeTask       McsLabel           
+</span><span id="__span-23-14"><a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a>MinCPU              MinCPUNode          MinCPUTask          NCPUS              
+</span><span id="__span-23-15"><a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a>NNodes              NodeList            NTasks              Partition          
+</span><span id="__span-23-16"><a id="__codelineno-23-16" name="__codelineno-23-16" href="#__codelineno-23-16"></a>Priority            QOS                 QOSRAW              Reason             
+</span><span id="__span-23-17"><a id="__codelineno-23-17" name="__codelineno-23-17" href="#__codelineno-23-17"></a>ReqCPUFreq          ReqCPUFreqGov       ReqCPUFreqMax       ReqCPUFreqMin      
+</span><span id="__span-23-18"><a id="__codelineno-23-18" name="__codelineno-23-18" href="#__codelineno-23-18"></a>ReqCPUS             ReqMem              ReqNodes            ReqTRES            
+</span><span id="__span-23-19"><a id="__codelineno-23-19" name="__codelineno-23-19" href="#__codelineno-23-19"></a>Reservation         ReservationId       Reserved            ResvCPU            
+</span><span id="__span-23-20"><a id="__codelineno-23-20" name="__codelineno-23-20" href="#__codelineno-23-20"></a>ResvCPURAW          Start               State               Submit             
+</span><span id="__span-23-21"><a id="__codelineno-23-21" name="__codelineno-23-21" href="#__codelineno-23-21"></a>SubmitLine          Suspended           SystemComment       SystemCPU          
+</span><span id="__span-23-22"><a id="__codelineno-23-22" name="__codelineno-23-22" href="#__codelineno-23-22"></a>Timelimit           TimelimitRaw        TotalCPU            TRESUsageInAve     
+</span><span id="__span-23-23"><a id="__codelineno-23-23" name="__codelineno-23-23" href="#__codelineno-23-23"></a>TRESUsageInMax      TRESUsageInMaxNode  TRESUsageInMaxTask  TRESUsageInMin     
+</span><span id="__span-23-24"><a id="__codelineno-23-24" name="__codelineno-23-24" href="#__codelineno-23-24"></a>TRESUsageInMinNode  TRESUsageInMinTask  TRESUsageInTot      TRESUsageOutAve    
+</span><span id="__span-23-25"><a id="__codelineno-23-25" name="__codelineno-23-25" href="#__codelineno-23-25"></a>TRESUsageOutMax     TRESUsageOutMaxNode TRESUsageOutMaxTask TRESUsageOutMin    
+</span><span id="__span-23-26"><a id="__codelineno-23-26" name="__codelineno-23-26" href="#__codelineno-23-26"></a>TRESUsageOutMinNode TRESUsageOutMinTask TRESUsageOutTot     UID                
+</span><span id="__span-23-27"><a id="__codelineno-23-27" name="__codelineno-23-27" href="#__codelineno-23-27"></a>User                UserCPU             WCKey               WCKeyID
+</span></code></pre></div>
 </details>
 <div class="language-Shell highlight"><span class="filename">What output fields are available?</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sacct<span class="w"> </span>-e
 </span></code></pre></div>
